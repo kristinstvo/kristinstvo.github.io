@@ -1,7 +1,10 @@
 <?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://kristinstvo.com</loc>
+    <loc>https://kristinstvo.com/</loc>
+  </url>
+  <url>
+    <loc>https://kristinstvo.com/photos/</loc>
     <lastmod>2026-09-28</lastmod>
     <changefreq>daily</changefreq>
     <image:image><image:loc>https://kristinstvo.com/media/f73371853a522504e88f4b86.png</image:loc></image:image><image:image><image:loc>https://kristinstvo.com/media/96adde33131e851458ee5ff6.jpg</image:loc></image:image><image:image><image:loc>https://kristinstvo.com/media/b548062f7ffad24b9d2c4309.jpg</image:loc></image:image><image:image><image:loc>https://kristinstvo.com/media/001de6f46e6ef8ac3b07a0be.jpg</image:loc></image:image><image:image><image:loc>https://kristinstvo.com/media/54dc15fa1f5706d2840006e4.jpg</image:loc></image:image><image:image><image:loc>https://kristinstvo.com/media/2f893def11146a41269e5c7e.jpg</image:loc></image:image><image:image><image:loc>https://kristinstvo.com/media/f4cc1c8714e254a82e41ff19.jpg</image:loc></image:image><image:image><image:loc>https://kristinstvo.com/media/04be8d349cf2f3e694c17851.jpg</image:loc></image:image><image:image><image:loc>https://kristinstvo.com/media/4e271cf879abf6fb88b2632a.jpg</image:loc></image:image></url>
