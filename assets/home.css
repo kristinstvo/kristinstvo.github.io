@@ -1,4 +1,17 @@
 @font-face {
+  font-family: "Instrument Serif";
+  src: url("instrument-serif-italic.woff2") format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("dm-sans-regular.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
   font-family: "DM Mono";
   src: url("dm-mono-regular.ttf") format("truetype");
   font-display: swap;
@@ -56,13 +69,22 @@ main {
   touch-action: pinch-zoom;
 }
 
-h1 {
+.intro {
   z-index: 1;
-  font: italic 400 min(7.8vw, 13svh)/.98 Georgia, "Times New Roman", serif;
-  letter-spacing: -.018em;
-  word-spacing: .035em;
   text-align: center;
   pointer-events: none;
+}
+
+h1 {
+  font: italic 400 min(9.6vw, 15svh)/.98 "Instrument Serif", Georgia, serif;
+  letter-spacing: -.015em;
+}
+
+.intro p {
+  margin: clamp(12px, 2.4svh, 28px) 0 0;
+  color: #e1e1e1;
+  font: 400 clamp(15px, 1.35vw, 22px)/1.35 "DM Sans", Arial, sans-serif;
+  letter-spacing: -.01em;
 }
 
 #photos {
@@ -95,18 +117,19 @@ h1 {
   left: 37%; --top: 24svh; --size: 15vw; --limit: 24svh; --depth: 1;
 }
 #photos img:nth-child(3) {
-  left: 61%; --top: 23svh; --size: 21vw; --limit: 21svh; --depth: 2;
+  left: 61%; --top: 22svh; --size: 21vw; --limit: 20svh; --depth: 1.2;
   aspect-ratio: 10 / 13;
 }
 #photos img:nth-child(4) {
   left: 91%; --top: 22svh; --size: 17vw; --limit: 23svh; --depth: 1;
 }
 #photos img:nth-child(5) {
-  left: 10%; top: 52%; --size: 19vw; --limit: 29svh; --depth: 1;
+  left: 9%; top: 52%; --size: 19vw; --limit: 29svh; --depth: .55;
   object-position: 66% center;
 }
 #photos img:nth-child(6) {
   left: 23%; top: 88%; --size: 27vw; --limit: 39svh; --depth: 3.5;
+  --offset-y: max(-5svh, calc(var(--y, 0px) * var(--depth)));
   object-position: left center;
 }
 #photos img:nth-child(7) {
@@ -130,8 +153,14 @@ dialog button { position: absolute; top: 0; right: 0; width: 48px; font-size: 1.
 dialog h2 { font-weight: 400; font-size: 2.3rem; margin-bottom: 1rem; }
 dialog a { display: block; padding: .6em 0; border-top: 1px solid #ffffff4d; }
 
+@media (max-width: 840px) {
+  .intro p span { display: block; }
+}
+
 @media (max-aspect-ratio: 4/5) {
-  h1 { width: 55vw; font-size: min(14vw, 9svh); }
+  h1 { width: 55vw; margin: auto; font-size: min(17vw, 9svh); line-height: .88; }
+  .intro p { font-size: clamp(12px, 3.5vw, 17px); margin-top: 1.8svh; }
+  .intro p span { display: block; }
   #photos img:nth-child(1) { left: 12%; --top: 23svh; --size: 22vw; }
   #photos img:nth-child(2) { left: 37%; --top: 28svh; --size: 24vw; }
   #photos img:nth-child(3) { left: 65%; --top: 22svh; --size: 32vw; }
@@ -139,7 +168,7 @@ dialog a { display: block; padding: .6em 0; border-top: 1px solid #ffffff4d; }
   #photos img:nth-child(5) { left: 7%; top: 51%; --size: 24vw; }
   #photos img:nth-child(6) { left: 20%; top: 82%; --size: 43vw; --limit: 28svh; --depth: 1.65; }
   #photos img:nth-child(7) { left: 56%; top: 92%; --size: 32vw; }
-  #photos img:nth-child(8) { left: 86%; top: 78%; --size: 31vw; --limit: 19svh; --depth: 1.25; }
+  #photos img:nth-child(8) { left: 86%; top: 80%; --size: 31vw; --limit: 19svh; --depth: 1.25; }
 }
 
 @media (max-width: 700px) {
@@ -149,6 +178,8 @@ dialog a { display: block; padding: .6em 0; border-top: 1px solid #ffffff4d; }
 }
 
 @media (max-height: 540px) and (orientation: landscape) {
+  .intro p { font-size: clamp(12px, 2.9svh, 15px); margin-top: 1.5svh; }
+  .intro p span { display: inline; }
   header { padding-block: 0; font-size: 13px; }
   #photos img:nth-child(-n+4) {
     --top: 25svh;
