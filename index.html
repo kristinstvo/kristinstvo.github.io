@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#4f242b">
-  <title>Kristina Popova (kristinstvo)</title>
+  <title>Kristina Popova</title>
   <meta name="description" content="Kristina Popova, also known as kristinstvo. Selected projects, portraits and travel photography.">
   <link rel="canonical" href="https://kristinstvo.com/">
-  <meta property="og:title" content="Kristina Popova (kristinstvo)">
+  <meta property="og:title" content="Kristina Popova">
   <meta property="og:image" content="https://kristinstvo.com/media/793d9c62cd722cd952c910cc.jpg">
   <link rel="icon" href="/favicon.ico">
   <link rel="preload" href="/assets/dm-mono-regular.ttf" as="font" type="font/ttf" crossorigin>
@@ -16,12 +16,6 @@
 </head>
 <body>
   <header>
-    <a class="signature" href="/" aria-label="Kristina Popova home">
-      <svg viewBox="0 0 110 50" aria-hidden="true">
-        <path d="M104 34C93 51 24 49 8 36C-6 24 14 3 41 3C69 2 111 18 106 32C104 38 101 39 99 40M88 15Q110 22 106 35"/>
-      </svg>
-      kristina<br>popova
-    </a>
     <nav aria-label="Main">
       <button aria-haspopup="dialog" aria-controls="projects">projects</button>
       <button aria-haspopup="dialog" aria-controls="about">about</button>
@@ -35,9 +29,27 @@
   </header>
   <main>
     <h1>
-      <button class="name" aria-label="kristina (kristinstvo) popova" aria-expanded="false" aria-controls="photos">
+      <button class="name" aria-label="Kristina Popova" aria-expanded="false" aria-controls="portrait photos">
         <span>kristina</span>
-        <span class="handle">(<span class="reveal"><span>kristinstvo</span></span>)</span>
+        <span class="handle">(<span class="reveal" id="portrait">
+          <svg viewBox="250 0 750 750" aria-hidden="true">
+            <defs>
+              <clipPath id="head">
+                <path d="M292 322C301 172 395 5 611 1C801 0 940 70 963 303
+                  Q986 497 921 644L839 653Q806 747 742 743
+                  C644 738 559 687 505 634L293 650Q260 506 292 322Z"/>
+              </clipPath>
+              <pattern id="screen" width="18" height="18" patternUnits="userSpaceOnUse">
+                <circle cx="4.5" cy="4.5" r="3.7"/>
+                <circle cx="13.5" cy="13.5" r="3.7"/>
+              </pattern>
+            </defs>
+            <g clip-path="url(#head)">
+              <image href="/media/5c8425aecf3f1542f9c31dee.jpg" width="1280" height="853"/>
+              <rect x="250" width="750" height="750" fill="url(#screen)" opacity=".68"/>
+            </g>
+          </svg>
+        </span>)</span>
         <span>popova</span>
       </button>
     </h1>
