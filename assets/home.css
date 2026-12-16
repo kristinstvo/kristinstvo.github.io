@@ -10,11 +10,8 @@
 }
 
 :root {
-  --wine: #4f242b;
-  --blue: #a5bcc8;
-  --ease: cubic-bezier(.22, 1, .36, 1);
-  color: var(--blue);
-  background: var(--wine);
+  color: white;
+  background: black;
   font: 16px "DM Mono", monospace;
 }
 
@@ -38,7 +35,7 @@ header {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  padding: clamp(10px, 1.4vw, 26px) 2vw;
+  padding: clamp(8px, 1.8svh, 26px) 2vw;
   font: clamp(15px, 1.2vw, 21px) "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -47,7 +44,7 @@ nav { grid-column: 2; gap: clamp(34px, 5.6vw, 120px); }
 nav > *, .social a { display: grid; align-items: center; min-height: 44px; }
 .social { justify-self: end; gap: 1em; font: 1.25em "Social"; }
 header a, nav button, dialog a, dialog button { transition: color .2s; }
-header a:hover, nav button:hover, dialog a:hover, dialog button:hover { color: white; }
+header a:hover, nav button:hover, dialog a:hover, dialog button:hover { color: #bcbcbc; }
 
 main {
   position: relative;
@@ -56,86 +53,72 @@ main {
   overflow: hidden;
   display: grid;
   place-items: center;
+  touch-action: pinch-zoom;
 }
 
 h1 {
   z-index: 1;
-  font: 400 min(5.98vw, 12vh)/1 "DM Mono", monospace;
-}
-
-.name, .handle, .reveal {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.name { gap: 1ch; padding: .35em 0; touch-action: manipulation; }
-.reveal {
-  width: 0;
-  height: min(1.6em, 15svh);
-  overflow: hidden;
-  transition: width .7s var(--ease);
-}
-.reveal svg {
-  flex: none;
-  height: 100%;
-  aspect-ratio: 1;
-  opacity: 0;
-  transform: translateY(.12em) scale(.8);
-  transition: opacity .18s, transform .45s var(--ease);
-}
-.reveal image { filter: grayscale(1) brightness(1.23) contrast(1.45); }
-.name[aria-expanded="true"] .reveal { width: 3ch; }
-.name[aria-expanded="true"] .reveal svg {
-  opacity: 1;
-  transform: none;
-  transition-delay: .13s;
+  font: italic 400 min(7.8vw, 13svh)/.98 Georgia, "Times New Roman", serif;
+  letter-spacing: -.018em;
+  word-spacing: .035em;
+  text-align: center;
+  pointer-events: none;
 }
 
 #photos {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  perspective: 160vw;
+  user-select: none;
 }
 
 #photos img {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: min(var(--size), 32svh);
-  aspect-ratio: 1.32;
+  width: min(var(--size), var(--limit));
+  aspect-ratio: 1;
   object-fit: cover;
-  border-radius: min(.45vw, 8px);
-  box-shadow: 0 .7vw 1.8vw #1c040b35;
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(.2);
-  translate: calc(var(--dx, 0px) * var(--depth)) calc(var(--dy, 0px) * var(--depth));
-  rotate: y var(--tilt, 0deg);
-  transition: transform .55s var(--ease), opacity .22s, translate .45s ease-out, rotate .45s ease-out;
+  --offset-y: calc(var(--y, 0px) * var(--depth));
+  transform: translate(-50%, -50%) translate3d(calc(var(--x, 0px) * var(--depth)), var(--offset-y), 0);
 }
 
-main:has([aria-expanded="true"]) #photos img {
-  opacity: 1;
-  transform: translate(-50%, -50%) translate(var(--x), var(--y));
-  transition: transform .9s var(--ease) var(--delay), opacity .32s var(--delay), translate .45s ease-out, rotate .45s ease-out;
+/* Reserve the menu row even when the pointer is at the top edge. */
+#photos img:nth-child(-n+4) {
+  --offset-y: max(calc(var(--y, 0px) * var(--depth)), calc(56px + 1.8svh - var(--top) + 50%));
+  top: var(--top);
 }
 
-#photos img:nth-child(odd) { --delay: 40ms; --depth: 1; z-index: 1; }
-#photos img:nth-child(even) { --delay: 0ms; --depth: 1.8; }
-#photos img:nth-child(1) { --x: -34vw; --y: -23svh; --size: 21vw; }
-#photos img:nth-child(2) { --x: -21vw; --y: -17svh; --size: 11vw; }
-#photos img:nth-child(3) { --x: -3vw; --y: -25svh; --size: min(10vw, 14svh); aspect-ratio: .75; --delay: 90ms; }
-#photos img:nth-child(4) { --x: 18vw; --y: -17svh; --size: 12vw; }
-#photos img:nth-child(5) { --x: 32vw; --y: -25svh; --size: 19vw; }
-#photos img:nth-child(6) { --x: -36vw; --y: 23svh; --size: 17vw; }
-#photos img:nth-child(7) { --x: -20vw; --y: 33svh; --size: 12vw; }
-#photos img:nth-child(8) { --x: 0vw; --y: 24svh; --size: 18vw; z-index: 1; --depth: .7; }
-#photos img:nth-child(9) { --x: 17vw; --y: 32svh; --size: 12vw; }
-#photos img:nth-child(10) { --x: 34vw; --y: 24svh; --size: 21vw; }
+#photos img:nth-child(1) {
+  left: 17%; --top: 21svh; --size: 13vw; --limit: 21svh; --depth: .5;
+  filter: grayscale(1);
+}
+#photos img:nth-child(2) {
+  left: 37%; --top: 24svh; --size: 15vw; --limit: 24svh; --depth: 1;
+}
+#photos img:nth-child(3) {
+  left: 61%; --top: 23svh; --size: 21vw; --limit: 21svh; --depth: 2;
+  aspect-ratio: 10 / 13;
+}
+#photos img:nth-child(4) {
+  left: 91%; --top: 22svh; --size: 17vw; --limit: 23svh; --depth: 1;
+}
+#photos img:nth-child(5) {
+  left: 10%; top: 52%; --size: 19vw; --limit: 29svh; --depth: 1;
+  object-position: 66% center;
+}
+#photos img:nth-child(6) {
+  left: 23%; top: 88%; --size: 27vw; --limit: 39svh; --depth: 3.5;
+  object-position: left center;
+}
+#photos img:nth-child(7) {
+  left: 57%; top: 91%; --size: 17vw; --limit: 25svh; --depth: 1;
+}
+#photos img:nth-child(8) {
+  left: 84%; top: 85%; --size: 19vw; --limit: 27svh; --depth: 2;
+  aspect-ratio: 3 / 4;
+}
 
 dialog {
-  background: var(--wine);
+  background: #000;
   color: inherit;
   border: 1px solid;
   padding: 2.25rem;
@@ -145,34 +128,32 @@ dialog {
 dialog::backdrop { background: #250e13a8; }
 dialog button { position: absolute; top: 0; right: 0; width: 48px; font-size: 1.6rem; }
 dialog h2 { font-weight: 400; font-size: 2.3rem; margin-bottom: 1rem; }
-dialog a { display: block; padding: .6em 0; border-top: 1px solid #a5bcc84d; }
+dialog a { display: block; padding: .6em 0; border-top: 1px solid #ffffff4d; }
 
-@media (max-width: 700px) and (orientation: portrait) {
-  header { grid-template-columns: 1fr 1fr; padding: 14px 5vw 0; }
-  .social { grid-column: 2; }
-  nav { grid-row: 2; grid-column: 1 / -1; justify-content: space-between; gap: 0; }
-  main { box-sizing: border-box; padding-top: 64px; }
-  #photos { top: 64px; }
-  h1 { font-size: min(14vw, 7.5svh); }
-  .name { flex-direction: column; gap: .17em; padding: .2em .6em; }
-  .reveal { height: 1.32em; }
-  #photos img { width: min(32vw, 18svh); }
-  #photos img:nth-child(even) { display: none; }
-  #photos img:nth-child(1) { --x: -26vw; --y: -22svh; }
-  #photos img:nth-child(3) { --x: 3vw; --y: -28svh; width: min(19vw, 11svh); }
-  #photos img:nth-child(5) { --x: 27vw; --y: -22svh; }
-  #photos img:nth-child(7) { --x: -23vw; --y: 24svh; width: min(38vw, 22svh); }
-  #photos img:nth-child(9) { --x: 21vw; --y: 31svh; width: min(40vw, 23svh); }
-  #photos img:nth-child(8) { display: block; --x: 8vw; --y: 23svh; width: min(26vw, 16svh); }
+@media (max-aspect-ratio: 4/5) {
+  h1 { width: 55vw; font-size: min(14vw, 9svh); }
+  #photos img:nth-child(1) { left: 12%; --top: 23svh; --size: 22vw; }
+  #photos img:nth-child(2) { left: 37%; --top: 28svh; --size: 24vw; }
+  #photos img:nth-child(3) { left: 65%; --top: 22svh; --size: 32vw; }
+  #photos img:nth-child(4) { left: 94%; --top: 30svh; --size: 26vw; }
+  #photos img:nth-child(5) { left: 7%; top: 51%; --size: 24vw; }
+  #photos img:nth-child(6) { left: 20%; top: 82%; --size: 43vw; --limit: 28svh; --depth: 1.65; }
+  #photos img:nth-child(7) { left: 56%; top: 92%; --size: 32vw; }
+  #photos img:nth-child(8) { left: 86%; top: 78%; --size: 31vw; --limit: 19svh; --depth: 1.25; }
+}
+
+@media (max-width: 700px) {
+  header { grid-template-columns: 1fr auto; gap: 5vw; padding: 8px 4vw; font-size: clamp(12px, 3.5vw, 15px); }
+  nav { grid-column: 1; justify-content: space-between; gap: 0; }
+  .social { gap: .65em; }
 }
 
 @media (max-height: 540px) and (orientation: landscape) {
-  header { padding-block: 2px; font-size: 14px; }
-  nav { gap: 3.5vw; }
-  #photos img { max-width: 24svh; }
-  #photos img:nth-child(3) { --y: -21svh; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, main:has([aria-expanded="true"]) #photos img, #photos img, .reveal, .reveal svg { transition: none; }
+  header { padding-block: 0; font-size: 13px; }
+  #photos img:nth-child(-n+4) {
+    --top: 25svh;
+    --limit: 18svh;
+    --offset-y: max(calc(var(--y, 0px) * var(--depth)), calc(40px - var(--top) + 50%));
+  }
+  #photos img:nth-child(5) { top: 54%; --limit: 24svh; }
 }
