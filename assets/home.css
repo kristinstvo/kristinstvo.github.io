@@ -12,13 +12,15 @@
   unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 @font-face {
-  font-family: "Open Sans";
-  src: url("folio/google/opensans/open-sans-latin-400_700-f975d8c0a1c5adffa385d915a1d7ea9ee3f6b4ba979e7eed93739e3fc105a096.woff2") format("woff2");
+  font-family: Montserrat;
+  src: url("montserrat-latin.woff2") format("woff2");
+  font-weight: 100 900;
   font-display: swap;
 }
 @font-face {
-  font-family: "Open Sans";
-  src: url("folio/google/opensans/open-sans-cyrillic-400_700-590352e6e43ca52b9120cf45b79c69b3dddad8f5544a82048c9e68a6ea4f28c8.woff2") format("woff2");
+  font-family: Montserrat;
+  src: url("montserrat-cyrillic.woff2") format("woff2");
+  font-weight: 100 900;
   font-display: swap;
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
@@ -29,7 +31,7 @@
   --gutter: max(22px, 1.9vw);
   background: #fbfbfa;
   color: var(--ink);
-  font: 400 16px/1.5 "Open Sans", Arial, sans-serif;
+  font: 400 16px/1.5 Montserrat, Arial, sans-serif;
 }
 * { box-sizing: border-box; }
 body, h1, h2, p { margin: 0; }
@@ -91,7 +93,10 @@ body:has(nav [aria-expanded="true"]) nav [aria-current] { background: transparen
 
 .intro { margin: 5.25vw 0 4.65vw; }
 h1, h2, .caption strong {
-  font: 400 max(25px, 2.3vw)/1.2 Manrope, Arial, sans-serif;
+  font-size: max(25px, 2.3vw);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -.02em;
 }
 h1 { font-size: 7.5vw; line-height: 1; }
 .name {
@@ -314,7 +319,6 @@ dialog:has(.cover) button { background: #fff; z-index: 1; border-radius: 50%; to
   nav { grid-area: 2/1/3/-1; justify-self: center; width: min(100%, 520px); }
   nav > * { flex: 1 0 auto; padding: 11px .3em; }
   .intro { margin: 10vw 0; }
-  h1 { font-size: 8.1vw; }
   .intro p { font-size: clamp(17px, 3vw, 22px); margin-top: 2vw; }
   .section-head { margin-bottom: 16px; flex-wrap: wrap; row-gap: 2px; }
   .section-head p { order: 1; width: 100%; }
@@ -330,12 +334,12 @@ dialog:has(.cover) button { background: #fff; z-index: 1; border-radius: 50%; to
   nav { font-size: clamp(12px, 3.45vw, 15px); }
   nav > * { gap: .32em; }
   nav .icon { width: 1.05em; }
-  h1 { font-size: 13.2vw; }
+  h1 { font-size: 11.8vw; }
   .name { display: grid; grid-template-columns: auto auto; justify-content: start; gap: .04em .12em; }
   .name > :last-child { grid-column: 1/-1; text-align: left; }
   .brackets { font-size: .85em; }
   .intro p { margin-top: 4vw; max-width: 23em; text-wrap: balance; }
-  h2 { font-size: 5.65vw; }
+  h2 { font-size: 5.35vw; }
   .views button { width: 9vw; }
   .caption strong { font-size: 4.45vw; }
   .caption small { font-size: 13px; }
