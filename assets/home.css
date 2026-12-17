@@ -121,6 +121,81 @@ h1 span:last-child { text-align: right; }
 }
 .intro p span { white-space: nowrap; }
 
+html { scroll-snap-type: y proximity; }
+.intro, #pictures { scroll-snap-align: start; }
+#pictures {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: #335993;
+  color: white;
+}
+/* The left third of the Bali frame is clear sky. */
+.sky {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 285%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left 67%;
+  filter: brightness(.67) contrast(3.6) saturate(1.5);
+  z-index: -2;
+}
+#pictures::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#102d60a6, #183f7d33 50%, #102d60a6);
+  z-index: -1;
+}
+.photo-story {
+  --width: min(62vw, 56svh);
+  display: grid;
+  width: var(--width);
+  gap: calc(var(--width) * .16);
+  font: 450 calc(var(--width) * .1)/1 "Overused Grotesk", Arial, sans-serif;
+  letter-spacing: -.026em;
+  outline-color: white;
+  outline-offset: .5em;
+}
+.photo-line {
+  display: flex;
+  align-items: center;
+  gap: .4em;
+}
+.photo-line:first-child span { margin-right: auto; }
+.photo-line:last-child span { margin-left: auto; }
+.photo-stack { position: relative; aspect-ratio: 4/3; }
+.photo-stack::before, .photo-stack::after {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-53%);
+  font-size: 2.65em;
+  font-weight: 350;
+}
+.photo-stack::before { content: "("; right: 116%; }
+.photo-stack::after { content: ")"; left: 116%; }
+.photo-stack img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  box-shadow: 0 2px 8px #10203926;
+}
+.photo-stack img:nth-child(2) { transform: translate(4%, -3%) rotate(5deg); }
+.photo-stack img:nth-child(3) { transform: translate(-2%, 1%) rotate(-7deg); }
+.photo-stack img:nth-child(4) { transform: translate(2%, 2%) rotate(3deg); }
+.photo-stack img:nth-child(5) { transform: translate(-3%, -2%) rotate(-4deg); }
+.photo-stack img:nth-child(6) { transform: translate(1%, -1%) rotate(6deg); }
+.photo-stack img:nth-child(7) { transform: translate(-1%, 2%) rotate(-3deg); }
+.photo-stack img:nth-child(8) { transform: rotate(1deg); }
+.photo-stack img:not(:first-child, .shown) { visibility: hidden; }
+
 h2, .caption strong {
   font-size: max(25px, 2.3vw);
   font-weight: 400;
