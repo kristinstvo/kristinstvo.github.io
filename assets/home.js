@@ -1,23 +1,3 @@
-for (const trigger of document.querySelectorAll('.brand, .name')) {
-  const reveal = open => trigger.setAttribute('aria-expanded', String(open));
-  trigger.addEventListener('pointerenter', event => {
-    if (event.pointerType === 'mouse') reveal(true);
-  });
-  trigger.addEventListener('pointerleave', event => {
-    if (event.pointerType === 'mouse') reveal(false);
-  });
-  trigger.addEventListener('click', event => {
-    if (event.pointerType !== 'mouse') reveal(trigger.getAttribute('aria-expanded') !== 'true');
-  });
-  trigger.addEventListener('blur', () => reveal(false));
-  document.addEventListener('pointerdown', event => {
-    if (!trigger.contains(event.target)) reveal(false);
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') reveal(false);
-  });
-}
-
 const projects = document.querySelector('.projects');
 const views = document.querySelectorAll('.views button');
 for (const view of views) {
