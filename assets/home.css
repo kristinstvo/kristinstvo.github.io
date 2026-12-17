@@ -19,7 +19,7 @@
 :root {
   --ink: #101010;
   --paper: #fcfcfb;
-  --lime: #8ace00;
+  --hero-accent: #bde3ff;
   --blue: #314ffe;
   --gray: #535451;
   --gutter: 4.5vw;
@@ -70,7 +70,7 @@ nav {
 nav > * { display: grid; align-items: center; min-height: 44px; }
 nav > :hover, nav > :focus-visible {
   text-decoration: underline;
-  text-decoration-color: var(--lime);
+  text-decoration-color: var(--hero-accent);
   text-underline-offset: .3em;
   outline-color: white;
 }
@@ -107,7 +107,7 @@ nav > :hover, nav > :focus-visible {
     linear-gradient(90deg, rgb(12 12 6 / .46), rgb(12 12 6 / .32) 36%, rgb(12 12 6 / .08) 57%);
 }
 h1 {
-  color: var(--lime);
+  color: var(--hero-accent);
   font: 700 min(19.75vw, 33.5svh)/.645 "Helvetica Neue", "Overused Grotesk", Arial, sans-serif;
   letter-spacing: -.04em;
   margin-left: -.048em;
