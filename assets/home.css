@@ -152,12 +152,12 @@ html { scroll-snap-type: y proximity; }
   background: linear-gradient(#102d60a6, #183f7d33 50%, #102d60a6);
   z-index: -1;
 }
+main { --print-width: min(62vw, 56svh); }
 .photo-story {
-  --width: min(62vw, 56svh);
   display: grid;
-  width: var(--width);
-  gap: calc(var(--width) * .16);
-  font: 450 calc(var(--width) * .1)/1 "Overused Grotesk", Arial, sans-serif;
+  width: var(--print-width);
+  gap: calc(var(--print-width) * .16);
+  font: 450 calc(var(--print-width) * .1)/1 "Overused Grotesk", Arial, sans-serif;
   letter-spacing: -.026em;
   outline-color: white;
   outline-offset: .5em;
@@ -195,6 +195,37 @@ html { scroll-snap-type: y proximity; }
 .photo-stack img:nth-child(7) { transform: translate(-1%, 2%) rotate(-3deg); }
 .photo-stack img:nth-child(8) { transform: rotate(1deg); }
 .photo-stack img:not(:first-child, .shown) { visibility: hidden; }
+
+/* Keep both sections in the scroll flow, with one portrait above the sky. */
+.zoom main { isolation: isolate; }
+.zoom .intro, .zoom #pictures {
+  min-height: 100dvh;
+  isolation: auto;
+  background: transparent;
+}
+.zoom h1, .zoom .intro p { transform: translateY(var(--scrolled)); }
+.zoom .sky, .zoom #pictures::before { position: fixed; }
+.zoom .sky { z-index: -4; }
+.zoom #pictures::before { z-index: -3; }
+.zoom .hero-photo, .zoom .photo-story {
+  position: fixed;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+}
+.zoom .hero-photo {
+  width: calc(100% + (var(--print-width) - 100%) * var(--zoom));
+  height: calc(100% + (var(--print-width) * .75 - 100%) * var(--zoom));
+}
+.zoom .intro::after { position: fixed; pointer-events: none; }
+.zoom .intro::after, .zoom h1, .zoom .intro p, .zoom header {
+  opacity: calc(1 - var(--zoom) * 4);
+}
+.zoom .photo-story {
+  opacity: calc((var(--zoom) - .9) * 10);
+  pointer-events: none;
+}
+.zoom .photo-story.ready { pointer-events: auto; }
+.zoom .photo-stack img:not(.shown) { visibility: hidden; }
 
 h2, .caption strong {
   font-size: max(25px, 2.3vw);

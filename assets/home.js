@@ -1,5 +1,5 @@
 const story = document.querySelector('.photo-story');
-const prints = story.querySelectorAll('img:not(:first-child)');
+const prints = story.querySelectorAll('img');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let photoTimer;
 let step = 0;
@@ -21,16 +21,72 @@ function changePrint() {
   step = (step + 1) % (2 * prints.length);
 }
 
-let inView = false;
-function updatePlayback() {
+const root = document.documentElement;
+const pictures = document.querySelector('#pictures');
+let distance;
+let progress;
+let frame;
+let lastTime;
+
+function setStackReady(ready) {
+  if (ready === story.classList.contains('ready')) return;
+  story.classList.toggle('ready', ready);
   clearInterval(photoTimer);
-  if (inView && !reducedMotion.matches) photoTimer = setInterval(changePrint, 550);
+  if (ready) {
+    // Let the portrait settle between the brackets before covering it.
+    photoTimer = setTimeout(() => {
+      changePrint();
+      photoTimer = setInterval(changePrint, 550);
+    }, 1050);
+  } else {
+    step = 0;
+    paused = false;
+    for (const print of prints) print.classList.remove('shown');
+  }
 }
-reducedMotion.addEventListener('change', updatePlayback);
-new IntersectionObserver(([entry]) => {
-  inView = entry.intersectionRatio >= .75;
-  updatePlayback();
-}, { threshold: .75 }).observe(story);
+
+function drawZoom(time) {
+  const target = Math.max(0, Math.min(1, window.scrollY / distance));
+  // Smooth fast wheel and Page Down jumps without intercepting scrolling.
+  const elapsed = Math.max(0, time - lastTime);
+  progress += (target - progress) * (1 - Math.exp(-elapsed / 85));
+  if (Math.abs(target - progress) < .0005) progress = target;
+  lastTime = time;
+  const zoom = progress * progress * (3 - 2 * progress);
+  root.style.setProperty('--zoom', zoom);
+  root.style.setProperty('--scrolled', Math.min(window.scrollY, distance) + 'px');
+  setStackReady(zoom > .995);
+  frame = progress === target ? null : requestAnimationFrame(drawZoom);
+}
+
+function onScroll() {
+  if (frame) return;
+  lastTime = performance.now();
+  frame = requestAnimationFrame(drawZoom);
+}
+
+function setupZoom() {
+  cancelAnimationFrame(frame);
+  frame = null;
+  root.classList.toggle('zoom', !reducedMotion.matches);
+  window.removeEventListener('scroll', onScroll);
+  if (reducedMotion.matches) {
+    setStackReady(false);
+    return;
+  }
+  distance = pictures.offsetTop;
+  progress = Math.max(0, Math.min(1, window.scrollY / distance));
+  lastTime = performance.now();
+  drawZoom(lastTime);
+  window.addEventListener('scroll', onScroll, { passive: true });
+}
+
+story.addEventListener('focus', () => {
+  if (story.matches(':focus-visible')) pictures.scrollIntoView();
+});
+reducedMotion.addEventListener('change', setupZoom);
+window.addEventListener('resize', setupZoom);
+setupZoom();
 
 const projects = document.querySelector('.projects');
 const views = document.querySelectorAll('.views button');
