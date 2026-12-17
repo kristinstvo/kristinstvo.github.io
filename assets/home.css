@@ -1,3 +1,17 @@
+/* Fancy Components uses the 2023 release. The newer Light adds Cyrillic. */
+@font-face {
+  font-family: "Overused Grotesk";
+  src: url("overused-grotesk.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Overused Grotesk";
+  src: url("overused-grotesk-light.woff2") format("woff2");
+  font-weight: 300;
+  font-display: swap;
+  unicode-range: U+0400-04FF;
+}
 @font-face {
   font-family: Manrope;
   src: url("manrope-latin.woff2") format("woff2");
@@ -92,68 +106,60 @@ nav [aria-current], nav [aria-expanded="true"] { background: var(--ink); color: 
 body:has(nav [aria-expanded="true"]) nav [aria-current] { background: transparent; color: var(--ink); }
 
 .intro { margin: 5.25vw 0 4.65vw; }
-h1, h2, .caption strong {
+h2, .caption strong {
   font-size: max(25px, 2.3vw);
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: -.02em;
 }
-h1 { font-size: 7.5vw; line-height: 1; }
-.name {
-  display: flex;
-  align-items: center;
-  min-height: 1.3em;
-  margin-left: -.055em;
-  gap: .16em;
-  touch-action: manipulation;
+h1 {
+  font: 300 min(60px, 8vw)/1 "Overused Grotesk", sans-serif;
+  color: #ff5941;
+  text-transform: lowercase;
 }
-.brackets {
+.name {
+  --size: 100px;
+  --inset: 8px;
+  --offset: 16px;
+  --motion: .3s cubic-bezier(.25, .1, .35, 1);
   display: flex;
   align-items: center;
-  font-size: .94em;
-  letter-spacing: -.06em;
+  white-space: nowrap;
+  text-transform: inherit;
+  touch-action: manipulation;
+  /* Reserve the full hover area so both text halves travel equally. */
+  padding-inline: calc(var(--size) / 2);
+  transition: padding-inline var(--motion);
 }
 #portrait {
-  display: grid;
-  place-items: center;
-  position: relative;
   width: 0;
-  height: 1.25em;
-  transition: width .65s cubic-bezier(.22, 1, .36, 1);
+  height: var(--size);
+  margin: var(--offset) var(--inset) 0;
+  overflow: hidden;
+  transition: width var(--motion);
 }
 #portrait img {
-  position: absolute;
-  width: 1.23em;
-  height: 1.23em;
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  border-radius: 24%;
-  opacity: 0;
-  transform: rotate(8deg) scale(.2);
-  transition: transform .32s, opacity .16s;
-  pointer-events: none;
 }
-#portrait svg {
-  position: absolute;
-  width: .56em;
-  bottom: 95%;
-  left: 80%;
-  fill: none;
-  stroke: var(--blue);
-  stroke-width: 4.6;
-  stroke-linecap: round;
-  opacity: 0;
-  transform: scale(.5);
-  transform-origin: bottom left;
-  transition: transform .16s, opacity .16s;
-  pointer-events: none;
+.name[aria-expanded="true"] {
+  /* Motion spring, duration 400ms, bounce 0, sampled every 10ms. */
+  --motion: .4s cubic-bezier(.2, .72, .25, 1);
+  padding-inline: 0;
 }
-.name[aria-expanded="true"] #portrait { width: 1.55em; }
-.name[aria-expanded="true"] #portrait img {
-  opacity: 1;
-  transform: rotate(-7deg) scale(1);
-  transition: transform .55s cubic-bezier(.2, 1.35, .36, 1) .08s, opacity .22s .08s;
+.name[aria-expanded="true"] #portrait { width: var(--size); }
+@supports (transition-timing-function: linear(0, 1)) {
+  .name[aria-expanded="true"] {
+    --motion: .4s linear(
+      0, .02288, .07881, .1532, .23607, .32075, .40298, .48017, .55091, .61457,
+      .67107, .72065, .76377, .80098, .83289, .8601, .88319, .90271, .91914, .93293,
+      .94448, .95411, .96213, .9688, .97432, .9789, .98267, .98579, .98836, .99047,
+      .99221, .99364, .99481, .99576, .99655, .99719, .99771, .99814, .99848, .99877, 1
+    );
+  }
 }
-.name[aria-expanded="true"] #portrait svg { opacity: 1; transform: none; transition-delay: .28s; }
 .intro p { margin-top: 1.15vw; color: var(--gray); font-size: max(19px, 2vw); }
 .intro p span { white-space: nowrap; }
 
@@ -330,14 +336,14 @@ dialog:has(.cover) button { background: #fff; z-index: 1; border-radius: 50%; to
   .projects[data-view="list"] .caption strong { font-size: 16px; }
   .projects[data-view="list"] .caption small { font-size: 12px; }
 }
+@media (max-width: 639px) {
+  h1 { font-size: 24px; line-height: 32px; }
+  .name { --size: 30px; --inset: 1px; --offset: 4px; }
+}
 @media (max-width: 540px) {
   nav { font-size: clamp(12px, 3.45vw, 15px); }
   nav > * { gap: .32em; }
   nav .icon { width: 1.05em; }
-  h1 { font-size: 11.8vw; }
-  .name { display: grid; grid-template-columns: auto auto; justify-content: start; gap: .04em .12em; }
-  .name > :last-child { grid-column: 1/-1; text-align: left; }
-  .brackets { font-size: .85em; }
   .intro p { margin-top: 4vw; max-width: 23em; text-wrap: balance; }
   h2 { font-size: 5.35vw; }
   .views button { width: 9vw; }
