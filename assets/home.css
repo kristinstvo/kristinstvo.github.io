@@ -83,7 +83,7 @@ nav > :hover, nav > :focus-visible {
   justify-content: flex-end;
   min-height: 100vh;
   min-height: 100svh;
-  padding: 100px var(--gutter) 8svh;
+  padding: min(100px, 22svh) var(--gutter) 8svh;
   background: #242519;
   color: white;
 }
@@ -108,12 +108,14 @@ nav > :hover, nav > :focus-visible {
 }
 h1 {
   color: var(--lime);
-  font: 700 min(15vw, 26svh)/.765 "Helvetica Neue", "Overused Grotesk", Arial, sans-serif;
+  font: 700 min(19.75vw, 33.5svh)/.645 "Helvetica Neue", "Overused Grotesk", Arial, sans-serif;
   letter-spacing: -.04em;
   margin-left: -.048em;
 }
+h1 span { display: block; }
+h1 span:last-child { text-align: right; }
 .intro p {
-  margin-top: min(5.4vw, 9svh);
+  margin-top: min(6.3vw, 10svh);
   font: 450 clamp(19px, 2.05vw, 44px)/1.08 "Overused Grotesk", Arial, sans-serif;
   letter-spacing: -.026em;
 }
@@ -290,7 +292,7 @@ dialog:has(.cover) button { background: #fff; z-index: 1; border-radius: 50%; to
   .intro { padding-bottom: 7svh; }
   .intro p { font-size: clamp(18px, 3vw, 29px); }
   .intro p span { display: block; }
-  h1 { font-size: min(21vw, 22svh); }
+  h1 { font-size: min(24vw, 26svh); line-height: .68; }
   .hero-photo { object-position: 55% top; }
   .intro::after {
     background:
@@ -303,7 +305,8 @@ dialog:has(.cover) button { background: #fff; z-index: 1; border-radius: 50%; to
   #projects { padding-block: 12vw; }
 }
 @media (max-aspect-ratio: 3/4) {
-  h1 { font-size: 25vw; }
+  .intro { padding-bottom: 10svh; }
+  h1 { font-size: 26vw; }
   .hero-photo { object-position: 57% top; }
   .intro p { font-size: clamp(18px, 5.4vw, 30px); margin-top: 10vw; }
 }
