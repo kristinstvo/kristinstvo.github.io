@@ -1,36 +1,37 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#efeee5">
-  <title>Кристина Попова — kristinstvo</title>
-  <meta name="description" content="Кристина Попова — продуктовый дизайнер и редактор. Дизайн цифровых продуктов и фотография на Fujifilm X-T20.">
+  <meta name="theme-color" content="#fcfcfb">
+  <title>Kristina Popova — kristinstvo</title>
+  <meta name="description" content="Kristina Popova, product designer and UX writer with 2+ years of experience. Selected projects and photography.">
   <link rel="canonical" href="https://kristinstvo.com/">
-  <meta property="og:title" content="Кристина Попова — kristinstvo">
+  <meta property="og:title" content="Kristina Popova — kristinstvo">
   <meta property="og:image" content="https://kristinstvo.com/media/6f02c5a5b595f86b2a3367e2.jpg">
   <link rel="icon" href="/favicon.ico">
+  <link rel="preload" href="/assets/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/home.css">
   <script src="/assets/home.js" defer></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></symbol>
-    <symbol id="rosette" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5">
-      <ellipse id="petal" cx="20" cy="20" rx="8" ry="18"/>
-      <use href="#petal" transform="rotate(30 20 20)"/>
-      <use href="#petal" transform="rotate(60 20 20)"/>
-      <use href="#petal" transform="rotate(90 20 20)"/>
-      <use href="#petal" transform="rotate(120 20 20)"/>
-      <use href="#petal" transform="rotate(150 20 20)"/>
-      <circle cx="20" cy="20" r="3" fill="currentColor"/>
-    </symbol>
   </svg>
   <header>
-    <a class="brand" href="/" aria-label="kristinstvo" title="kristinstvo">
-      <svg aria-hidden="true"><use href="#rosette"/></svg>
-    </a>
-    <nav aria-label="Навигация" lang="en">
+    <button class="brand" aria-label="kristinstvo" aria-expanded="false" aria-controls="nickname">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <g fill="currentColor">
+          <ellipse cx="24" cy="24" rx="10" ry="24" transform="rotate(-12 24 24)"/>
+          <ellipse cx="24" cy="24" rx="10" ry="24" transform="rotate(33 24 24)"/>
+          <ellipse cx="24" cy="24" rx="10" ry="24" transform="rotate(78 24 24)"/>
+          <ellipse cx="24" cy="24" rx="10" ry="24" transform="rotate(123 24 24)"/>
+        </g>
+        <path d="m17 20 1 3m8-5 1 3m-11 7c5 7 15 5 17-4" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <span id="nickname">kristinstvo</span>
+    </button>
+    <nav aria-label="Main">
       <a href="#projects">projects</a>
       <button aria-haspopup="dialog" aria-controls="about">about</button>
       <button aria-haspopup="dialog" aria-controls="contact">contact</button>
@@ -40,33 +41,35 @@
 
   <main>
     <div class="intro">
-      <h1><em>Кристина Попова</em> — дизайн<br>
-        цифровых продуктов<br>
-        и фотография на <span>Fujifilm X-T20.</span></h1>
-      <div class="collage">
-        <a href="/photos/" class="print" aria-label="Мои фотографии">
-          <img src="/assets/ornament.svg" alt="">
-        </a>
-        <button class="portrait" aria-haspopup="dialog" aria-controls="about" aria-label="О Кристине">
-          <img src="/media/9ecb338485dc7d59fce23dd1.jpg" alt="Кристина Попова на фоне гор" fetchpriority="high">
+      <h1>
+        <button class="name" aria-label="Kristina Popova" aria-controls="portrait" aria-expanded="false">
+          <span>kristina</span>
+          <span class="brackets" aria-hidden="true">(<span id="portrait">
+            <img src="/media/894beda52eea2a431514f466.jpg" alt="" draggable="false">
+            <svg viewBox="0 0 60 48">
+              <path d="M4 4q2 11 0 21"/>
+              <path d="M19 32Q26 18 36 12"/>
+              <path d="M27 43Q39 39 55 41"/>
+            </svg>
+          </span>)</span>
+          <span>popova</span>
         </button>
+      </h1>
+      <div class="facts">
+        <p>Product designer <span>&amp; UX writer</span></p>
+        <p>2+ years <span>of experience</span></p>
       </div>
-      <button class="ticker" aria-label="Давайте поработаем вместе. Открыть контакты" aria-haspopup="dialog" aria-controls="contact">
-        <span class="ticker-track" aria-hidden="true">
-          <span>Давайте поработаем вместе <svg><use href="#rosette"/></svg></span>
-        </span>
-      </button>
     </div>
 
     <section id="projects" aria-labelledby="projects-title">
       <div class="section-head">
-        <h2 id="projects-title">Избранные проекты<sup>02</sup></h2>
-        <p>Демонстрационные кейсы</p>
-        <div class="views" role="group" aria-label="Вид проектов">
-          <button aria-label="Сетка" aria-pressed="true" data-view="grid">
+        <h2 id="projects-title">Selected projects<sup>02</sup></h2>
+        <p>Concept projects</p>
+        <div class="views" role="group" aria-label="Project layout">
+          <button aria-label="Grid" aria-pressed="true" data-view="grid">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M2 2h9v9H2zm11 0h9v9h-9zM2 13h9v9H2zm11 0h9v9h-9z"/></svg>
           </button>
-          <button aria-label="Список" aria-pressed="false" data-view="list">
+          <button aria-label="List" aria-pressed="false" data-view="list">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg>
           </button>
         </div>
@@ -78,37 +81,37 @@
             <span class="phone explore">
               <span class="status">9:41</span>
               <b>roam✳</b>
-              <strong>Куда поедем?</strong>
-              <span class="search">⌕　 Найти место</span>
-              <span class="filters"><b>Все</b>　 Природа　　 Горы　　 Еда</span>
-              <span class="destination"><img src="/media/4b010a75009197f56c721a91.jpg" alt=""><b>Бали</b>Индонезия</span>
-              <span class="destination"><img src="/media/1ac820823e6a148a35a1a138.jpg" alt=""><b>Кинтамани</b>Индонезия</span>
+              <strong>Where to?</strong>
+              <span class="search">⌕　 Search places</span>
+              <span class="filters"><b>All</b>　 Nature　　 Mountains　　 Food</span>
+              <span class="destination"><img src="/media/4b010a75009197f56c721a91.jpg" alt=""><b>Bali</b>Indonesia</span>
+              <span class="destination"><img src="/media/1ac820823e6a148a35a1a138.jpg" alt=""><b>Kintamani</b>Indonesia</span>
             </span>
             <span class="phone route">
               <span class="status">9:41</span>
-              <span class="destination"><img src="/media/cbfd64e8395412cd747ad09f.jpg" alt=""><b>Кинтамани</b>Бали, Индонезия</span>
+              <span class="destination"><img src="/media/cbfd64e8395412cd747ad09f.jpg" alt=""><b>Kintamani</b>Bali, Indonesia</span>
               <span class="itinerary">
-                <b>Пешком　　 6 часов　　 12 км</b>
-                <strong>О маршруте</strong>
-                Начните утро на рассвете у озера Батур и поднимитесь к смотровым площадкам.
-                <b>Начать маршрут　 →</b>
+                <b>Walking　　 6 hrs　　 12 km</b>
+                <strong>About this route</strong>
+                Start at Lake Batur at sunrise and walk up to the viewpoints.
+                <b>Start route　 →</b>
               </span>
             </span>
           </span>
-          <span class="caption"><strong>Roam — маршруты для путешествий</strong><small>Продуктовый дизайн · iOS</small></span>
+          <span class="caption"><strong>Roam — travel routes</strong><small>Product design · iOS</small></span>
           <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
         </button>
 
         <button class="project" aria-controls="forma" aria-haspopup="dialog">
           <span class="cover forma" aria-hidden="true">
             <span class="gallery">
-              <span class="gallery-menu"><b>✳</b> Выставки　　　 Коллекция　　　 О галерее <span>Билеты ↗</span></span>
+              <span class="gallery-menu"><b>✳</b> Exhibitions　　　 Collection　　　 About <span>Tickets ↗</span></span>
               <span class="gallery-title">Forma</span>
               <img src="/media/89df83d3a1def291f21534bc.jpg" alt="">
-              <span class="sticker">Новая<br>выставка<br>↗</span>
+              <span class="sticker">New<br>show<br>↗</span>
             </span>
           </span>
-          <span class="caption"><strong>Forma — сайт галереи</strong><small>Веб-дизайн · Арт-дирекшн</small></span>
+          <span class="caption"><strong>Forma — gallery website</strong><small>Web design · Art direction</small></span>
           <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
         </button>
       </div>
@@ -116,29 +119,29 @@
   </main>
 
   <dialog id="about" aria-labelledby="about-title">
-    <form method="dialog"><button aria-label="Закрыть">×</button></form>
-    <h2 id="about-title">Обо мне</h2>
-    <p>Я Кристина Попова, продуктовый редактор и дизайнер. Больше двух лет работаю с интерфейсами и текстами для цифровых продуктов.</p>
-    <p>В путешествиях снимаю людей и места на Fujifilm X-T20. Люблю яркие цвета и детали, по которым можно узнать город.</p>
-    <a href="/photos/">Мои фотографии ↗</a>
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <h2 id="about-title">About me</h2>
+    <p>I’m Kristina Popova. I’ve spent more than two years designing interfaces and writing the words people see in them.</p>
+    <p>I photograph people and places with my Fujifilm X-T20. I look for bold colors and the little details that make a city recognizable.</p>
+    <a href="/photos/">My photos ↗</a>
   </dialog>
   <dialog id="contact" aria-labelledby="contact-title">
-    <form method="dialog"><button aria-label="Закрыть">×</button></form>
-    <h2 id="contact-title">Контакты</h2>
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <h2 id="contact-title">Contact</h2>
     <a href="https://t.me/kristinstvoo">Telegram ↗</a>
     <a href="https://wa.me/79500268646">WhatsApp ↗</a>
   </dialog>
   <dialog id="roam" aria-labelledby="roam-title">
-    <form method="dialog"><button aria-label="Закрыть">×</button></form>
+    <form method="dialog"><button aria-label="Close">×</button></form>
     <h2 id="roam-title">Roam</h2>
-    <p>Концепт приложения для путешествий. Выбираешь место, смотришь длину и время прогулки и открываешь маршрут. На обложке — прогулка по Кинтамани на Бали.</p>
-    <a href="/bali/">Фотографии с Бали ↗</a>
+    <p>A concept for a travel app. Pick a destination, check the walking distance and duration, then open the route. This one takes you through Kintamani, Bali.</p>
+    <a href="/bali/">Photos from Bali ↗</a>
   </dialog>
   <dialog id="forma" aria-labelledby="forma-title">
-    <form method="dialog"><button aria-label="Закрыть">×</button></form>
+    <form method="dialog"><button aria-label="Close">×</button></form>
     <h2 id="forma-title">Forma</h2>
-    <p>Концепт сайта галереи. Главная страница работает как афиша. С неё можно перейти к текущей выставке, посмотреть коллекцию и выбрать билеты.</p>
-    <a href="/saint-petersburg/">Фотографии из Петербурга ↗</a>
+    <p>A gallery website concept. The homepage doubles as an exhibition poster and lets visitors explore the collection or book tickets.</p>
+    <a href="/saint-petersburg/">Photos from St. Petersburg ↗</a>
   </dialog>
 </body>
 </html>
