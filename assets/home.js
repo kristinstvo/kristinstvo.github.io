@@ -1,23 +1,7 @@
-const nameButton = document.querySelector('.name');
-const reveal = open => nameButton.setAttribute('aria-expanded', String(open));
-
-nameButton.addEventListener('pointerenter', event => {
-  if (event.pointerType === 'mouse') reveal(true);
-});
-nameButton.addEventListener('pointerleave', event => {
-  if (event.pointerType === 'mouse') reveal(false);
-});
-nameButton.addEventListener('click', event => {
-  if (event.pointerType === 'mouse') return;
-  reveal(nameButton.getAttribute('aria-expanded') !== 'true');
-});
-nameButton.addEventListener('blur', () => reveal(false));
-document.addEventListener('pointerdown', event => {
-  if (!nameButton.contains(event.target)) reveal(false);
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') reveal(false);
-});
+// Repeat one message across the viewport and move exactly one copy per cycle.
+const track = document.querySelector('.ticker-track');
+const message = track.firstElementChild;
+for (let i = 1; i < 6; i++) track.append(message.cloneNode(true));
 
 const projects = document.querySelector('.projects');
 const views = document.querySelectorAll('.views button');
@@ -38,6 +22,9 @@ for (const button of document.querySelectorAll('[aria-haspopup="dialog"]')) {
     button.setAttribute('aria-expanded', 'true');
   });
   dialog.addEventListener('close', () => button.setAttribute('aria-expanded', 'false'));
+}
+
+for (const dialog of document.querySelectorAll('dialog')) {
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;
     const rect = dialog.getBoundingClientRect();

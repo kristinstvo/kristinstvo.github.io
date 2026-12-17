@@ -3,65 +3,59 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fafafa">
+  <meta name="theme-color" content="#efeee5">
   <title>Кристина Попова — kristinstvo</title>
   <meta name="description" content="Кристина Попова — продуктовый дизайнер и редактор. Дизайн цифровых продуктов и фотография на Fujifilm X-T20.">
   <link rel="canonical" href="https://kristinstvo.com/">
   <meta property="og:title" content="Кристина Попова — kristinstvo">
   <meta property="og:image" content="https://kristinstvo.com/media/6f02c5a5b595f86b2a3367e2.jpg">
   <link rel="icon" href="/favicon.ico">
-  <link rel="preload" href="/assets/overused-grotesk-light.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/overused-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/montserrat-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/home.css">
   <script src="/assets/home.js" defer></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></symbol>
-    <symbol id="camera" viewBox="0 0 24 24"><path d="M3 6.5h4L9 3h6l2 3.5h4a1.5 1.5 0 0 1 1.5 1.5v11a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 19V8A1.5 1.5 0 0 1 3 6.5Z"/><circle cx="12" cy="13" r="4.3"/></symbol>
+    <symbol id="rosette" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5">
+      <ellipse id="petal" cx="20" cy="20" rx="8" ry="18"/>
+      <use href="#petal" transform="rotate(30 20 20)"/>
+      <use href="#petal" transform="rotate(60 20 20)"/>
+      <use href="#petal" transform="rotate(90 20 20)"/>
+      <use href="#petal" transform="rotate(120 20 20)"/>
+      <use href="#petal" transform="rotate(150 20 20)"/>
+      <circle cx="20" cy="20" r="3" fill="currentColor"/>
+    </symbol>
   </svg>
   <header>
-    <a class="brand" href="/" aria-label="kristinstvo">
-      <svg viewBox="0 0 48 48" aria-hidden="true">
-        <g fill="currentColor">
-          <ellipse cx="24" cy="24" rx="10" ry="24" transform="rotate(-12 24 24)"/>
-          <ellipse cx="24" cy="24" rx="10" ry="24" transform="rotate(33 24 24)"/>
-          <ellipse cx="24" cy="24" rx="10" ry="24" transform="rotate(78 24 24)"/>
-          <ellipse cx="24" cy="24" rx="10" ry="24" transform="rotate(123 24 24)"/>
-        </g>
-        <path d="m17 20 1 3m8-5 1 3m-11 7c5 7 15 5 17-4" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round"/>
-      </svg>
-      kristinstvo
+    <a class="brand" href="/" aria-label="kristinstvo" title="kristinstvo">
+      <svg aria-hidden="true"><use href="#rosette"/></svg>
     </a>
     <nav aria-label="Навигация" lang="en">
-      <a href="#projects" aria-current="page">
-        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="15" rx="3"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M2 12q10 3 20 0M12 12v4"/></svg>projects
-      </a>
-      <button aria-haspopup="dialog" aria-controls="about">
-        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg>about
-      </button>
-      <button aria-haspopup="dialog" aria-controls="contact">
-        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>contact
-      </button>
-      <a href="/photos/"><svg class="icon" aria-hidden="true"><use href="#camera"/></svg>my photos</a>
+      <a href="#projects">projects</a>
+      <button aria-haspopup="dialog" aria-controls="about">about</button>
+      <button aria-haspopup="dialog" aria-controls="contact">contact</button>
+      <a href="/photos/">my photos</a>
     </nav>
-    <a class="telegram" href="https://t.me/kristinstvoo">Telegram <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
   </header>
 
   <main>
     <div class="intro">
-      <h1>
-        <button class="name" aria-label="Кристина Попова" aria-controls="portrait" aria-expanded="false">
-          <span>Кристина (</span>
-          <span id="portrait" aria-hidden="true">
-            <img src="/media/894beda52eea2a431514f466.jpg" alt="" draggable="false">
-          </span>
-          <span>) Попова</span>
+      <h1><em>Кристина Попова</em> — дизайн<br>
+        цифровых продуктов<br>
+        и фотография на <span>Fujifilm X-T20.</span></h1>
+      <div class="collage">
+        <a href="/photos/" class="print" aria-label="Мои фотографии">
+          <img src="/assets/ornament.svg" alt="">
+        </a>
+        <button class="portrait" aria-haspopup="dialog" aria-controls="about" aria-label="О Кристине">
+          <img src="/media/9ecb338485dc7d59fce23dd1.jpg" alt="Кристина Попова на фоне гор" fetchpriority="high">
         </button>
-      </h1>
-      <p>Дизайн цифровых продуктов и фотография на <span>Fujifilm X-T20</span></p>
+      </div>
+      <button class="ticker" aria-label="Давайте поработаем вместе. Открыть контакты" aria-haspopup="dialog" aria-controls="contact">
+        <span class="ticker-track" aria-hidden="true">
+          <span>Давайте поработаем вместе <svg><use href="#rosette"/></svg></span>
+        </span>
+      </button>
     </div>
 
     <section id="projects" aria-labelledby="projects-title">
