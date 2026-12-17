@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#242519">
   <title>Kristina Popova — kristinstvo</title>
-  <meta name="description" content="Kristina Popova, product designer and UX writer with 2+ years of experience. Selected projects and photography.">
+  <meta name="description" content="Kristina Popova, product designer and UX writer with 2+ years of experience. About me, contact and photography.">
   <link rel="canonical" href="https://kristinstvo.com/">
   <meta property="og:title" content="Kristina Popova — kristinstvo">
   <meta property="og:image" content="https://kristinstvo.com/media/kristina-field.jpg">
@@ -20,7 +20,6 @@
   </svg>
   <header>
     <nav aria-label="Main">
-      <a href="#projects">projects</a>
       <button aria-haspopup="dialog" aria-controls="about">about</button>
       <button aria-haspopup="dialog" aria-controls="contact">contact</button>
       <a href="/photos/">my photos</a>
@@ -36,7 +35,23 @@
       <h1><span>kristina</span> <span>popova</span></h1>
       <p>ux-writer and designer <span>with 2+ years of experience</span></p>
     </div>
+  </main>
 
+  <dialog id="about" aria-labelledby="about-title">
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <h2 id="about-title">About me</h2>
+    <p>I’m Kristina Popova. I’ve spent more than two years designing interfaces and writing the words people see in them.</p>
+    <p>I photograph people and places with my Fujifilm X-T20. I look for bold colors and the little details that make a city recognizable.</p>
+    <a href="/photos/">My photos ↗</a>
+  </dialog>
+  <dialog id="contact" aria-labelledby="contact-title">
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <h2 id="contact-title">Contact</h2>
+    <a href="https://t.me/kristinstvoo">Telegram ↗</a>
+    <a href="https://wa.me/79500268646">WhatsApp ↗</a>
+  </dialog>
+
+  <template id="projects-preview">
     <section id="projects" aria-labelledby="projects-title">
       <div class="section-head">
         <h2 id="projects-title">Selected projects<sup>02</sup></h2>
@@ -92,32 +107,19 @@
         </button>
       </div>
     </section>
-  </main>
 
-  <dialog id="about" aria-labelledby="about-title">
-    <form method="dialog"><button aria-label="Close">×</button></form>
-    <h2 id="about-title">About me</h2>
-    <p>I’m Kristina Popova. I’ve spent more than two years designing interfaces and writing the words people see in them.</p>
-    <p>I photograph people and places with my Fujifilm X-T20. I look for bold colors and the little details that make a city recognizable.</p>
-    <a href="/photos/">My photos ↗</a>
-  </dialog>
-  <dialog id="contact" aria-labelledby="contact-title">
-    <form method="dialog"><button aria-label="Close">×</button></form>
-    <h2 id="contact-title">Contact</h2>
-    <a href="https://t.me/kristinstvoo">Telegram ↗</a>
-    <a href="https://wa.me/79500268646">WhatsApp ↗</a>
-  </dialog>
-  <dialog id="roam" aria-labelledby="roam-title">
-    <form method="dialog"><button aria-label="Close">×</button></form>
-    <h2 id="roam-title">Roam</h2>
-    <p>A concept for a travel app. Pick a destination, check the walking distance and duration, then open the route. This one takes you through Kintamani, Bali.</p>
-    <a href="/bali/">Photos from Bali ↗</a>
-  </dialog>
-  <dialog id="forma" aria-labelledby="forma-title">
-    <form method="dialog"><button aria-label="Close">×</button></form>
-    <h2 id="forma-title">Forma</h2>
-    <p>A gallery website concept. The homepage doubles as an exhibition poster and lets visitors explore the collection or book tickets.</p>
-    <a href="/saint-petersburg/">Photos from St. Petersburg ↗</a>
-  </dialog>
+    <dialog id="roam" aria-labelledby="roam-title">
+      <form method="dialog"><button aria-label="Close">×</button></form>
+      <h2 id="roam-title">Roam</h2>
+      <p>A concept for a travel app. Pick a destination, check the walking distance and duration, then open the route. This one takes you through Kintamani, Bali.</p>
+      <a href="/bali/">Photos from Bali ↗</a>
+    </dialog>
+    <dialog id="forma" aria-labelledby="forma-title">
+      <form method="dialog"><button aria-label="Close">×</button></form>
+      <h2 id="forma-title">Forma</h2>
+      <p>A gallery website concept. The homepage doubles as an exhibition poster and lets visitors explore the collection or book tickets.</p>
+      <a href="/saint-petersburg/">Photos from St. Petersburg ↗</a>
+    </dialog>
+  </template>
 </body>
 </html>
