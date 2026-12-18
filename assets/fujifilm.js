@@ -18,27 +18,6 @@ function texture(image) {
   return map;
 }
 
-// Studio light strips reflected by the metal, screen and curved glass.
-function softboxes() {
-  const sides = ['#999','#666','#fff','#252526','#bcbcbc','#777'].map((tone, i) =>
-    surface(128, 128, ctx => {
-      const g = ctx.createLinearGradient(0, 0, 12, 128);
-      g.addColorStop(0, tone);
-      g.addColorStop(.55, '#17171b');
-      g.addColorStop(1, tone);
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, 128, 128);
-      if (i === 3) return;
-      ctx.fillStyle = '#fff';
-      ctx.fillRect(14, 12, 26, 90);
-      ctx.fillRect(92, 4, 7, 114);
-    }));
-  const env = new T.CubeTexture(sides);
-  env.colorSpace = T.SRGBColorSpace;
-  env.needsUpdate = true;
-  return env;
-}
-
 function engraving(text, color) {
   return texture(surface(512, 96, ctx => {
     ctx.font = 'bold 84px Arial, sans-serif';
@@ -103,17 +82,15 @@ function lensFace() {
 // Dimensions in millimetres. The lens faces +Z and the top plate faces +Y.
 function buildBody() {
   const body = new T.Group();
-  const env = softboxes();
-  const finish = (color, shine = 18, reflection = 0) => new T.MeshPhongMaterial({
-    color, shininess: shine, specular: 0x28282a,
-    envMap: reflection ? env : null, reflectivity: reflection, combine: T.MixOperation
-  });
-  const silver = finish(0xbdbec1, 38, .27);
-  const edge = finish(0x85868a, 45, .32);
+  // Broad highlights follow the surface normals as the camera turns.
+  const finish = (color, shininess = 6, specular = 0x101011) =>
+    new T.MeshPhongMaterial({color, shininess, specular});
+  const silver = finish(0xbdbec1, 10, 0x474749);
+  const edge = finish(0x85868a, 12, 0x353537);
   const rubber = finish(0x151517);
-  const metal = finish(0x242426, 44, .065);
-  const black = finish(0x080809, 30);
-  const leather = finish(0x202023, 12);
+  const metal = finish(0x242426, 10, 0x202023);
+  const black = finish(0x080809);
+  const leather = finish(0x202023);
   const grain = texture(surface(384, 192, (ctx, w, h) => {
     ctx.fillStyle = '#ccc';
     ctx.fillRect(0, 0, w, h);
@@ -123,7 +100,7 @@ function buildBody() {
     }
   }));
   leather.map = leather.bumpMap = grain;
-  leather.bumpScale = .18;
+  leather.bumpScale = .07;
 
   function mesh(geometry, material, x, y, z, rx = 0, ry = 0) {
     const part = new T.Mesh(geometry, material);
@@ -151,14 +128,14 @@ function buildBody() {
   // The fine vertical grooves run around the rim, leaving the flat caps smooth.
   function knurl(r, length, x, y, z, bright, rx = front) {
     const map = texture(surface(512, 8, ctx => {
-      ctx.fillStyle = bright ? '#ddd' : '#303033';
+      ctx.fillStyle = bright ? '#c9c9cb' : '#28282b';
       ctx.fillRect(0, 0, 512, 8);
       for (let i = 0; i < 512; i += 4) {
-        ctx.fillStyle = bright ? '#606064' : '#080809';
+        ctx.fillStyle = bright ? '#909093' : '#141416';
         ctx.fillRect(i, 0, 2, 8);
       }
     }));
-    const mat = finish(0xffffff, 28);
+    const mat = finish(0xffffff);
     mat.map = map;
     mesh(new T.CylinderGeometry(r, r, length, 80, 1, true), mat, x, y, z, rx);
   }
@@ -229,8 +206,8 @@ function buildBody() {
   ring(31, .5, edge, x, y, 87.5);
   face(30.6, lensFace(), x, y, 88.1);
   const glass = new T.MeshPhongMaterial({
-    color: 0x0a1012, specular: 0xaaaabb, shininess: 48, transparent: true,
-    opacity: .21, envMap: env, reflectivity: .65, combine: T.AddOperation
+    color: 0x0a1012, specular: 0x485258, shininess: 12, transparent: true,
+    opacity: .19
   });
   const element = mesh(new T.SphereGeometry(22, 48, 20), glass, x, y, 88);
   element.scale.z = .19;
@@ -246,7 +223,7 @@ function buildBody() {
   // Tilting LCD, rubber eyecup and rear controls. Left/right are reversed from behind.
   box(82, 54, 5.5, 1.8, black, 10.5, -9.3, -17.6);
   box(79, 51, 1.3, .6, metal, 10.5, -9.3, -20.4);
-  const lcd = finish(0x12151b, 55, .058);
+  const lcd = finish(0x191c22, 8, 0x202328);
   box(68, 44, 1, .5, lcd, 10.5, -9.3, -21);
   box(40, 20, 5, 3, rubber, 7, 27.5, -18.4);
   cylinder(12.8, 4, rubber, 7, 28, -22);
@@ -286,8 +263,8 @@ export function createCamera(canvas) {
   const model = buildBody();
   model.position.set(0, -3, -17);
   turntable.add(model);
-  scene.add(turntable, new T.HemisphereLight(0xffffff, 0xe2e2ec, 1.36));
-  for (const [x,y,z,power] of [[-4,7,4,1.9],[4,3,-5,2.6],[3,1,5,.65]]) {
+  scene.add(turntable, new T.HemisphereLight(0xffffff, 0xdcdde2, 2.15));
+  for (const [x,y,z,power] of [[-4,6,5,1.6],[4,3,-5,.65]]) {
     const light = new T.DirectionalLight(0xffffff, power);
     light.position.set(x,y,z);
     scene.add(light);

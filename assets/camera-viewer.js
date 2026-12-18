@@ -9,7 +9,7 @@ const preload = new IntersectionObserver(async ([entry]) => {
   if (!entry.isIntersecting) return;
   preload.disconnect();
   try {
-    const { createCamera } = await import('./fujifilm.js');
+    const { createCamera } = await import('./fujifilm.js?v=2');
     startViewer(createCamera(canvas));
   } catch (error) {
     console.warn('Camera preview unavailable', error);
