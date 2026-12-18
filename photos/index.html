@@ -11,8 +11,8 @@
   <link rel="icon" href="/favicon.ico">
   <link rel="preload" href="/assets/overused-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/home.css?v=8">
-  <link rel="stylesheet" href="/assets/photos.css?v=9">
-  <script type="module" src="/assets/photos.js?v=9"></script>
+  <link rel="stylesheet" href="/assets/photos.css?v=10">
+  <script type="module" src="/assets/photos.js?v=10"></script>
 </head>
 <body>
   <header class="on-paper">
@@ -30,7 +30,9 @@
         <button id="places-tab" role="tab" aria-controls="places" aria-selected="true">places</button>
         <button id="people-tab" role="tab" aria-controls="people" aria-selected="false" tabindex="-1">people</button>
       </div>
-      <a class="preview" tabindex="-1" aria-hidden="true" hidden></a>
+      <a class="preview" tabindex="-1" aria-hidden="true" hidden>
+        <span id="album-soon">soon</span>
+      </a>
     </div>
     <div class="albums" id="places" role="tabpanel" aria-labelledby="places-tab">
       <a href="/vologda/" data-color="#d6d8cf" data-cover="/media/18e6ec05d9f03b24d3471d14.jpg">
@@ -48,6 +50,17 @@
       <a href="/bali/" data-color="#bad57a" data-cover="/media/aa8fbda761b079dcda08e928.jpg">
         <span>bali</span><small>(57 photos)</small>
       </a>
+      <button aria-describedby="album-soon" data-color="#f3ab7d"><span>bangkok</span></button>
+      <button aria-describedby="album-soon" data-color="#c3b5ef"><span>seoul</span></button>
+      <button aria-describedby="album-soon" data-color="#ec929b"><span>hong kong</span></button>
+      <button aria-describedby="album-soon" data-color="#82c9c3"><span>istanbul</span></button>
+      <button aria-describedby="album-soon" data-color="#c4d990"><span>kuala lumpur</span></button>
+      <button aria-describedby="album-soon" data-color="#f2cf85"><span>sri lanka</span></button>
+      <button aria-describedby="album-soon" data-color="#e4bfa4"><span>dubai</span></button>
+      <button aria-describedby="album-soon" data-color="#e99880"><span>erevan</span></button>
+      <button aria-describedby="album-soon" data-color="#f0b3cd"><span>tokyo</span></button>
+      <button aria-describedby="album-soon" data-color="#a9c5e3"><span>tula</span></button>
+      <button aria-describedby="album-soon" data-color="#c4cda0"><span>tbilisi</span></button>
     </div>
     <div class="albums" id="people" role="tabpanel" aria-labelledby="people-tab">
       <a href="/album/" data-color="#80cadb" data-cover="/media/0dca3d2e01bfa3fcdb9edf9a.jpg">

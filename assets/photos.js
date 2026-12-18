@@ -5,7 +5,7 @@ const navLink = header.querySelector('[href="#photos"]');
 
 // Both routes use the same album markup. Leave the direct link if it cannot load.
 async function loadAlbums() {
-  const response = await fetch(fallback.href);
+  const response = await fetch(fallback.href, {cache: 'no-cache'});
   if (!response.ok) throw new Error('Album list unavailable');
   const source = new DOMParser().parseFromString(await response.text(), 'text/html');
   const content = source.querySelector('#photos');
@@ -20,6 +20,7 @@ function setupAlbums() {
   const tablist = page.querySelector('.album-tabs');
   const tabs = Array.from(tablist.children);
   const preview = page.querySelector('.preview');
+  const soon = preview.querySelector('#album-soon');
   let list;
   let active;
   let pointerY;
@@ -38,12 +39,16 @@ function setupAlbums() {
   function select(album) {
     if (album === active) return;
     document.body.style.setProperty('--album-color', album.dataset.color);
-    preview.href = album.href;
-    // Keep the last photograph behind the incoming one during the fade.
-    covers.forEach((cover, row) => {
-      cover.classList.toggle('previous', row === active);
-      cover.classList.toggle('selected', row === album);
-    });
+    if (album.href) preview.href = album.href;
+    else preview.removeAttribute('href');
+    // Upcoming albums share a single card, so it stays still between them.
+    const current = covers.get(album) ?? soon;
+    const previous = preview.querySelector('.selected');
+    if (current !== previous) {
+      preview.querySelector('.previous')?.classList.remove('previous');
+      previous?.classList.replace('selected', 'previous');
+      current.classList.add('selected');
+    }
     active?.classList.remove('selected');
     album.classList.add('selected');
     active = album;
@@ -130,7 +135,7 @@ function setupAlbums() {
 
   document.addEventListener('pointermove', event => {
     if (drag || event.pointerType === 'touch') return;
-    const row = event.target.closest('.albums a');
+    const row = event.target.closest('.albums > *');
     pointerY = row ? event.clientY : undefined;
     if (row) select(row);
   });
@@ -138,9 +143,13 @@ function setupAlbums() {
     if (event.pointerType === 'touch') pointerY = undefined;
   });
   page.addEventListener('focusin', event => {
-    if (!event.target.matches('.albums a:focus-visible')) return;
+    if (!event.target.matches('.albums > :focus-visible')) return;
     pointerY = undefined;
     select(event.target);
+  });
+  page.addEventListener('click', event => {
+    const upcoming = event.target.closest('.albums button');
+    if (upcoming) select(upcoming);
   });
   page.addEventListener('keydown', event => {
     if (!list.contains(event.target) || !['ArrowUp', 'ArrowDown'].includes(event.key)) return;
