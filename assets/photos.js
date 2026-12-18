@@ -108,7 +108,6 @@ function setupAlbums() {
 
     const top = list.offsetTop;
     const albums = list.children;
-    const rect = list.getBoundingClientRect();
     const focused = list.querySelector(':focus-visible');
     if (focused && pointerY === undefined) {
       const bounds = focused.getBoundingClientRect();
@@ -117,11 +116,10 @@ function setupAlbums() {
         return;
       }
     }
-    const rowHeight = rect.height / albums.length;
-    // Without a pointer, follow the first visible row.
-    const y = pointerY ?? top + rowHeight / 2;
-    const index = Math.floor((y - rect.top) / rowHeight);
-    select(albums[Math.max(0, Math.min(index, albums.length - 1))]);
+    // A name can wrap, so each row has its own height.
+    const y = pointerY ?? top + list.firstElementChild.offsetHeight / 2;
+    const row = Array.from(albums).find(album => album.getBoundingClientRect().bottom > y);
+    select(row ?? list.lastElementChild);
   }
 
   window.addEventListener('scroll', onScroll, {passive: true});
