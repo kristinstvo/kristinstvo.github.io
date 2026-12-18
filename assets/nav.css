@@ -19,12 +19,12 @@ header::before {
   pointer-events: none;
   z-index: -1;
 }
-nav {
-  gap: 4vw;
+nav, .brand {
   font: 500 clamp(17px, 1.55vw, 34px)/1.2 "Overused Grotesk", Arial, sans-serif;
   letter-spacing: -.025em;
   color: white;
 }
+nav { gap: 4vw; }
 nav > * { display: grid; align-items: center; min-height: 44px; }
 nav > :hover, nav > :focus-visible {
   text-decoration: underline;
@@ -37,7 +37,7 @@ header.on-paper::before {
   background: linear-gradient(var(--section-paper, #f6f6f6) 78%, transparent);
   opacity: min(100%, var(--photos-mix, 0%) * 35);
 }
-header.on-paper nav { color: var(--ink); }
+header.on-paper :is(nav, .brand) { color: var(--ink); }
 header.on-paper nav > :focus-visible { outline-color: currentColor; }
 
 header.on-photos nav > :is(:hover, :focus-visible, [aria-current]) {
@@ -46,11 +46,76 @@ header.on-photos nav > :is(:hover, :focus-visible, [aria-current]) {
   text-underline-offset: .3em;
 }
 
+.brand {
+  display: flex;
+  align-items: center;
+  position: relative;
+  margin-right: auto;
+  min-width: 44px;
+  min-height: 44px;
+  outline-color: currentColor;
+}
+.brand svg { width: 1.85em; color: var(--lime); }
+
+/* The letters stay still. The mask and both parentheses travel together. */
+.brand-label {
+  position: absolute;
+  left: 1.85em;
+  width: max-content;
+  padding: .6em .5em;
+  pointer-events: none;
+  --edge: 50%;
+  --motion: .45s cubic-bezier(.2,.75,.2,1);
+  --left-delay: .6s;
+  --right-delay: .5s;
+}
+.brand-label span {
+  display: block;
+  padding-inline: .4em;
+  clip-path: inset(0 50%);
+  opacity: 0;
+  transition: clip-path var(--motion), opacity .15s .07s;
+}
+.brand-label::before, .brand-label::after {
+  position: absolute;
+  top: .6em;
+  opacity: 0;
+}
+.brand-label::before {
+  content: "(";
+  right: var(--edge);
+  transition: right var(--motion), opacity .04s var(--left-delay);
+}
+.brand-label::after {
+  content: ")";
+  left: var(--edge);
+  transition: left var(--motion), opacity .04s var(--right-delay);
+}
+.brand:is(:hover, :focus-visible, :active) .brand-label {
+  --edge: calc(100% - .85em);
+  --motion: .52s cubic-bezier(.22,.7,.25,1) .32s;
+  --left-delay: 0s;
+  --right-delay: .12s;
+  pointer-events: auto;
+}
+.brand:is(:hover, :focus-visible, :active) .brand-label::before,
+.brand:is(:hover, :focus-visible, :active) .brand-label::after { opacity: 1; }
+.brand:is(:hover, :focus-visible, :active) .brand-label span {
+  clip-path: inset(0);
+  opacity: 1;
+  transition-delay: .32s, .32s;
+}
+
 @media (max-aspect-ratio: 6/5) {
   header::before { height: max(110px, 17svh); }
 }
 @media (max-width: 700px) {
-  nav { width: 100%; justify-content: space-between; gap: 0; font-size: clamp(15px, 4.2vw, 19px); }
+  nav, .brand { font-size: clamp(15px, 4.2vw, 19px); }
+  nav { width: 100%; justify-content: space-between; gap: 0; }
+  .brand + nav { width: auto; gap: 4vw; }
+}
+@media (max-width: 480px) {
+  .brand-label { left: 0; top: 100%; margin: -.5em 0 0 -.5em; }
 }
 @media (max-width: 700px), (max-aspect-ratio: 4/5) {
   header.on-paper::before {
