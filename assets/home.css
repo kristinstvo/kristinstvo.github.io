@@ -258,7 +258,6 @@ main { --print-width: min(62vw, 56svh); }
   touch-action: none;
   cursor: grab;
   user-select: none;
-  background: radial-gradient(ellipse 37% 6% at 50% 87%, #0002, transparent);
 }
 .camera-viewer:active { cursor: grabbing; }
 .camera-viewer:focus-visible { outline-color: var(--ink); outline-offset: -3px; }
