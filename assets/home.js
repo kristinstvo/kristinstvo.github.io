@@ -32,10 +32,17 @@ function changePrint() {
 
 const root = document.documentElement;
 const pictures = document.querySelector('#pictures');
+const about = document.querySelector('#about');
+const header = document.querySelector('header');
 let distance;
 let progress;
 let frame;
 let lastTime;
+
+function updateHeader() {
+  const onPaper = about.getBoundingClientRect().top <= header.offsetTop + header.offsetHeight / 2;
+  header.classList.toggle('on-paper', onPaper);
+}
 
 function setStackReady(ready) {
   if (ready === story.classList.contains('ready')) return;
@@ -66,7 +73,7 @@ function drawZoom(time) {
   const zoom = progress * progress * (3 - 2 * progress);
   root.style.setProperty('--zoom', zoom);
   root.style.setProperty('--scrolled', Math.min(window.scrollY, distance) + 'px');
-  setStackReady(zoom > .995);
+  setStackReady(zoom > .995 && about.getBoundingClientRect().top > 1);
   frame = progress === target ? null : requestAnimationFrame(drawZoom);
 }
 
@@ -98,6 +105,9 @@ story.addEventListener('focus', () => {
 reducedMotion.addEventListener('change', setupZoom);
 window.addEventListener('resize', setupZoom);
 setupZoom();
+window.addEventListener('scroll', updateHeader, { passive: true });
+window.addEventListener('resize', updateHeader);
+updateHeader();
 
 const projects = document.querySelector('.projects');
 const views = document.querySelectorAll('.views button');

@@ -11,8 +11,8 @@
   <meta property="og:image" content="https://kristinstvo.com/media/kristina-field.jpg">
   <link rel="icon" href="/favicon.ico">
   <link rel="preload" href="/assets/overused-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/home.css?v=2">
-  <script src="/assets/home.js?v=3" defer></script>
+  <link rel="stylesheet" href="/assets/home.css?v=3">
+  <script src="/assets/home.js?v=4" defer></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -20,7 +20,7 @@
   </svg>
   <header>
     <nav aria-label="Main">
-      <button aria-haspopup="dialog" aria-controls="about">about</button>
+      <a href="#about">about</a>
       <button aria-haspopup="dialog" aria-controls="contact">contact</button>
       <a href="/photos/">my photos</a>
     </nav>
@@ -65,15 +65,21 @@
         <span class="photo-line">of <span aria-hidden="true">★</span> pictures</span>
       </a>
     </section>
+
+    <section id="about" aria-labelledby="about-title">
+      <div class="about-page">
+        <h2 id="about-title"><span aria-hidden="true">[.</span>About me<span aria-hidden="true"> ]</span></h2>
+        <p>Hi! I’m Kristina Popova, a <span class="role">UX writer and product designer</span> with 2+ years of experience. I work on <span class="craft">words and layouts</span> together, from the order of the steps in a flow to the label on a <em>single button.</em></p>
+        <div class="about-portrait">
+          <img loading="lazy" src="/media/kristina-field-1440.jpg" alt="Kristina Popova in a field">
+          <span aria-hidden="true">★</span>
+          <span aria-hidden="true">★</span>
+        </div>
+        <p>I also photograph people and places with my Fujifilm X-T20. When I look through <a href="/photos/">my photos</a>, it’s often a small detail that brings a whole trip back. A yellow truck in China, the lights of a Moscow carousel, <span class="memory">a white flower on the coast of Bali.</span></p>
+      </div>
+    </section>
   </main>
 
-  <dialog id="about" aria-labelledby="about-title">
-    <form method="dialog"><button aria-label="Close">×</button></form>
-    <h2 id="about-title">About me</h2>
-    <p>I’m Kristina Popova. I’ve spent more than two years designing interfaces and writing the words people see in them.</p>
-    <p>I photograph people and places with my Fujifilm X-T20. I look for bold colors and the little details that make a city recognizable.</p>
-    <a href="/photos/">My photos ↗</a>
-  </dialog>
   <dialog id="contact" aria-labelledby="contact-title">
     <form method="dialog"><button aria-label="Close">×</button></form>
     <h2 id="contact-title">Contact</h2>

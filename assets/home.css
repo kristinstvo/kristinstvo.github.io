@@ -59,7 +59,7 @@ header {
   position: fixed;
   inset: min(3.5svh, clamp(12px, 2.3vw, 48px)) var(--gutter) auto;
   justify-content: flex-end;
-  z-index: 1;
+  z-index: 2;
 }
 header::before {
   content: "";
@@ -84,6 +84,9 @@ nav > :hover, nav > :focus-visible {
   text-underline-offset: .3em;
   outline-color: white;
 }
+header.on-paper::before { opacity: 0; }
+header.on-paper nav { color: var(--ink); }
+header.on-paper nav > :focus-visible { outline-color: currentColor; }
 
 .intro {
   position: relative;
@@ -132,7 +135,7 @@ h1 span:last-child { text-align: right; }
 .intro p span { white-space: nowrap; }
 
 html { scroll-snap-type: y proximity; }
-.intro, #pictures { scroll-snap-align: start; }
+.intro, #pictures, #about { scroll-snap-align: start; }
 #pictures {
   position: relative;
   isolation: isolate;
@@ -237,6 +240,72 @@ main { --print-width: min(62vw, 56svh); }
 }
 .zoom .photo-story.ready { pointer-events: auto; }
 .zoom .photo-stack img:not(.shown) { visibility: hidden; }
+
+#about {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  background: #f6f6f6;
+  font-family: "Overused Grotesk", Arial, sans-serif;
+  text-transform: uppercase;
+}
+.about-page {
+  container-type: inline-size;
+  width: min(100%, max(720px, 153svh));
+}
+#about-title {
+  margin: 3cqw 0 6cqw 14.5cqw;
+  font-size: 7.2cqw;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -.05em;
+}
+.about-page p {
+  margin-inline: 3.55cqw;
+  text-indent: 10.4cqw;
+  text-align: justify;
+  font-size: max(16px, 2.8cqw);
+  line-height: .96;
+  font-weight: 450;
+  letter-spacing: -.015em;
+}
+.about-page p:last-child { margin-bottom: 3cqw; }
+.about-page .role { color: #527999; }
+.about-page .craft { color: #a77913; }
+.about-page .memory { color: #b65f83; }
+.about-page a { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .09em; }
+.about-page a:hover { text-decoration-color: var(--lime); }
+.about-portrait {
+  position: relative;
+  width: 34cqw;
+  aspect-ratio: 1.88;
+  margin: 2.8cqw 0 2.8cqw 22cqw;
+}
+.about-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  filter: grayscale(100%);
+}
+.about-portrait span {
+  position: absolute;
+  font-size: 13cqw;
+  line-height: 1;
+  font-weight: 450;
+  left: -8.8cqw;
+  top: 50%;
+  transform: translateY(-50%) rotate(-14deg);
+}
+.about-portrait span:last-child {
+  font-size: 4.6cqw;
+  left: -13cqw;
+  top: 23%;
+  transform: translateY(-50%) rotate(12deg);
+}
 
 h2, .caption strong {
   font-size: max(25px, 2.3vw);
@@ -417,6 +486,19 @@ dialog:has(.cover) button { background: #fff; z-index: 1; border-radius: 50%; to
 @media (max-width: 700px) {
   nav { width: 100%; justify-content: space-between; gap: 0; font-size: clamp(15px, 4.2vw, 19px); }
   #projects { padding-block: 12vw; }
+}
+@media (max-width: 700px), (max-aspect-ratio: 4/5) {
+  #about { padding-block: 72px 6vw; }
+  #about-title { font-size: 11vw; margin-bottom: 9vw; }
+  .about-page p { margin-inline: var(--gutter); font-size: max(16px, 4.85vw); line-height: 1.1; text-align: left; }
+  .about-portrait { width: 59vw; margin-block: 6vw; }
+  .about-portrait span { font-size: 19vw; left: -12vw; }
+  .about-portrait span:last-child { font-size: 6vw; left: -17vw; }
+  header.on-paper::before {
+    height: 66px;
+    background: linear-gradient(#f6f6f6 78%, transparent);
+    opacity: 1;
+  }
 }
 @media (max-aspect-ratio: 3/4) {
   .intro { padding-bottom: 10svh; }
