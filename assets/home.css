@@ -272,9 +272,7 @@ main { --print-width: min(62vw, 56svh); }
   font-weight: 450;
   letter-spacing: -.015em;
 }
-.about-page .role { color: #527999; }
-.about-page .craft { color: #a77913; }
-.about-page .memory { color: #b65f83; }
+.about-page :is(.role, .craft, .memory) { color: var(--lime); }
 .about-page a { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .09em; }
 .about-page a:hover { text-decoration-color: var(--lime); }
 .about-portrait {
