@@ -49,6 +49,7 @@ function setupAlbums() {
     active = index;
   }
 
+  select(0);
   preview.hidden = false;
 
   function onScroll() {
@@ -65,7 +66,10 @@ function setupAlbums() {
         else navLink.removeAttribute('aria-current');
       }
       if (!atPhotos) {
-        if (active === undefined) select(Math.floor(albums.length / 2));
+        if (sectionTop >= innerHeight - 1) {
+          pointerY = undefined;
+          select(0);
+        }
         return;
       }
     }
@@ -81,7 +85,8 @@ function setupAlbums() {
       }
     }
     const rowHeight = rect.height / albums.length;
-    const y = pointerY ?? top + Math.min(innerHeight - top, rect.height) * .58;
+    // Without a pointer, follow the first visible row.
+    const y = pointerY ?? top + rowHeight / 2;
     const index = Math.floor((y - rect.top) / rowHeight);
     select(Math.max(0, Math.min(index, albums.length - 1)));
   }

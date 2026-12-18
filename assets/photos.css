@@ -2,7 +2,7 @@
 @property --album-color {
   syntax: "<color>";
   inherits: true;
-  initial-value: #e97b7c;
+  initial-value: #d6d8cf;
 }
 @property --photos-mix {
   syntax: "<percentage>";
@@ -10,7 +10,7 @@
   initial-value: 0%;
 }
 body {
-  --section-paper: color-mix(in srgb, #f6f6f6, var(--album-color, #e97b7c) var(--photos-mix, 0%));
+  --section-paper: color-mix(in srgb, #f6f6f6, var(--album-color, #d6d8cf) var(--photos-mix, 0%));
   transition: --photos-mix .16s ease-out, --album-color .45s ease;
 }
 .photos-only body { --photos-mix: 100%; }
