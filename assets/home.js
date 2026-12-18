@@ -43,13 +43,16 @@ function updateHeader() {
 
 function updatePlayback() {
   clearInterval(photoTimer);
-  if (!picturesVisible || !story.classList.contains('ready')) return;
+  if (!picturesVisible || reducedMotion.matches) return;
   preparePrint(1);
   preparePrint(2);
+  if (step === 0) changePrint();
   photoTimer = setInterval(changePrint, 1000);
 }
 
-// Keep the current frame when the sky scrolls completely out of view.
+// Start as soon as the sky enters the viewport, independently of the zoom.
+prints[0].addEventListener('load', updatePlayback, { once: true });
+reducedMotion.addEventListener('change', updatePlayback);
 new IntersectionObserver(entries => {
   const visible = entries.at(-1).intersectionRatio >= .001;
   if (visible === picturesVisible) return;
@@ -57,18 +60,13 @@ new IntersectionObserver(entries => {
   updatePlayback();
 }, { threshold: .001 }).observe(pictures);
 
-function setStackReady(ready) {
-  if (ready === story.classList.contains('ready')) return;
-  story.classList.toggle('ready', ready);
-  updatePlayback();
-  if (!ready) {
-    step = 0;
-    for (const print of prints) print.classList.remove('shown');
-  }
+function zoomTarget() {
+  // Land the portrait early so the moving stack is visible on the way in.
+  return Math.max(0, Math.min(1, window.scrollY / (distance * .65)));
 }
 
 function drawZoom(time) {
-  const target = Math.max(0, Math.min(1, window.scrollY / distance));
+  const target = zoomTarget();
   // Smooth fast wheel and Page Down jumps without intercepting scrolling.
   const elapsed = Math.max(0, time - lastTime);
   progress += (target - progress) * (1 - Math.exp(-elapsed / 85));
@@ -76,10 +74,10 @@ function drawZoom(time) {
   lastTime = time;
   const zoom = progress * progress * (3 - 2 * progress);
   root.style.setProperty('--zoom', zoom);
-  const scrolled = target * distance;
+  const scrolled = Math.max(0, Math.min(window.scrollY, distance));
   root.style.setProperty('--scrolled', scrolled + 'px');
   root.style.setProperty('--sky-offset', (scrolled - distance) + 'px');
-  setStackReady(zoom > .995);
+  story.classList.toggle('ready', zoom > .75);
   frame = progress === target ? null : requestAnimationFrame(drawZoom);
 }
 
@@ -94,12 +92,9 @@ function setupZoom() {
   frame = null;
   root.classList.toggle('zoom', !reducedMotion.matches);
   window.removeEventListener('scroll', onScroll);
-  if (reducedMotion.matches) {
-    setStackReady(false);
-    return;
-  }
+  if (reducedMotion.matches) return;
   distance = pictures.offsetTop;
-  progress = Math.max(0, Math.min(1, window.scrollY / distance));
+  progress = zoomTarget();
   lastTime = performance.now();
   drawZoom(lastTime);
   window.addEventListener('scroll', onScroll, { passive: true });

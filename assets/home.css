@@ -172,7 +172,7 @@ main { --print-width: min(62vw, 56svh); }
 .photo-stack img:nth-child(8n+6) { transform: translate(1%, -1%) rotate(6deg); }
 .photo-stack img:nth-child(8n+7) { transform: translate(-1%, 2%) rotate(-3deg); }
 .photo-stack img:nth-child(8n+8) { transform: rotate(1deg); }
-.photo-stack img:not(:first-child, .shown) { visibility: hidden; }
+.photo-stack img:not(:first-child) { visibility: hidden; }
 
 /* Only compensate for the first screen of scrolling. From the stack onward,
    the sky, portrait and prints travel up together with the page. */
@@ -198,11 +198,21 @@ main { --print-width: min(62vw, 56svh); }
   opacity: calc(1 - var(--zoom) * 4);
 }
 .zoom .photo-story {
-  opacity: calc((var(--zoom) - .9) * 10);
+  opacity: 0;
+  transition: opacity .24s ease-out;
   pointer-events: none;
 }
-.zoom .photo-story.ready { pointer-events: auto; }
-.zoom .photo-stack img:not(.shown) { visibility: hidden; }
+.zoom .photo-story.ready { opacity: 1; pointer-events: auto; }
+.zoom .photo-stack img {
+  transition: translate .42s ease-out, rotate .42s ease-out, opacity .28s ease, visibility .42s;
+}
+.zoom .photo-stack img.shown { visibility: visible; }
+.zoom .photo-stack img:not(.shown) {
+  visibility: hidden;
+  opacity: 0;
+  translate: 2% -6%;
+  rotate: 3deg;
+}
 
 #about {
   position: relative;
