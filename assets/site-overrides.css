@@ -1,3 +1,8 @@
+body, button, select, .button, .listing-title, .menu-item > .link,
+.labeled-divider > .label, .tag, h1, h2, h3, h4 {
+  text-transform: lowercase !important;
+}
+
 @media (min-width: 768px) {
   .floating-buttons.-right-bottom {
     top: auto;

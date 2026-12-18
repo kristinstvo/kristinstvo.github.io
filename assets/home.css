@@ -29,6 +29,7 @@
 }
 * { box-sizing: border-box; }
 body, h1, h2, p { margin: 0; }
+body, button { text-transform: lowercase; }
 button, a {
   font: inherit;
   letter-spacing: inherit;
@@ -119,7 +120,7 @@ header.on-paper nav > :focus-visible { outline-color: currentColor; }
     linear-gradient(to top, rgb(12 12 6 / .45), transparent 50%),
     linear-gradient(90deg, rgb(12 12 6 / .46), rgb(12 12 6 / .32) 36%, rgb(12 12 6 / .08) 57%);
 }
-h1 {
+h1, #about-title {
   color: var(--lime);
   font: 700 min(19.75vw, 33.5svh)/.645 "Helvetica Neue", "Overused Grotesk", Arial, sans-serif;
   letter-spacing: -.04em;
@@ -244,34 +245,33 @@ main { --print-width: min(62vw, 56svh); }
 #about {
   position: relative;
   z-index: 1;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   min-height: 100dvh;
+  padding-block: 5svh 4svh;
   background: #f6f6f6;
   font-family: "Overused Grotesk", Arial, sans-serif;
-  text-transform: uppercase;
+}
+#about-title {
+  padding-left: var(--gutter);
+  margin-bottom: min(4vw, 6svh);
 }
 .about-page {
   container-type: inline-size;
-  width: min(100%, max(720px, 153svh));
-}
-#about-title {
-  margin: 3cqw 0 6cqw 14.5cqw;
-  font-size: 7.2cqw;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -.05em;
+  width: min(100%, max(720px, 143svh));
+  align-self: center;
 }
 .about-page p {
   margin-inline: 3.55cqw;
   text-indent: 10.4cqw;
   text-align: justify;
-  font-size: max(16px, 2.8cqw);
-  line-height: .96;
+  text-wrap: pretty;
+  font-size: max(16px, 2.7cqw);
+  line-height: 1.06;
   font-weight: 450;
   letter-spacing: -.015em;
 }
-.about-page p:last-child { margin-bottom: 3cqw; }
 .about-page .role { color: #527999; }
 .about-page .craft { color: #a77913; }
 .about-page .memory { color: #b65f83; }
@@ -478,7 +478,7 @@ dialog:has(.cover) button { background: #fff; z-index: 1; border-radius: 50%; to
   .intro { padding-bottom: 7svh; }
   .intro p { font-size: clamp(18px, 3vw, 29px); }
   .intro p span { display: block; }
-  h1 { font-size: min(24vw, 26svh); line-height: .68; }
+  h1, #about-title { font-size: min(24vw, 26svh); line-height: .68; }
   .hero-photo { object-position: 55% top; }
   header::before { height: max(110px, 17svh); }
   .intro::after { background: linear-gradient(to top, rgb(12 12 6 / .65), rgb(12 12 6 / .13) 62%); }
@@ -489,7 +489,7 @@ dialog:has(.cover) button { background: #fff; z-index: 1; border-radius: 50%; to
 }
 @media (max-width: 700px), (max-aspect-ratio: 4/5) {
   #about { padding-block: 72px 6vw; }
-  #about-title { font-size: 11vw; margin-bottom: 9vw; }
+  #about-title { margin-bottom: 9vw; }
   .about-page p { margin-inline: var(--gutter); font-size: max(16px, 4.85vw); line-height: 1.1; text-align: left; }
   .about-portrait { width: 59vw; margin-block: 6vw; }
   .about-portrait span { font-size: 19vw; left: -12vw; }
@@ -502,7 +502,7 @@ dialog:has(.cover) button { background: #fff; z-index: 1; border-radius: 50%; to
 }
 @media (max-aspect-ratio: 3/4) {
   .intro { padding-bottom: 10svh; }
-  h1 { font-size: 26vw; }
+  h1, #about-title { font-size: 26vw; }
   .hero-photo { object-position: 57% top; }
   .intro p { font-size: clamp(18px, 5.4vw, 30px); margin-top: 10vw; }
 }
