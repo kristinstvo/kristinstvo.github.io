@@ -37,7 +37,7 @@ function setupAlbums() {
   function select(index) {
     if (index === active) return;
     const album = albums[index];
-    page.style.setProperty('--paper', album.dataset.color);
+    document.body.style.setProperty('--album-color', album.dataset.color);
     preview.href = album.href;
     // Keep the last photograph behind the incoming one during the fade.
     covers.forEach((cover, i) => {
@@ -73,6 +73,10 @@ function setupAlbums() {
     const top = groups[0].offsetTop;
     const cycle = list.getBoundingClientRect().height;
     if (fallback) {
+      // Ease in as Photos enters the viewport, and reverse along the same curve.
+      const progress = Math.max(0, Math.min(1, 1 - sectionTop / innerHeight));
+      const mix = progress * progress * (3 - 2 * progress);
+      document.body.style.setProperty('--photos-mix', (mix * 100).toFixed(2) + '%');
       const atPhotos = sectionTop <= 1;
       if (atPhotos !== header.classList.contains('on-photos')) {
         header.classList.toggle('on-photos', atPhotos);

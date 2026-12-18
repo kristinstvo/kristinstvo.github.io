@@ -1,3 +1,19 @@
+/* Mix both sections and the fixed navigation from the same two animated values. */
+@property --album-color {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #e97b7c;
+}
+@property --photos-mix {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+body {
+  --section-paper: color-mix(in srgb, #f6f6f6, var(--album-color, #e97b7c) var(--photos-mix, 0%));
+  transition: --photos-mix .16s ease-out, --album-color .45s ease;
+}
+.photos-only body { --photos-mix: 100%; }
 html.photos-only {
   overflow-anchor: none;
   scrollbar-width: none;
@@ -8,14 +24,12 @@ html.photos-only::-webkit-scrollbar { display: none; }
   --top: clamp(64px, 10svh, 120px);
   --cover: min(31.25vw, 52svh);
   --bottom: 0px;
-  --paper: #e97b7c;
   position: relative;
   z-index: 1;
   min-height: 100dvh;
   padding-bottom: var(--bottom);
   font-family: "Overused Grotesk", Arial, sans-serif;
-  background: var(--paper);
-  transition: background-color .45s ease;
+  background: var(--section-paper);
   scroll-snap-align: start;
   overflow-anchor: none;
 }
@@ -44,8 +58,7 @@ header.on-photos::before, .photos-only header::before { display: none; }
   content: "";
   position: absolute;
   inset-inline: 0;
-  background: var(--paper);
-  transition: background-color .45s ease;
+  background: var(--section-paper);
   pointer-events: auto;
 }
 .photo-frame::before { top: 0; height: var(--top); }
