@@ -258,13 +258,15 @@ main { --print-width: min(62vw, 56svh); }
   margin-bottom: min(4vw, 6svh);
 }
 .about-page {
+  --paragraph-margin: 3.55cqw;
+  --paragraph-indent: 10.4cqw;
   container-type: inline-size;
   width: min(100%, max(720px, 143svh));
   align-self: center;
 }
 .about-page p {
-  margin-inline: 3.55cqw;
-  text-indent: 10.4cqw;
+  margin-inline: var(--paragraph-margin);
+  text-indent: var(--paragraph-indent);
   text-align: justify;
   text-wrap: pretty;
   font-size: max(16px, 2.7cqw);
@@ -274,15 +276,30 @@ main { --print-width: min(62vw, 56svh); }
 }
 .about-page a { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .09em; }
 .about-page a:hover { text-decoration-thickness: .1em; }
+.about-media {
+  display: flex;
+  align-items: center;
+  gap: 7cqw;
+  margin: 2.8cqw 0 2.8cqw calc(var(--paragraph-margin) + var(--paragraph-indent));
+}
 .about-portrait {
-  display: block;
   width: 34cqw;
   aspect-ratio: 1.88;
-  margin: 2.8cqw 0 2.8cqw 22cqw;
   object-fit: cover;
   object-position: center top;
   filter: grayscale(100%);
 }
+.camera-viewer {
+  width: 32cqw;
+  height: 24cqw;
+  margin-block: -3cqw;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  background: radial-gradient(ellipse 37% 6% at 50% 87%, #0002, transparent);
+}
+.camera-viewer:active { cursor: grabbing; }
+.camera-viewer:focus-visible { outline-color: var(--ink); outline-offset: -3px; }
 
 h2, .caption strong {
   font-size: max(25px, 2.3vw);
@@ -467,8 +484,11 @@ dialog:has(.cover) button { background: #fff; z-index: 1; border-radius: 50%; to
 @media (max-width: 700px), (max-aspect-ratio: 4/5) {
   #about { padding-block: 72px 6vw; }
   #about-title { margin-bottom: 9vw; }
-  .about-page p { margin-inline: var(--gutter); font-size: max(16px, 4.85vw); line-height: 1.1; text-align: left; }
-  .about-portrait { width: 59vw; margin-block: 6vw; }
+  .about-page { --paragraph-margin: var(--gutter); }
+  .about-page p { font-size: max(16px, 4.85vw); line-height: 1.1; text-align: left; }
+  .about-media { gap: 1cqw; margin-block: 6vw; }
+  .about-portrait { width: 42cqw; aspect-ratio: 1.4; }
+  .camera-viewer { width: 41cqw; height: 30.75cqw; margin-block: 0; }
   header.on-paper::before {
     height: 66px;
     background: linear-gradient(#f6f6f6 78%, transparent);
