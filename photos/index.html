@@ -11,8 +11,8 @@
   <link rel="icon" href="/favicon.ico">
   <link rel="preload" href="/assets/overused-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/home.css?v=8">
-  <link rel="stylesheet" href="/assets/photos.css?v=5">
-  <script type="module" src="/assets/photos.js?v=5"></script>
+  <link rel="stylesheet" href="/assets/photos.css?v=6">
+  <script type="module" src="/assets/photos.js?v=6"></script>
 </head>
 <body>
   <header class="on-paper">
@@ -26,26 +26,32 @@
 
   <main id="photos" aria-label="my photos">
     <div class="photo-frame">
+      <div class="album-tabs" role="tablist" aria-label="album categories" hidden>
+        <button id="places-tab" role="tab" aria-controls="places" aria-selected="true">places<sup aria-hidden="true"></sup></button>
+        <button id="people-tab" role="tab" aria-controls="people" aria-selected="false" tabindex="-1">people<sup aria-hidden="true"></sup></button>
+      </div>
       <a class="preview" tabindex="-1" aria-hidden="true" hidden></a>
     </div>
-    <div class="albums">
+    <div class="albums" id="places" role="tabpanel" aria-labelledby="places-tab">
       <a href="/vologda/" data-color="#d6d8cf" data-cover="/media/18e6ec05d9f03b24d3471d14.jpg">
-        <span>vologda</span><small>places</small><small>[15 photos]</small>
+        <span>vologda</span><small>[15 photos]</small>
       </a>
       <a href="/china/" data-color="#9cb9fa" data-cover="/media/cdf1ea3e7320c4298c3bf194.jpg">
-        <span>china</span><small>places</small><small>[20 photos]</small>
+        <span>china</span><small>[20 photos]</small>
       </a>
       <a href="/saint-petersburg/" data-color="#f4b56e" data-cover="/media/5058af62b1ba5fe0e5568071.jpg">
-        <span>saint-petersburg</span><small>places</small><small>[19 photos]</small>
+        <span>saint-petersburg</span><small>[19 photos]</small>
       </a>
       <a href="/moscow/" data-color="#e97b7c" data-cover="/media/8ac9161af4c54ed993d3d3ad.jpg">
-        <span>moscow</span><small>places</small><small>[28 photos]</small>
+        <span>moscow</span><small>[28 photos]</small>
       </a>
       <a href="/bali/" data-color="#bad57a" data-cover="/media/aa8fbda761b079dcda08e928.jpg">
-        <span>bali</span><small>places</small><small>[57 photos]</small>
+        <span>bali</span><small>[57 photos]</small>
       </a>
+    </div>
+    <div class="albums" id="people" role="tabpanel" aria-labelledby="people-tab">
       <a href="/album/" data-color="#80cadb" data-cover="/media/0dca3d2e01bfa3fcdb9edf9a.jpg">
-        <span>me</span><small>people</small><small>[25 photos]</small>
+        <span>me</span><small>[25 photos]</small>
       </a>
     </div>
   </main>

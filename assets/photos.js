@@ -17,39 +17,71 @@ if (fallback) await loadAlbums().catch(error => console.warn(error));
 if (page.querySelector('.albums')) setupAlbums();
 
 function setupAlbums() {
-  const list = page.querySelector('.albums');
+  const tablist = page.querySelector('.album-tabs');
+  const tabs = Array.from(tablist.children);
   const preview = page.querySelector('.preview');
-  const albums = Array.from(list.children);
+  let list;
   let active;
   let pointerY;
   let drag;
 
-  const covers = albums.map((album, i) => {
-    album.dataset.index = i;
+  const covers = new Map();
+  for (const album of page.querySelectorAll('.albums a')) {
     const cover = new Image();
     cover.alt = '';
     cover.loading = 'lazy';
     cover.src = album.dataset.cover;
     preview.append(cover);
-    return cover;
-  });
+    covers.set(album, cover);
+  }
 
-  function select(index) {
-    if (index === active) return;
-    const album = albums[index];
+  function select(album) {
+    if (album === active) return;
     document.body.style.setProperty('--album-color', album.dataset.color);
     preview.href = album.href;
     // Keep the last photograph behind the incoming one during the fade.
-    covers.forEach((cover, i) => {
-      cover.classList.toggle('previous', i === active);
-      cover.classList.toggle('selected', i === index);
+    covers.forEach((cover, row) => {
+      cover.classList.toggle('previous', row === active);
+      cover.classList.toggle('selected', row === album);
     });
-    albums[active]?.classList.remove('selected');
+    active?.classList.remove('selected');
     album.classList.add('selected');
-    active = index;
+    active = album;
   }
 
-  select(0);
+  function showCategory(tab) {
+    for (const button of tabs) {
+      const selected = button === tab;
+      const panel = document.getElementById(button.getAttribute('aria-controls'));
+      button.setAttribute('aria-selected', String(selected));
+      button.tabIndex = selected ? 0 : -1;
+      panel.hidden = !selected;
+      if (selected) list = panel;
+    }
+    pointerY = undefined;
+    preview.style.translate = '';
+    select(list.firstElementChild);
+  }
+
+  tabs.forEach((tab, index) => {
+    const panel = document.getElementById(tab.getAttribute('aria-controls'));
+    tab.querySelector('sup').textContent = panel.childElementCount;
+    tab.addEventListener('click', () => showCategory(tab));
+    tab.addEventListener('keydown', event => {
+      const next = {
+        ArrowLeft: (index + tabs.length - 1) % tabs.length,
+        ArrowRight: (index + 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1,
+      }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      showCategory(tabs[next]);
+      tabs[next].focus({preventScroll: true});
+    });
+  });
+  showCategory(tabs[0]);
+  tablist.hidden = false;
   preview.hidden = false;
 
   function onScroll() {
@@ -68,19 +100,20 @@ function setupAlbums() {
       if (!atPhotos) {
         if (sectionTop >= innerHeight - 1) {
           pointerY = undefined;
-          select(0);
+          select(list.firstElementChild);
         }
         return;
       }
     }
 
     const top = list.offsetTop;
+    const albums = list.children;
     const rect = list.getBoundingClientRect();
     const focused = list.querySelector(':focus-visible');
     if (focused && pointerY === undefined) {
       const bounds = focused.getBoundingClientRect();
       if (bounds.top >= top - 1 && bounds.bottom <= innerHeight + 1) {
-        select(Number(focused.dataset.index));
+        select(focused);
         return;
       }
     }
@@ -88,7 +121,7 @@ function setupAlbums() {
     // Without a pointer, follow the first visible row.
     const y = pointerY ?? top + rowHeight / 2;
     const index = Math.floor((y - rect.top) / rowHeight);
-    select(Math.max(0, Math.min(index, albums.length - 1)));
+    select(albums[Math.max(0, Math.min(index, albums.length - 1))]);
   }
 
   window.addEventListener('scroll', onScroll, {passive: true});
@@ -101,23 +134,23 @@ function setupAlbums() {
 
   document.addEventListener('pointermove', event => {
     if (drag || event.pointerType === 'touch') return;
-    const row = event.target.closest('.albums [data-index]');
+    const row = event.target.closest('.albums a');
     pointerY = row ? event.clientY : undefined;
-    if (row) select(Number(row.dataset.index));
+    if (row) select(row);
   });
   document.addEventListener('pointerdown', event => {
     if (event.pointerType === 'touch') pointerY = undefined;
   });
-  list.addEventListener('focusin', event => {
-    if (!event.target.matches(':focus-visible')) return;
+  page.addEventListener('focusin', event => {
+    if (!event.target.matches('.albums a:focus-visible')) return;
     pointerY = undefined;
-    select(Number(event.target.dataset.index));
+    select(event.target);
   });
-  list.addEventListener('keydown', event => {
-    if (!['ArrowUp', 'ArrowDown'].includes(event.key)) return;
+  page.addEventListener('keydown', event => {
+    if (!list.contains(event.target) || !['ArrowUp', 'ArrowDown'].includes(event.key)) return;
     event.preventDefault();
-    const delta = event.key === 'ArrowDown' ? 1 : -1;
-    albums[Number(event.target.dataset.index) + delta]?.focus();
+    const next = event.key === 'ArrowDown' ? event.target.nextElementSibling : event.target.previousElementSibling;
+    next?.focus();
   });
 
   // A click opens the album. A drag repositions the print, as in the reference.
