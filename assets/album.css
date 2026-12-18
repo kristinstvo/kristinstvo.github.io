@@ -128,7 +128,6 @@ h1 {
   font-weight: 550;
 }
 small { font-size: max(11px, .87em); }
-.row a:hover span { text-decoration: underline; text-underline-offset: .18em; }
 footer {
   display: flex;
   align-items: center;
