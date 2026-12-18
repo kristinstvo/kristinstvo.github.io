@@ -1,8 +1,7 @@
-const story = document.querySelector('.photo-story');
-const prints = story.querySelectorAll('img');
+const prints = document.querySelectorAll('.photo-stack img');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let photoTimer;
-let step = 0;
+let step = 1; // The flower is already visible in the initial markup.
 let picturesVisible = false;
 
 // Fetch a few frames ahead instead of downloading the whole album on arrival.
@@ -23,21 +22,16 @@ function changePrint() {
   step = (step + 1) % (2 * prints.length);
 }
 
-const root = document.documentElement;
 const pictures = document.querySelector('#pictures');
 const about = document.querySelector('#about');
 const header = document.querySelector('header');
-let distance;
-let progress;
-let frame;
-let lastTime;
 
 function updateHeader() {
   const paperTop = about.getBoundingClientRect().top;
   const navCenter = header.offsetTop + header.offsetHeight / 2;
   header.classList.toggle('on-paper', paperTop <= navCenter);
   // Shade the navigation while the bright prints and captions pass underneath.
-  const overlap = Math.min(window.innerHeight - paperTop, paperTop - navCenter);
+  const overlap = Math.min(Math.abs(pictures.getBoundingClientRect().top), paperTop - navCenter);
   header.style.setProperty('--stack-shade', Math.max(0, Math.min(1, overlap / (2 * navCenter))));
 }
 
@@ -46,8 +40,7 @@ function updatePlayback() {
   if (!picturesVisible || reducedMotion.matches) return;
   preparePrint(1);
   preparePrint(2);
-  // Give the portrait the first beat, then place new prints over it.
-  if (!story.classList.contains('ready')) return;
+  preparePrint(3);
   photoTimer = setInterval(changePrint, 1000);
 }
 
@@ -60,62 +53,6 @@ new IntersectionObserver(entries => {
   updatePlayback();
 }, { threshold: .001 }).observe(pictures);
 
-function zoomTarget() {
-  // Finish the landing even if scrolling stops midway through the transition.
-  const fraction = Math.max(0, window.scrollY / distance);
-  return fraction >= .44 ? 1 : fraction / .55;
-}
-
-function drawZoom(time) {
-  const target = zoomTarget();
-  // Smooth fast wheel and Page Down jumps without intercepting scrolling.
-  const elapsed = Math.max(0, time - lastTime);
-  progress += (target - progress) * (1 - Math.exp(-elapsed / 85));
-  if (Math.abs(target - progress) < .0005) progress = target;
-  lastTime = time;
-  const zoom = progress * progress * (3 - 2 * progress);
-  root.style.setProperty('--zoom', zoom);
-  const scrolled = Math.max(0, Math.min(window.scrollY, distance));
-  root.style.setProperty('--scrolled', scrolled + 'px');
-  root.style.setProperty('--sky-offset', (scrolled - distance) + 'px');
-  const ready = zoom > .8;
-  if (ready !== story.classList.contains('ready')) {
-    story.classList.toggle('ready', ready);
-    updatePlayback();
-  }
-  // Only start a fresh pile when returning to the full-size portrait.
-  if (zoom < .3 && step !== 0) {
-    step = 0;
-    for (const print of prints) print.classList.remove('shown');
-  }
-  frame = progress === target ? null : requestAnimationFrame(drawZoom);
-}
-
-function onScroll() {
-  if (frame) return;
-  lastTime = performance.now();
-  frame = requestAnimationFrame(drawZoom);
-}
-
-function setupZoom() {
-  cancelAnimationFrame(frame);
-  frame = null;
-  root.classList.toggle('zoom', !reducedMotion.matches);
-  window.removeEventListener('scroll', onScroll);
-  if (reducedMotion.matches) return;
-  distance = pictures.offsetTop;
-  progress = zoomTarget();
-  lastTime = performance.now();
-  drawZoom(lastTime);
-  window.addEventListener('scroll', onScroll, { passive: true });
-}
-
-story.addEventListener('focus', () => {
-  if (story.matches(':focus-visible')) pictures.scrollIntoView();
-});
-reducedMotion.addEventListener('change', setupZoom);
-window.addEventListener('resize', setupZoom);
-setupZoom();
 window.addEventListener('scroll', updateHeader, { passive: true });
 window.addEventListener('resize', updateHeader);
 updateHeader();
