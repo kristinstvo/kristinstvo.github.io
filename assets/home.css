@@ -272,37 +272,16 @@ main { --print-width: min(62vw, 56svh); }
   font-weight: 450;
   letter-spacing: -.015em;
 }
-.about-page :is(.role, .craft, .memory) { color: var(--lime); }
 .about-page a { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .09em; }
-.about-page a:hover { text-decoration-color: var(--lime); }
+.about-page a:hover { text-decoration-thickness: .1em; }
 .about-portrait {
-  position: relative;
+  display: block;
   width: 34cqw;
   aspect-ratio: 1.88;
   margin: 2.8cqw 0 2.8cqw 22cqw;
-}
-.about-portrait img {
-  display: block;
-  width: 100%;
-  height: 100%;
   object-fit: cover;
   object-position: center top;
   filter: grayscale(100%);
-}
-.about-portrait span {
-  position: absolute;
-  font-size: 13cqw;
-  line-height: 1;
-  font-weight: 450;
-  left: -8.8cqw;
-  top: 50%;
-  transform: translateY(-50%) rotate(-14deg);
-}
-.about-portrait span:last-child {
-  font-size: 4.6cqw;
-  left: -13cqw;
-  top: 23%;
-  transform: translateY(-50%) rotate(12deg);
 }
 
 h2, .caption strong {
@@ -490,8 +469,6 @@ dialog:has(.cover) button { background: #fff; z-index: 1; border-radius: 50%; to
   #about-title { margin-bottom: 9vw; }
   .about-page p { margin-inline: var(--gutter); font-size: max(16px, 4.85vw); line-height: 1.1; text-align: left; }
   .about-portrait { width: 59vw; margin-block: 6vw; }
-  .about-portrait span { font-size: 19vw; left: -12vw; }
-  .about-portrait span:last-child { font-size: 6vw; left: -17vw; }
   header.on-paper::before {
     height: 66px;
     background: linear-gradient(#f6f6f6 78%, transparent);
