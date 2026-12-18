@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="photos-only">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,8 +11,8 @@
   <link rel="icon" href="/favicon.ico">
   <link rel="preload" href="/assets/overused-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/home.css?v=7">
-  <link rel="stylesheet" href="/assets/photos.css">
-  <script src="/assets/photos.js" defer></script>
+  <link rel="stylesheet" href="/assets/photos.css?v=2">
+  <script type="module" src="/assets/photos.js?v=2"></script>
 </head>
 <body>
   <header class="on-paper">
@@ -24,7 +24,10 @@
     </nav>
   </header>
 
-  <main aria-label="my photos">
+  <main id="photos" aria-label="my photos">
+    <div class="photo-frame">
+      <a class="preview" tabindex="-1" aria-hidden="true" hidden></a>
+    </div>
     <div class="albums">
       <a href="/vologda/" data-color="#d6d8cf" data-cover="/media/18e6ec05d9f03b24d3471d14.jpg">
         <span>vologda</span><small>places</small><small>[15 photos]</small>
@@ -45,7 +48,6 @@
         <span>me</span><small>people</small><small>[25 photos]</small>
       </a>
     </div>
-    <a class="preview" tabindex="-1" aria-hidden="true" hidden></a>
   </main>
 </body>
 </html>
