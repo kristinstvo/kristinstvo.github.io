@@ -1,0 +1,184 @@
+@font-face {
+  font-family: "Overused Grotesk";
+  src: url("overused-grotesk.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f8f7ed;
+  --margin: 5.6vw;
+  --gap: 1.25vw;
+  --row: 5.2vw;
+  --nav: clamp(64px, 6.2vw, 110px);
+  font: 500 clamp(14px, 1.22vw, 24px)/1.2 "Overused Grotesk", Arial, sans-serif;
+  letter-spacing: -.02em;
+  color: #141411;
+  background: var(--paper);
+  scroll-padding-top: calc(var(--nav) + 1rem);
+}
+
+* { box-sizing: border-box; }
+body, h1, p { margin: 0; }
+body { padding-inline: var(--margin); }
+button, a {
+  color: inherit;
+  text-decoration: none;
+  font: inherit;
+  letter-spacing: inherit;
+  border: none;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+nav, .intro, .gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--gap);
+}
+header {
+  position: fixed;
+  inset: 0 0 auto;
+  background: var(--paper);
+  padding-inline: var(--margin);
+  z-index: 1;
+}
+nav {
+  height: var(--nav);
+  align-items: center;
+  justify-items: start;
+  font-weight: 580;
+}
+nav a, .intro a, footer a {
+  display: flex;
+  align-items: center;
+  gap: .4em;
+  min-height: 44px;
+}
+:is(nav, footer, .intro) a:hover { text-decoration: underline; text-underline-offset: .24em; }
+nav a[aria-current] { justify-self: stretch; justify-content: space-between; }
+nav a[aria-current] span { font: 1.45em/1 Arial, sans-serif; color: #8ace00; }
+
+.intro {
+  padding-block: calc(var(--nav) + 4vw) 6.4vw;
+  row-gap: .65vw;
+  align-items: center;
+}
+.intro a {
+  grid-column: 1 / -1;
+  justify-self: start;
+  font-size: .94rem;
+  margin-block: -.7rem;
+}
+.intro a::before {
+  content: "";
+  width: .52em;
+  height: .52em;
+  background: currentColor;
+  border-radius: 50%;
+}
+h1 {
+  grid-column: span 3;
+  font-weight: 490;
+  font-size: 5.65vw;
+  letter-spacing: -.05em;
+  line-height: 1;
+  margin-left: -.045em;
+}
+.intro p, small, footer span {
+  color: #66655f;
+  font-weight: 425;
+}
+.intro p { line-height: 1.28; text-wrap: balance; }
+
+.gallery { row-gap: var(--row); align-items: start; }
+.gallery a { cursor: zoom-in; }
+.gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 10 / 13;
+  object-fit: cover;
+  background: #eae9e0;
+}
+.gallery .wide { grid-column: span 2; }
+.gallery .wide img { aspect-ratio: 1.584; }
+.gallery span {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .45em;
+  margin-top: .7em;
+  font-weight: 580;
+}
+small { font-size: max(11px, .87em); }
+.gallery a:hover span { text-decoration: underline; text-underline-offset: .18em; }
+@media (width > 700px) {
+  /* Each eight frames form three rows, with a different column left open. */
+  .gallery a:nth-child(8n + 2) { grid-column: 3 / 5; }
+  .gallery a:nth-child(8n + 5) { grid-column: 4; }
+  .gallery a:nth-child(8n + 6) { grid-column: 2; }
+}
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: calc(var(--row) * 1.4) 2.5vw;
+}
+
+html:has(dialog[open]) { overflow: hidden; }
+dialog {
+  background: #11110f;
+  color: var(--paper);
+  padding: 0;
+  border: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+}
+dialog[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: env(safe-area-inset-top) 2vw env(safe-area-inset-bottom);
+}
+dialog::backdrop { background: #11110f; }
+dialog img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  touch-action: pan-y pinch-zoom;
+}
+dialog div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+dialog button {
+  width: clamp(48px, 5vw, 80px);
+  height: clamp(52px, 7svh, 88px);
+  font: 400 30px/1 Arial, sans-serif;
+}
+.close { justify-self: end; }
+dialog button:hover { color: #a5eb22; }
+
+@media (max-width: 700px) {
+  :root {
+    --gap: 3vw;
+    --row: 9vw;
+    --margin: 4.5vw;
+  }
+  nav {
+    display: flex;
+    justify-content: space-between;
+    font-size: clamp(14px, 4vw, 18px);
+  }
+  nav a { gap: .2em; }
+  .intro, .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .intro { padding-block: calc(var(--nav) + 8vw) 11vw; row-gap: 3.5vw; }
+  h1 { grid-column: 1 / -1; font-size: 11.5vw; }
+  .intro p { grid-column: 1 / -1; }
+  .gallery span { font-size: clamp(13px, 3.6vw, 17px); }
+}

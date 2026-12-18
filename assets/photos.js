@@ -83,7 +83,8 @@ function setupAlbums() {
       tabs[next].focus({preventScroll: true});
     });
   });
-  showCategory(tabs[0]);
+  const category = new URLSearchParams(location.search).get('category');
+  showCategory(tabs.find(tab => tab.getAttribute('aria-controls') === category) ?? tabs[0]);
   tablist.hidden = false;
   preview.hidden = false;
 
