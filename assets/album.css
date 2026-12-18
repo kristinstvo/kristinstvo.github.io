@@ -83,10 +83,7 @@ h1 {
   margin-block: .8cqw var(--row);
 }
 .row + .collage { margin-top: calc(var(--row) * 1.6); }
-.collage a {
-  box-shadow: 0 0 0 .5cqw var(--paper);
-  transition: transform .3s ease-out;
-}
+.collage a { transition: transform .3s ease-out; }
 .collage a:is(:hover, :focus-visible) { z-index: 1; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .collage a:hover { transform: scale(1.045); }
