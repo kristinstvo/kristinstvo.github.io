@@ -10,8 +10,8 @@
   <meta property="og:image" content="https://kristinstvo.com/media/e1568705621cf314a88e3e8e.jpg">
   <link rel="icon" href="/favicon.ico">
   <link rel="preload" href="/assets/overused-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/nav.css?v=6">
-  <link rel="stylesheet" href="/assets/album.css?v=8">
+  <link rel="stylesheet" href="/assets/nav.css?v=9">
+  <link rel="stylesheet" href="/assets/album.css?v=9">
   <script src="/assets/album.js" defer></script>
 </head>
 <body>
@@ -23,9 +23,18 @@
       <span class="brand-label" aria-hidden="true"><span>kristinstvo</span></span>
     </a>
     <nav aria-label="main">
-      <a href="/#about">about</a>
-      <a href="https://t.me/kristinstvoo" target="_blank" rel="noopener noreferrer">telegram</a>
-      <a href="/?category=people#photos" aria-current="true">my photos</a>
+      <a href="/#about">
+        <svg aria-hidden="true"><use href="/assets/nav-icons.svg#about"/></svg>
+        <span>about</span>
+      </a>
+      <a href="https://t.me/kristinstvoo" target="_blank" rel="noopener noreferrer">
+        <svg aria-hidden="true"><use href="/assets/nav-icons.svg#telegram"/></svg>
+        <span>telegram</span>
+      </a>
+      <a href="/?category=people#photos" aria-current="true">
+        <svg aria-hidden="true"><use href="/assets/nav-icons.svg#photos"/></svg>
+        <span>my photos</span>
+      </a>
     </nav>
   </header>
   <main>

@@ -13,7 +13,7 @@
   --section-paper: var(--paper);
   --gap: 1.25vw;
   --row: 5vw;
-  --nav: clamp(64px, 6.2vw, 110px);
+  --nav: max(clamp(64px, 6.2vw, 110px), var(--nav-clearance) - 1vw);
   font: 500 clamp(14px, 1.22vw, 24px)/1.2 "Overused Grotesk", Arial, sans-serif;
   letter-spacing: -.02em;
   color: #141411;
@@ -35,7 +35,6 @@ button, a {
   cursor: pointer;
 }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-header.on-paper::before { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   .brand-label::before, .brand-label span { transition: none; }
 }

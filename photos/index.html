@@ -10,10 +10,10 @@
   <meta property="og:image" content="https://kristinstvo.com/media/24fefc7b25a203afca0f2fa8.jpg">
   <link rel="icon" href="/favicon.ico">
   <link rel="preload" href="/assets/overused-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/home.css?v=12">
-  <link rel="stylesheet" href="/assets/nav.css?v=6">
-  <link rel="stylesheet" href="/assets/photos.css?v=15">
-  <script type="module" src="/assets/photos.js?v=11"></script>
+  <link rel="stylesheet" href="/assets/home.css?v=20">
+  <link rel="stylesheet" href="/assets/nav.css?v=9">
+  <link rel="stylesheet" href="/assets/photos.css?v=17">
+  <script type="module" src="/assets/photos.js?v=14"></script>
 </head>
 <body>
   <header class="on-paper on-photos">
@@ -24,9 +24,18 @@
       <span class="brand-label" aria-hidden="true"><span>kristinstvo</span></span>
     </a>
     <nav aria-label="Main">
-      <a href="/#about">about</a>
-      <a href="https://t.me/kristinstvoo" target="_blank" rel="noopener noreferrer">telegram</a>
-      <a href="/photos/" aria-current="page">my photos</a>
+      <a href="/#about">
+        <svg aria-hidden="true"><use href="/assets/nav-icons.svg#about"/></svg>
+        <span>about</span>
+      </a>
+      <a href="https://t.me/kristinstvoo" target="_blank" rel="noopener noreferrer">
+        <svg aria-hidden="true"><use href="/assets/nav-icons.svg#telegram"/></svg>
+        <span>telegram</span>
+      </a>
+      <a href="/photos/" aria-current="page">
+        <svg aria-hidden="true"><use href="/assets/nav-icons.svg#photos"/></svg>
+        <span>my photos</span>
+      </a>
     </nav>
   </header>
 
@@ -74,5 +83,19 @@
       </a>
     </div>
   </main>
+
+  <footer class="contact" id="contact">
+    <img class="contact-photo" loading="lazy" alt="" src="/media/footer-houses.jpg"
+      srcset="/media/footer-houses-1440.jpg 1440w, /media/footer-houses.jpg 2700w"
+      sizes="100vw">
+    <p><span>© 2026 kristina popova</span> <span>protected by copyright</span></p>
+    <div class="contact-links">
+      <a href="https://t.me/kristinstvoo" target="_blank" rel="noopener noreferrer">telegram</a>
+      <a href="https://wa.me/79500268646" target="_blank" rel="noopener noreferrer">whatsapp</a>
+    </div>
+    <svg class="wordmark" viewBox="0 0 1000 146" role="img" aria-label="kristinstvo">
+      <text x="-14" y="156" textLength="1006" lengthAdjust="spacingAndGlyphs">kristinstvo</text>
+    </svg>
+  </footer>
 </body>
 </html>

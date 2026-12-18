@@ -21,12 +21,10 @@ body {
   /* Keep the corner preview below the widest album name. */
   --cover: min(31.25vw, calc((100dvh - var(--top)) * .36 - 3svh));
   --album-size: min(12vw, 17svh);
-  --bottom: 0px;
   position: relative;
   z-index: 1;
   min-height: 100dvh;
   overflow: clip;
-  padding-bottom: var(--bottom);
   font-family: "Overused Grotesk", Arial, sans-serif;
   background: var(--section-paper);
 }
@@ -41,7 +39,7 @@ header .brand svg {
   transition: color .35s ease-out;
 }
 header.on-photos::before, .photos-only header::before { display: none; }
-/* The preview and the two margins stay inside the album section. */
+/* Keep the tabs and desktop preview inside the album section. */
 .photo-frame {
   position: sticky;
   top: 0;
@@ -50,15 +48,15 @@ header.on-photos::before, .photos-only header::before { display: none; }
   margin-bottom: calc(var(--top) - 100dvh);
   pointer-events: none;
 }
-.photo-frame::before, .photo-frame::after {
+.photo-frame::before {
   content: "";
   position: absolute;
   inset-inline: 0;
+  top: 0;
+  height: calc(var(--top) + var(--album-size) * .06);
   background: var(--section-paper);
   pointer-events: auto;
 }
-.photo-frame::before { top: 0; height: calc(var(--top) + var(--album-size) * .06); }
-.photo-frame::after { bottom: 0; height: var(--bottom); }
 .album-tabs:not([hidden]) {
   display: flex;
   gap: .45em;
@@ -90,15 +88,16 @@ header.on-photos::before, .photos-only header::before { display: none; }
   text-align: left;
   gap: 1.55vw;
   padding-inline: var(--gutter);
-  min-height: max(.94em, calc((100dvh - var(--top) - var(--bottom)) / 5));
+  min-height: max(.94em, calc((100dvh - var(--top)) / 5));
   font-size: var(--album-size);
-  scroll-margin-block: var(--top) var(--bottom);
+  scroll-margin-block-start: var(--top);
   line-height: .9;
   font-weight: 430;
   letter-spacing: -.05em;
   transition: opacity .23s ease;
 }
-.albums a:only-child { min-height: max(1em, calc((100dvh - var(--top) - var(--bottom)) / 5)); }
+.albums a:only-child { min-height: max(1em, calc((100dvh - var(--top)) / 5)); }
+#people { position: sticky; top: var(--top); }
 /* Keep descenders inside the visible rows. */
 #places > * > * {
   position: relative;
@@ -116,11 +115,13 @@ header.on-photos::before, .photos-only header::before { display: none; }
 .albums > :focus-visible span { text-decoration: underline; text-decoration-thickness: .045em; }
 .preview {
   position: absolute;
+  container-type: inline-size;
   pointer-events: auto;
   z-index: 1;
-  bottom: 3svh;
+  /* Fit the print between the tabs and the rising footer. */
+  bottom: calc(3svh + var(--footer-overlap, 0px));
   right: var(--gutter);
-  width: var(--cover);
+  width: min(var(--cover), 100dvh - var(--top) - 6svh - var(--footer-overlap, 0px));
   aspect-ratio: 1;
   overflow: hidden;
   border-radius: 6%;
@@ -145,22 +146,25 @@ header.on-photos::before, .photos-only header::before { display: none; }
   place-items: center;
   background: var(--ink);
   color: var(--lime);
-  font-size: calc(var(--cover) * .34);
+  font-size: 34cqw;
   font-weight: 500;
   letter-spacing: -.055em;
 }
 .preview .previous { opacity: 1; transform: none; transition: none; z-index: 1; }
 .preview .selected { opacity: 1; transform: none; z-index: 2; }
 
-@media (max-width: 760px), (max-aspect-ratio: 1/1) {
-  #photos { --cover: min(56vw, 32svh); --bottom: calc(var(--cover) + 6svh); }
+@media (max-width: 760px), (max-aspect-ratio: 1/1), (max-height: 510px) and (pointer: coarse) {
+  .preview { display: none; }
   .albums { container-type: inline-size; }
-  .albums > * { --album-size: min(16.4cqw, 12svh); gap: 2.2vw; }
+  .albums > * {
+    --album-size: min(16.4cqw, 12svh);
+    min-height: max(44px, 1em, 9svh);
+    gap: 2.2vw;
+  }
   .albums small { font-size: clamp(13px, 3.6vw, 21px); }
-  #photos:has(.albums:not([hidden]) a:only-child) { --cover: min(82vw, 51svh); }
 }
 @media (max-height: 510px) and (orientation: landscape) {
-  #photos { --nav-space: 48px; --bottom: 0px; --cover: 23svh; }
+  #photos { --nav-space: 60px; --cover: 23svh; }
   #photos:has(.albums:not([hidden]) a:only-child) { --cover: min(40vw, 54svh); }
   .albums > * { --album-size: min(12vw, 17svh); }
   .albums small { font-size: 14px; }

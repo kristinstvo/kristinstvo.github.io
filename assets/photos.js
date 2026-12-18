@@ -1,3 +1,5 @@
+import './contact.js';
+
 const page = document.querySelector('#photos');
 const header = document.querySelector('header');
 const fallback = page.querySelector('.album-link');
@@ -27,18 +29,21 @@ function setupAlbums() {
   let drag;
 
   const covers = new Map();
-  for (const album of page.querySelectorAll('.albums a')) {
-    const cover = new Image();
-    cover.alt = '';
-    cover.loading = 'lazy';
-    cover.src = album.dataset.cover;
-    preview.append(cover);
-    covers.set(album, cover);
+  // Let the CSS layout decide whether to load covers, including after rotation.
+  function prepareCovers() {
+    if (covers.size || !preview.getClientRects().length) return;
+    for (const album of page.querySelectorAll('.albums a')) {
+      const cover = new Image();
+      cover.alt = '';
+      cover.loading = 'lazy';
+      cover.src = album.dataset.cover;
+      preview.append(cover);
+      covers.set(album, cover);
+    }
+    if (active) updatePreview(active);
   }
 
-  function select(album) {
-    if (album === active) return;
-    document.body.style.setProperty('--album-color', album.dataset.color);
+  function updatePreview(album) {
     if (album.href) preview.href = album.href;
     else preview.removeAttribute('href');
     // Upcoming albums share a single card, so it stays still between them.
@@ -49,12 +54,21 @@ function setupAlbums() {
       previous?.classList.replace('selected', 'previous');
       current.classList.add('selected');
     }
+  }
+
+  function select(album) {
+    if (album === active) return;
+    document.body.style.setProperty('--album-color', album.dataset.color);
+    if (covers.size) updatePreview(album);
     active?.classList.remove('selected');
     album.classList.add('selected');
     active = album;
   }
 
   function showCategory(tab) {
+    if (list && tab.getAttribute('aria-selected') !== 'true' && page.getBoundingClientRect().top < 0) {
+      page.scrollIntoView();
+    }
     for (const button of tabs) {
       const selected = button === tab;
       const panel = document.getElementById(button.getAttribute('aria-controls'));
@@ -84,9 +98,10 @@ function setupAlbums() {
     });
   });
   const category = new URLSearchParams(location.search).get('category');
+  preview.hidden = false;
+  prepareCovers();
   showCategory(tabs.find(tab => tab.getAttribute('aria-controls') === category) ?? tabs[0]);
   tablist.hidden = false;
-  preview.hidden = false;
 
   function onScroll() {
     if (fallback) {
@@ -110,6 +125,10 @@ function setupAlbums() {
       }
     }
 
+    if (covers.size) {
+      const overlap = Math.max(0, innerHeight - page.getBoundingClientRect().bottom);
+      preview.style.setProperty('--footer-overlap', overlap + 'px');
+    }
     const top = list.offsetTop;
     const albums = list.children;
     const focused = list.querySelector(':focus-visible');
@@ -130,6 +149,7 @@ function setupAlbums() {
   window.addEventListener('resize', () => {
     pointerY = undefined;
     preview.style.translate = '';
+    prepareCovers();
     onScroll();
   });
   onScroll();

@@ -1,9 +1,16 @@
+:root {
+  --nav-top: min(3.5svh, clamp(12px, 2.3vw, 48px));
+  --nav-font: clamp(17px, 1.55vw, 34px);
+  /* Allow for the star growing taller than the touch targets on wide screens. */
+  --nav-row: max(44px, calc(1.85 * var(--nav-font)));
+  --nav-fade: clamp(14px, 1.2vw, 20px);
+  --nav-clearance: calc(var(--nav-top) + var(--nav-row) + 2 * var(--nav-fade));
+}
 header, nav {
   display: flex;
   align-items: center;
 }
 header {
-  --nav-top: min(3.5svh, clamp(12px, 2.3vw, 48px));
   position: fixed;
   inset: var(--nav-top) var(--gutter) auto;
   justify-content: flex-end;
@@ -20,7 +27,7 @@ header::before {
   z-index: -1;
 }
 nav, .brand {
-  font: 500 clamp(17px, 1.55vw, 34px)/1.2 "Overused Grotesk", Arial, sans-serif;
+  font: 500 var(--nav-font)/1.2 "Overused Grotesk", Arial, sans-serif;
   letter-spacing: -.025em;
   color: white;
 }
@@ -36,11 +43,12 @@ nav > :focus-visible { outline-color: currentColor; }
   header.on-photos nav > :hover { text-decoration-color: currentColor; }
 }
 header.on-paper::before {
-  height: calc(var(--nav-top) + 64px);
-  background: linear-gradient(var(--section-paper, #f6f6f6) 78%, transparent);
-  opacity: min(100%, var(--photos-mix, 0%) * 35);
+  height: var(--nav-clearance);
+  background: linear-gradient(var(--section-paper, #f6f6f6) calc(100% - var(--nav-fade)), transparent);
+  opacity: 1;
 }
 header.on-paper :is(nav, .brand) { color: var(--ink); }
+nav svg { display: none; }
 
 .brand {
   display: flex;
@@ -102,18 +110,24 @@ header.on-paper :is(nav, .brand) { color: var(--ink); }
   header::before { height: max(110px, 17svh); }
 }
 @media (max-width: 700px) {
-  nav, .brand { font-size: clamp(15px, 4.2vw, 19px); }
-  nav { width: 100%; justify-content: space-between; gap: 0; }
-  .brand + nav { width: auto; gap: 4vw; }
+  .brand { font-size: clamp(15px, 4.2vw, 19px); }
+  nav {
+    gap: clamp(2px, 1.5vw, 12px);
+    margin-right: -10px;
+  }
+  nav a { width: 44px; place-items: center; }
+  nav svg { display: block; width: 24px; height: 24px; }
+  /* Keep each link's name available to screen readers. */
+  nav a span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 @media (max-width: 480px) {
-  .brand, .brand + nav { font-size: min(4vw, 19px); }
-  .brand + nav { gap: 2.75vw; }
+  .brand { font-size: min(4vw, 19px); }
   .brand-label { padding-inline: .35em; }
-}
-@media (max-width: 700px), (max-aspect-ratio: 4/5) {
-  header.on-paper::before {
-    height: 66px;
-    opacity: 1;
-  }
 }
