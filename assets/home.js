@@ -47,7 +47,7 @@ function setStackReady(ready) {
     // Let the portrait settle between the brackets before covering it.
     photoTimer = setTimeout(() => {
       changePrint();
-      photoTimer = setInterval(changePrint, 550);
+      photoTimer = setInterval(changePrint, 1000);
     }, 1050);
   } else {
     step = 0;
