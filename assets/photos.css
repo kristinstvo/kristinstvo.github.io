@@ -2,7 +2,7 @@
 @property --album-color {
   syntax: "<color>";
   inherits: true;
-  initial-value: #d6d8cf;
+  initial-value: #33434a;
 }
 @property --photos-mix {
   syntax: "<percentage>";
@@ -10,10 +10,13 @@
   initial-value: 0%;
 }
 body {
-  --section-paper: color-mix(in srgb, #f6f6f6, var(--album-color, #d6d8cf) var(--photos-mix, 0%));
+  --section-paper: color-mix(in srgb, #f6f6f6, var(--album-color, #33434a) var(--photos-mix, 0%));
+  /* Switch text at the midpoint of the background's lightness range. */
+  --section-ink: color-mix(in srgb, var(--ink), white clamp(0%, (var(--photos-mix, 0%) - 69%) * 100, 100%));
   transition: --photos-mix .16s ease-out, --album-color .45s ease;
 }
 .photos-only body { --photos-mix: 100%; }
+#about, #photos, header.on-paper :is(nav, .brand) { color: var(--section-ink); }
 #photos {
   --nav-space: clamp(64px, 10svh, 120px);
   --tabs-height: clamp(44px, 5.2svh, 62px);
@@ -71,14 +74,15 @@ header.on-photos::before, .photos-only header::before { display: none; }
   height: var(--tabs-height);
   padding-inline: 1.1em;
   border-radius: 2em;
-  border: 1px solid #10101055;
+  border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
   transition: border-color .2s;
 }
-.album-tabs button:hover { border-color: var(--ink); }
+.album-tabs button:hover { border-color: currentColor; }
+.album-tabs button:focus-visible { outline-color: var(--section-ink); }
 .album-tabs button[aria-selected="true"] {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: #fff;
+  background: var(--section-ink);
+  border-color: var(--section-ink);
+  color: var(--section-paper);
 }
 .albums > * {
   display: flex;
@@ -109,7 +113,7 @@ header.on-photos::before, .photos-only header::before { display: none; }
   white-space: nowrap;
 }
 #photos:has(.albums:not([hidden]) a:only-child) { --cover: min(46vw, 65svh); }
-.albums:has(.selected) > :not(.selected, :focus-visible) { opacity: .34; }
+.albums:has(.selected) > :not(.selected, :focus-visible) { opacity: .6; }
 .albums > :focus-visible { outline: none; }
 .albums > :focus-visible span { text-decoration: underline; text-decoration-thickness: .045em; }
 .preview {
