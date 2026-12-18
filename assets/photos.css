@@ -38,11 +38,6 @@ body {
   font-size: 8vw;
 }
 header.on-photos::before, .photos-only header::before { display: none; }
-:is(.photos-only header, header.on-photos) nav > :is(:hover, :focus-visible, [aria-current]) {
-  text-decoration: underline;
-  text-decoration-color: currentColor;
-  text-underline-offset: .3em;
-}
 /* The preview and the two margins stay inside the album section. */
 .photo-frame {
   position: sticky;

@@ -52,48 +52,10 @@ button, a {
   stroke-linejoin: round;
   flex: none;
 }
-header, nav, .section-head, .views, .views button {
+.section-head, .views, .views button {
   display: flex;
   align-items: center;
 }
-header {
-  --nav-top: min(3.5svh, clamp(12px, 2.3vw, 48px));
-  position: fixed;
-  inset: var(--nav-top) var(--gutter) auto;
-  justify-content: flex-end;
-  z-index: 2;
-}
-header::before {
-  content: "";
-  position: fixed;
-  inset: 0 0 auto;
-  height: max(110px, min(23svh, 17vw));
-  background: linear-gradient(rgb(12 12 6 / .65), rgb(12 12 6 / .51) 35%, transparent);
-  opacity: clamp(0, 2 - 4 * var(--zoom, 0), 1);
-  pointer-events: none;
-  z-index: -1;
-}
-nav {
-  gap: 4vw;
-  font: 500 clamp(17px, 1.55vw, 34px)/1.2 "Overused Grotesk", Arial, sans-serif;
-  letter-spacing: -.025em;
-  color: white;
-}
-nav > * { display: grid; align-items: center; min-height: 44px; }
-nav > :hover, nav > :focus-visible {
-  text-decoration: underline;
-  text-decoration-color: var(--lime);
-  text-underline-offset: .3em;
-  outline-color: white;
-}
-header.on-paper::before {
-  height: calc(var(--nav-top) + 64px);
-  background: linear-gradient(var(--section-paper, #f6f6f6) 78%, transparent);
-  opacity: min(100%, var(--photos-mix, 0%) * 35);
-}
-header.on-paper nav { color: var(--ink); }
-header.on-paper nav > :focus-visible { outline-color: currentColor; }
-
 .intro {
   position: relative;
   isolation: isolate;
@@ -479,11 +441,9 @@ dialog:has(.cover) button { background: #fff; z-index: 1; border-radius: 50%; to
   .intro p span { display: block; }
   h1, #about-title { font-size: min(24vw, 26svh); line-height: .68; }
   .hero-photo { object-position: 55% top; }
-  header::before { height: max(110px, 17svh); }
   .intro::after { background: linear-gradient(to top, rgb(12 12 6 / .65), rgb(12 12 6 / .13) 62%); }
 }
 @media (max-width: 700px) {
-  nav { width: 100%; justify-content: space-between; gap: 0; font-size: clamp(15px, 4.2vw, 19px); }
   #projects { padding-block: 12vw; }
 }
 @media (max-width: 700px), (max-aspect-ratio: 4/5) {
@@ -494,10 +454,6 @@ dialog:has(.cover) button { background: #fff; z-index: 1; border-radius: 50%; to
   .about-media { gap: 1cqw; margin-block: 6vw; }
   .about-portrait { width: 42cqw; aspect-ratio: 1.4; }
   .camera-viewer { width: 41cqw; height: 30.75cqw; margin-block: 0; }
-  header.on-paper::before {
-    height: 66px;
-    opacity: 1;
-  }
 }
 @media (max-aspect-ratio: 3/4) {
   .intro { padding-bottom: 10svh; }
