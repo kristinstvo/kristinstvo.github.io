@@ -102,8 +102,6 @@ h1 span:last-child { text-align: right; }
 }
 .intro p span { white-space: nowrap; }
 
-html { scroll-snap-type: y proximity; }
-.intro, #pictures, #about { scroll-snap-align: start; }
 #pictures {
   position: relative;
   isolation: isolate;

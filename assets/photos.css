@@ -29,7 +29,6 @@ body {
   padding-bottom: var(--bottom);
   font-family: "Overused Grotesk", Arial, sans-serif;
   background: var(--section-paper);
-  scroll-snap-align: start;
 }
 .album-link {
   display: grid;
@@ -93,7 +92,6 @@ header.on-photos::before, .photos-only header::before { display: none; }
   padding-inline: var(--gutter);
   min-height: max(.94em, calc((100dvh - var(--top) - var(--bottom)) / 5));
   font-size: var(--album-size);
-  scroll-snap-align: start;
   scroll-margin-block: var(--top) var(--bottom);
   line-height: .9;
   font-weight: 430;
@@ -101,7 +99,7 @@ header.on-photos::before, .photos-only header::before { display: none; }
   transition: opacity .23s ease;
 }
 .albums a:only-child { min-height: max(1em, calc((100dvh - var(--top) - var(--bottom)) / 5)); }
-/* Keep descenders inside the visible rows when the list snaps into place. */
+/* Keep descenders inside the visible rows. */
 #places > * > * {
   position: relative;
   bottom: calc(var(--album-size) * .07);
