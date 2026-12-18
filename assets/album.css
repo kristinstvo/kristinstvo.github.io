@@ -43,10 +43,11 @@ header.on-paper::before { opacity: 1; }
 footer a { display: flex; align-items: center; min-height: 44px; }
 footer a:hover { text-decoration: underline; text-underline-offset: .24em; }
 
-/* The album title and camera notes align with the two sides of the spread. */
+/* Align the title with the fixed star while keeping the gallery's wider spread. */
 .intro {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  padding-inline: calc(var(--gutter) - var(--margin));
   padding-block: calc(var(--nav) + 2.2vw) 4vw;
   align-items: center;
 }
@@ -182,7 +183,7 @@ dialog button:hover { color: #a5eb22; }
     --row: 9vw;
     --margin: 2vw;
   }
-  .intro { padding: calc(var(--nav) + 5vw) 2.5vw 8vw; gap: 4vw; }
+  .intro { padding-block: calc(var(--nav) + 5vw) 8vw; gap: 4vw; }
   h1 { font-size: 8.2vw; }
   .intro p { font-size: clamp(12px, 3.3vw, 16px); text-wrap: balance; }
   .collage span { font-size: 2.75cqw; }
