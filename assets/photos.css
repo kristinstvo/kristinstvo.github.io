@@ -37,7 +37,10 @@ body {
   min-height: 100dvh;
   font-size: 8vw;
 }
-header.on-photos .brand svg { color: #000; }
+header .brand svg {
+  color: color-mix(in srgb, var(--lime), #000 var(--photos-mix, 0%));
+  transition: color .35s ease-out;
+}
 header.on-photos::before, .photos-only header::before { display: none; }
 /* The preview and the two margins stay inside the album section. */
 .photo-frame {
