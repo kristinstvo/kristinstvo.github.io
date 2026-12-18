@@ -197,13 +197,13 @@ main { --print-width: min(62vw, 56svh); }
   object-fit: cover;
   box-shadow: 0 2px 8px #10203926;
 }
-.photo-stack img:nth-child(2) { transform: translate(4%, -3%) rotate(5deg); }
-.photo-stack img:nth-child(3) { transform: translate(-2%, 1%) rotate(-7deg); }
-.photo-stack img:nth-child(4) { transform: translate(2%, 2%) rotate(3deg); }
-.photo-stack img:nth-child(5) { transform: translate(-3%, -2%) rotate(-4deg); }
-.photo-stack img:nth-child(6) { transform: translate(1%, -1%) rotate(6deg); }
-.photo-stack img:nth-child(7) { transform: translate(-1%, 2%) rotate(-3deg); }
-.photo-stack img:nth-child(8) { transform: rotate(1deg); }
+.photo-stack img:nth-child(8n+2) { transform: translate(4%, -3%) rotate(5deg); }
+.photo-stack img:nth-child(8n+3) { transform: translate(-2%, 1%) rotate(-7deg); }
+.photo-stack img:nth-child(8n+4) { transform: translate(2%, 2%) rotate(3deg); }
+.photo-stack img:nth-child(8n+5) { transform: translate(-3%, -2%) rotate(-4deg); }
+.photo-stack img:nth-child(8n+6) { transform: translate(1%, -1%) rotate(6deg); }
+.photo-stack img:nth-child(8n+7) { transform: translate(-1%, 2%) rotate(-3deg); }
+.photo-stack img:nth-child(8n+8) { transform: rotate(1deg); }
 .photo-stack img:not(:first-child, .shown) { visibility: hidden; }
 
 /* Keep both sections in the scroll flow, with one portrait above the sky. */

@@ -11,6 +11,14 @@ story.addEventListener('pointermove', event => {
 });
 story.addEventListener('pointerleave', () => { paused = false; });
 
+// Fetch a few frames ahead instead of downloading the whole album on arrival.
+function preparePrint(index) {
+  const print = prints[index];
+  if (!print?.dataset.src) return;
+  print.src = print.dataset.src;
+  print.removeAttribute('data-src');
+}
+
 // Build the pile, then lift the same prints off in reverse order.
 function changePrint() {
   if (paused || story.matches(':focus-visible')) return;
@@ -18,6 +26,7 @@ function changePrint() {
   const print = prints[adding ? step : 2 * prints.length - step - 1];
   if (adding && !print.complete) return;
   print.classList.toggle('shown', adding && print.naturalWidth > 0);
+  if (adding) preparePrint(step + 3);
   step = (step + 1) % (2 * prints.length);
 }
 
@@ -33,6 +42,8 @@ function setStackReady(ready) {
   story.classList.toggle('ready', ready);
   clearInterval(photoTimer);
   if (ready) {
+    preparePrint(1);
+    preparePrint(2);
     // Let the portrait settle between the brackets before covering it.
     photoTimer = setTimeout(() => {
       changePrint();
