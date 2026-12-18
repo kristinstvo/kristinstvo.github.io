@@ -57,53 +57,49 @@ header.on-photos nav > :is(:hover, :focus-visible, [aria-current]) {
 }
 .brand svg { width: 1.85em; color: var(--lime); }
 
-/* The letters stay still. The mask and both parentheses travel together. */
+/* The opening bracket stays beside the star. Reveal the moving word and
+   closing bracket through a mask anchored just after the opening bracket. */
 .brand-label {
   position: absolute;
   left: 1.85em;
+  display: flex;
   width: max-content;
-  padding: .6em .5em;
+  padding: .6em .45em;
   pointer-events: none;
-  --edge: 50%;
+  --shift: calc(100% - .35em);
   --motion: .45s cubic-bezier(.2,.75,.2,1);
-  --left-delay: .6s;
-  --right-delay: .5s;
-}
-.brand-label span {
-  display: block;
-  padding-inline: .4em;
-  clip-path: inset(0 50%);
-  opacity: 0;
-  transition: clip-path var(--motion), opacity .15s .07s;
-}
-.brand-label::before, .brand-label::after {
-  position: absolute;
-  top: .6em;
-  opacity: 0;
 }
 .brand-label::before {
   content: "(";
-  right: var(--edge);
-  transition: right var(--motion), opacity .04s var(--left-delay);
+  opacity: 0;
+  transition: opacity .04s .6s;
 }
-.brand-label::after {
+.brand-label span {
+  padding-left: .35em;
+  transform: translateX(calc(-1 * var(--shift)));
+  clip-path: inset(0 0 0 var(--shift));
+  opacity: 0;
+  transition: transform var(--motion), clip-path var(--motion), opacity .04s .5s;
+}
+.brand-label span::after {
   content: ")";
-  left: var(--edge);
-  transition: left var(--motion), opacity .04s var(--right-delay);
+  display: inline-block;
+  margin-left: .35em;
+  width: .35em;
+  text-align: right;
 }
 .brand:is(:hover, :focus-visible, :active) .brand-label {
-  --edge: calc(100% - .85em);
+  --shift: 0%;
   --motion: .52s cubic-bezier(.22,.7,.25,1) .32s;
-  --left-delay: 0s;
-  --right-delay: .12s;
   pointer-events: auto;
 }
-.brand:is(:hover, :focus-visible, :active) .brand-label::before,
-.brand:is(:hover, :focus-visible, :active) .brand-label::after { opacity: 1; }
-.brand:is(:hover, :focus-visible, :active) .brand-label span {
-  clip-path: inset(0);
+.brand:is(:hover, :focus-visible, :active) .brand-label::before {
   opacity: 1;
-  transition-delay: .32s, .32s;
+  transition-delay: 0s;
+}
+.brand:is(:hover, :focus-visible, :active) .brand-label span {
+  opacity: 1;
+  transition-delay: .32s, .32s, .12s;
 }
 
 @media (max-aspect-ratio: 6/5) {
@@ -115,7 +111,9 @@ header.on-photos nav > :is(:hover, :focus-visible, [aria-current]) {
   .brand + nav { width: auto; gap: 4vw; }
 }
 @media (max-width: 480px) {
-  .brand-label { left: 0; top: 100%; margin: -.5em 0 0 -.5em; }
+  .brand, .brand + nav { font-size: min(4vw, 19px); }
+  .brand + nav { gap: 2.75vw; }
+  .brand-label { padding-inline: .35em; }
 }
 @media (max-width: 700px), (max-aspect-ratio: 4/5) {
   header.on-paper::before {

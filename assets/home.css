@@ -145,11 +145,9 @@ main { --print-width: min(62vw, 56svh); }
 }
 .photo-line {
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: .4em;
 }
-.photo-line:first-child span { margin-right: auto; }
-.photo-line:last-child span { margin-left: auto; }
 .photo-stack { position: relative; aspect-ratio: 4/3; }
 .photo-stack::before, .photo-stack::after {
   position: absolute;
