@@ -15,7 +15,7 @@ header::before {
   inset: 0 0 auto;
   height: max(110px, min(23svh, 17vw));
   background: linear-gradient(rgb(12 12 6 / .65), rgb(12 12 6 / .51) 35%, transparent);
-  opacity: clamp(0, 2 - 4 * var(--zoom, 0), 1);
+  opacity: clamp(var(--stack-shade, 0), 2 - 4 * var(--zoom, 0), 1);
   pointer-events: none;
   z-index: -1;
 }

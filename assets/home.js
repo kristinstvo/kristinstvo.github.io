@@ -3,13 +3,7 @@ const prints = story.querySelectorAll('img');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let photoTimer;
 let step = 0;
-let paused = false;
-
-// Scrolling the stack under a stationary cursor shouldn't pause the first frame.
-story.addEventListener('pointermove', event => {
-  if (event.pointerType === 'mouse') paused = true;
-});
-story.addEventListener('pointerleave', () => { paused = false; });
+let picturesVisible = false;
 
 // Fetch a few frames ahead instead of downloading the whole album on arrival.
 function preparePrint(index) {
@@ -21,7 +15,6 @@ function preparePrint(index) {
 
 // Build the pile, then lift the same prints off in reverse order.
 function changePrint() {
-  if (paused || story.matches(':focus-visible')) return;
   const adding = step < prints.length;
   const print = prints[adding ? step : 2 * prints.length - step - 1];
   if (adding && !print.complete) return;
@@ -40,25 +33,36 @@ let frame;
 let lastTime;
 
 function updateHeader() {
-  const onPaper = about.getBoundingClientRect().top <= header.offsetTop + header.offsetHeight / 2;
-  header.classList.toggle('on-paper', onPaper);
+  const paperTop = about.getBoundingClientRect().top;
+  const navCenter = header.offsetTop + header.offsetHeight / 2;
+  header.classList.toggle('on-paper', paperTop <= navCenter);
+  // Shade the navigation while the bright prints and captions pass underneath.
+  const overlap = Math.min(window.innerHeight - paperTop, paperTop - navCenter);
+  header.style.setProperty('--stack-shade', Math.max(0, Math.min(1, overlap / (2 * navCenter))));
 }
+
+function updatePlayback() {
+  clearInterval(photoTimer);
+  if (!picturesVisible || !story.classList.contains('ready')) return;
+  preparePrint(1);
+  preparePrint(2);
+  photoTimer = setInterval(changePrint, 1000);
+}
+
+// Keep the current frame when the sky scrolls completely out of view.
+new IntersectionObserver(entries => {
+  const visible = entries.at(-1).intersectionRatio >= .001;
+  if (visible === picturesVisible) return;
+  picturesVisible = visible;
+  updatePlayback();
+}, { threshold: .001 }).observe(pictures);
 
 function setStackReady(ready) {
   if (ready === story.classList.contains('ready')) return;
   story.classList.toggle('ready', ready);
-  clearInterval(photoTimer);
-  if (ready) {
-    preparePrint(1);
-    preparePrint(2);
-    // Let the portrait settle between the brackets before covering it.
-    photoTimer = setTimeout(() => {
-      changePrint();
-      photoTimer = setInterval(changePrint, 1000);
-    }, 1050);
-  } else {
+  updatePlayback();
+  if (!ready) {
     step = 0;
-    paused = false;
     for (const print of prints) print.classList.remove('shown');
   }
 }
@@ -72,8 +76,10 @@ function drawZoom(time) {
   lastTime = time;
   const zoom = progress * progress * (3 - 2 * progress);
   root.style.setProperty('--zoom', zoom);
-  root.style.setProperty('--scrolled', Math.min(window.scrollY, distance) + 'px');
-  setStackReady(zoom > .995 && about.getBoundingClientRect().top > 1);
+  const scrolled = target * distance;
+  root.style.setProperty('--scrolled', scrolled + 'px');
+  root.style.setProperty('--sky-offset', (scrolled - distance) + 'px');
+  setStackReady(zoom > .995);
   frame = progress === target ? null : requestAnimationFrame(drawZoom);
 }
 

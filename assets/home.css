@@ -176,27 +176,26 @@ main { --print-width: min(62vw, 56svh); }
 .photo-stack img:nth-child(8n+8) { transform: rotate(1deg); }
 .photo-stack img:not(:first-child, .shown) { visibility: hidden; }
 
-/* Keep both sections in the scroll flow, with one portrait above the sky. */
-.zoom main { isolation: isolate; }
+/* Only compensate for the first screen of scrolling. From the stack onward,
+   the sky, portrait and prints travel up together with the page. */
+.zoom main { isolation: isolate; overflow-x: clip; }
 .zoom .intro, .zoom #pictures {
   min-height: 100dvh;
   isolation: auto;
   background: transparent;
 }
-.zoom h1, .zoom .intro p { transform: translateY(var(--scrolled)); }
-.zoom .sky, .zoom #pictures::before { position: fixed; }
+.zoom .intro > *, .zoom .intro::after { translate: 0 var(--scrolled); }
+.zoom #pictures { overflow: visible; }
+.zoom #pictures > *, .zoom #pictures::before { translate: 0 var(--sky-offset); }
 .zoom .sky { z-index: -4; }
 .zoom #pictures::before { z-index: -3; }
-.zoom .hero-photo, .zoom .photo-story {
-  position: fixed;
+.zoom .hero-photo {
   inset: 50% auto auto 50%;
   transform: translate(-50%, -50%);
-}
-.zoom .hero-photo {
   width: calc(100% + (var(--print-width) - 100%) * var(--zoom));
   height: calc(100% + (var(--print-width) * .75 - 100%) * var(--zoom));
 }
-.zoom .intro::after { position: fixed; pointer-events: none; }
+.zoom .intro::after { pointer-events: none; }
 .zoom .intro::after, .zoom h1, .zoom .intro p {
   opacity: calc(1 - var(--zoom) * 4);
 }
