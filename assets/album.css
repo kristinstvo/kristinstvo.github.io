@@ -8,6 +8,7 @@
 :root {
   --paper: #fff;
   --ink: #101010;
+  --lime: #8ace00;
   --gutter: 4.5vw;
   --section-paper: var(--paper);
   --margin: 1.5vw;
@@ -36,6 +37,9 @@ button, a {
 }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 header.on-paper::before { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .brand-label::before, .brand-label span { transition: none; }
+}
 footer a { display: flex; align-items: center; min-height: 44px; }
 footer a:hover { text-decoration: underline; text-underline-offset: .24em; }
 
