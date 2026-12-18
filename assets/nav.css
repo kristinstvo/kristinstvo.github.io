@@ -26,11 +26,14 @@ nav, .brand {
 }
 nav { gap: 4vw; }
 nav > * { display: grid; align-items: center; min-height: 44px; }
-nav > :hover, nav > :focus-visible {
-  text-decoration: underline;
-  text-decoration-color: var(--lime);
-  text-underline-offset: .3em;
-  outline-color: white;
+nav > :focus-visible { outline-color: currentColor; }
+@media (hover: hover) {
+  nav > :hover {
+    text-decoration: underline;
+    text-decoration-color: var(--lime);
+    text-underline-offset: .3em;
+  }
+  header.on-photos nav > :hover { text-decoration-color: currentColor; }
 }
 header.on-paper::before {
   height: calc(var(--nav-top) + 64px);
@@ -38,13 +41,6 @@ header.on-paper::before {
   opacity: min(100%, var(--photos-mix, 0%) * 35);
 }
 header.on-paper :is(nav, .brand) { color: var(--ink); }
-header.on-paper nav > :focus-visible { outline-color: currentColor; }
-
-header.on-photos nav > :is(:hover, :focus-visible, [aria-current]) {
-  text-decoration: underline;
-  text-decoration-color: currentColor;
-  text-underline-offset: .3em;
-}
 
 .brand {
   display: flex;
