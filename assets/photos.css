@@ -85,12 +85,6 @@ header.on-photos::before, .photos-only header::before { display: none; }
   border-color: var(--ink);
   color: #fff;
 }
-.album-tabs sup {
-  color: inherit;
-  font-size: .65em;
-  margin-left: .4em;
-  font-weight: 500;
-}
 .albums:not([hidden]):has(a + a) {
   display: flex;
   flex-direction: column;
@@ -113,8 +107,6 @@ header.on-photos::before, .photos-only header::before { display: none; }
 }
 .albums a:only-child { min-height: max(1em, calc((100dvh - var(--top) - var(--bottom)) / 5)); }
 .albums small {
-  /* Center on the lowercase letters rather than the font's full line box. */
-  translate: 0 calc(var(--album-size) * .1);
   font-size: clamp(16px, 1.8vw, 32px);
   font-weight: 480;
   letter-spacing: -.01em;

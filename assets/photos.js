@@ -64,8 +64,6 @@ function setupAlbums() {
   }
 
   tabs.forEach((tab, index) => {
-    const panel = document.getElementById(tab.getAttribute('aria-controls'));
-    tab.querySelector('sup').textContent = panel.childElementCount;
     tab.addEventListener('click', () => showCategory(tab));
     tab.addEventListener('keydown', event => {
       const next = {
