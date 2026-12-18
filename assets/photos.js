@@ -44,35 +44,16 @@ function setupAlbums() {
       cover.classList.toggle('previous', i === active);
       cover.classList.toggle('selected', i === index);
     });
-    for (const group of groups) {
-      group.children[active]?.classList.remove('selected');
-      group.children[index].classList.add('selected');
-    }
+    albums[active]?.classList.remove('selected');
+    album.classList.add('selected');
     active = index;
   }
 
-  // Duplicate the visual strip only. Keyboard and screen readers visit each album once.
-  function repeat() {
-    const copy = list.cloneNode(true);
-    copy.setAttribute('aria-hidden', 'true');
-    for (const row of copy.children) row.tabIndex = -1;
-    return copy;
-  }
-  const groups = [list, repeat(), repeat()];
-  list.after(groups[1], groups[2]);
-  if (!fallback) {
-    groups.unshift(repeat(), repeat());
-    list.before(groups[0], groups[1]);
-    if (!window.scrollY) window.scrollTo(0, 2 * list.getBoundingClientRect().height);
-  }
-  page.classList.add('loop');
   preview.hidden = false;
 
   function onScroll() {
-    const sectionTop = page.getBoundingClientRect().top;
-    const top = groups[0].offsetTop;
-    const cycle = list.getBoundingClientRect().height;
     if (fallback) {
+      const sectionTop = page.getBoundingClientRect().top;
       // Ease in as Photos enters the viewport, and reverse along the same curve.
       const progress = Math.max(0, Math.min(1, 1 - sectionTop / innerHeight));
       const mix = progress * progress * (3 - 2 * progress);
@@ -87,13 +68,9 @@ function setupAlbums() {
         if (active === undefined) select(Math.floor(albums.length / 2));
         return;
       }
-      // Only loop forwards on the homepage, so scrolling back reaches About.
-      if (-sectionTop > cycle * 1.5) window.scrollBy(0, -cycle);
-    } else {
-      if (scrollY < cycle) window.scrollBy(0, 2 * cycle);
-      else if (scrollY > cycle * 3) window.scrollBy(0, -2 * cycle);
     }
 
+    const top = list.offsetTop;
     const rect = list.getBoundingClientRect();
     const focused = list.querySelector(':focus-visible');
     if (focused && pointerY === undefined) {
@@ -103,10 +80,10 @@ function setupAlbums() {
         return;
       }
     }
-    const rowHeight = cycle / albums.length;
-    const y = pointerY ?? top + Math.min(innerHeight - top, cycle) * .58;
+    const rowHeight = rect.height / albums.length;
+    const y = pointerY ?? top + Math.min(innerHeight - top, rect.height) * .58;
     const index = Math.floor((y - rect.top) / rowHeight);
-    select((index % albums.length + albums.length) % albums.length);
+    select(Math.max(0, Math.min(index, albums.length - 1)));
   }
 
   window.addEventListener('scroll', onScroll, {passive: true});
@@ -135,7 +112,7 @@ function setupAlbums() {
     if (!['ArrowUp', 'ArrowDown'].includes(event.key)) return;
     event.preventDefault();
     const delta = event.key === 'ArrowDown' ? 1 : -1;
-    albums[(Number(event.target.dataset.index) + delta + albums.length) % albums.length].focus();
+    albums[Number(event.target.dataset.index) + delta]?.focus();
   });
 
   // A click opens the album. A drag repositions the print, as in the reference.
@@ -155,7 +132,7 @@ function setupAlbums() {
     drag.moved = true;
     const x = Math.max(0, Math.min(rect.left + dx, innerWidth - rect.width));
     const frameTop = preview.parentElement.getBoundingClientRect().top;
-    const y = Math.max(groups[0].offsetTop, Math.min(rect.top + dy - frameTop, innerHeight - rect.height));
+    const y = Math.max(list.offsetTop, Math.min(rect.top + dy - frameTop, innerHeight - rect.height));
     preview.style.translate = (x - preview.offsetLeft) + 'px ' + (y - preview.offsetTop) + 'px';
   });
   preview.addEventListener('lostpointercapture', () => {
