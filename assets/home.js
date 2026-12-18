@@ -46,12 +46,12 @@ function updatePlayback() {
   if (!picturesVisible || reducedMotion.matches) return;
   preparePrint(1);
   preparePrint(2);
-  if (step === 0) changePrint();
+  // Give the portrait the first beat, then place new prints over it.
+  if (!story.classList.contains('ready')) return;
   photoTimer = setInterval(changePrint, 1000);
 }
 
-// Start as soon as the sky enters the viewport, independently of the zoom.
-prints[0].addEventListener('load', updatePlayback, { once: true });
+// Preload on entry and keep our place when scrolling past the stack to About.
 reducedMotion.addEventListener('change', updatePlayback);
 new IntersectionObserver(entries => {
   const visible = entries.at(-1).intersectionRatio >= .001;
@@ -61,8 +61,9 @@ new IntersectionObserver(entries => {
 }, { threshold: .001 }).observe(pictures);
 
 function zoomTarget() {
-  // Land the portrait early so the moving stack is visible on the way in.
-  return Math.max(0, Math.min(1, window.scrollY / (distance * .65)));
+  // Finish the landing even if scrolling stops midway through the transition.
+  const fraction = Math.max(0, window.scrollY / distance);
+  return fraction >= .44 ? 1 : fraction / .55;
 }
 
 function drawZoom(time) {
@@ -77,7 +78,16 @@ function drawZoom(time) {
   const scrolled = Math.max(0, Math.min(window.scrollY, distance));
   root.style.setProperty('--scrolled', scrolled + 'px');
   root.style.setProperty('--sky-offset', (scrolled - distance) + 'px');
-  story.classList.toggle('ready', zoom > .75);
+  const ready = zoom > .8;
+  if (ready !== story.classList.contains('ready')) {
+    story.classList.toggle('ready', ready);
+    updatePlayback();
+  }
+  // Only start a fresh pile when returning to the full-size portrait.
+  if (zoom < .3 && step !== 0) {
+    step = 0;
+    for (const print of prints) print.classList.remove('shown');
+  }
   frame = progress === target ? null : requestAnimationFrame(drawZoom);
 }
 
