@@ -33,13 +33,24 @@ function letterTops() {
   canvas.width = 1000;
   canvas.height = 164;
   const metrics = measure(text);
-  const left = -metrics.actualBoundingBoxLeft;
+  // Optical gaps between ink bounds in the 216-unit wordmark. The diagonal of v
+  // can share horizontal space with the curve of o, but needs room beside t.
+  const gaps = {kr: 10.5, ri: 10.5, is: 10.5, st: 4.5, ti: 10.5, in: 11, ns: 11, tv: 10.5, vo: -4};
+  const letters = Array.from(text.textContent);
+  let width = 0;
+  const positions = letters.map((letter, i) => {
+    const glyph = context.measureText(letter);
+    if (i) width += gaps[letters[i - 1] + letter] ?? 10;
+    const x = width + glyph.actualBoundingBoxLeft;
+    width = x + glyph.actualBoundingBoxRight;
+    return x;
+  });
+  text.setAttribute('x', positions.join(' '));
   const top = -metrics.actualBoundingBoxAscent - 2;
-  const width = metrics.actualBoundingBoxRight - left;
   const height = metrics.actualBoundingBoxDescent - top + 2;
-  mark.setAttribute('viewBox', [left, top, width, height].join(' '));
+  mark.setAttribute('viewBox', [0, top, width, height].join(' '));
   context.scale(canvas.width / width, canvas.height / height);
-  context.fillText(text.textContent, -left, -top);
+  letters.forEach((letter, i) => context.fillText(letter, positions[i], -top));
   const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
   return Array.from({length: canvas.width}, (_, x) => {
     let y = 0;
