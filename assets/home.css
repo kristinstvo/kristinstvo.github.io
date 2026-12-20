@@ -104,7 +104,12 @@ h1 span { display: block; }
   font: 450 clamp(19px, 2.05vw, 44px)/1.08 "Overused Grotesk", Arial, sans-serif;
   letter-spacing: -.026em;
 }
-.intro p span { white-space: nowrap; }
+.intro .portfolio {
+  text-decoration: underline var(--lime);
+  text-underline-offset: .3em;
+  text-decoration-skip-ink: none;
+}
+.portfolio span { white-space: nowrap; }
 
 #pictures {
   position: relative;
@@ -491,10 +496,12 @@ dialog:has(.cover) button { background: #fff; z-index: 1; border-radius: 50%; to
   .projects[data-view="list"] .caption strong { font-size: 16px; }
   .projects[data-view="list"] .caption small { font-size: 12px; }
 }
+@media (max-aspect-ratio: 6/5), (max-width: 480px) {
+  .intro .portfolio { display: block; line-height: 1.4; }
+}
 @media (max-aspect-ratio: 6/5) {
   .intro { padding-bottom: 7svh; }
   .intro p { font-size: clamp(18px, 3vw, 29px); }
-  .intro p span { display: block; }
   h1, #about-title { font-size: min(22.5vw, 24.5svh); line-height: .68; }
   .hero-photo { object-position: 55% top; }
   .intro::after { background: linear-gradient(to top, rgb(12 12 6 / .65), rgb(12 12 6 / .13) 62%); }
