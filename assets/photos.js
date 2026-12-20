@@ -4,6 +4,19 @@ const page = document.querySelector('#photos');
 const header = document.querySelector('header');
 const fallback = page.querySelector('.album-link');
 const navLink = header.querySelector('[href="#photos"]');
+const contactLink = header.querySelector('[href="#contact"]');
+
+function markLocation(link, current) {
+  if (link.hasAttribute('aria-current') === current) return;
+  if (current) link.setAttribute('aria-current', 'location');
+  else link.removeAttribute('aria-current');
+}
+
+// Ease both ends of the album section along the same curve in either direction.
+function sectionMix(top) {
+  const progress = Math.max(0, Math.min(1, 1 - top / innerHeight));
+  return (100 * progress * progress * (3 - 2 * progress)).toFixed(2) + '%';
+}
 
 // Both routes use the same album markup. Leave the direct link if it cannot load.
 async function loadAlbums() {
@@ -26,7 +39,6 @@ if (albumSource) {
 }
 
 function setupAlbums() {
-  const frame = page.querySelector('.photo-frame');
   const tablist = page.querySelector('.album-tabs');
   const tabs = Array.from(tablist.children);
   const preview = page.querySelector('.preview');
@@ -112,22 +124,24 @@ function setupAlbums() {
   tablist.hidden = false;
 
   function onScroll() {
-    // Let the fixed header leave with the sticky tabs at the end of the albums.
-    const frameTop = frame.getBoundingClientRect().top;
-    header.style.translate = frameTop < 0 ? `0 ${frameTop}px` : '';
+    const section = page.getBoundingClientRect();
+    const navSpace = tablist.offsetTop;
+    const tabHeight = tablist.offsetHeight;
+    // Fade the tabs before the footer can push them into the fixed header.
+    const opacity = Math.max(0, Math.min(1, (section.bottom - navSpace - tabHeight) / tabHeight));
+    tablist.style.opacity = opacity;
+    tablist.style.visibility = opacity ? '' : 'hidden';
+    const atContact = section.bottom <= navSpace;
+    header.style.setProperty('--contact-mix', sectionMix(section.bottom));
+    header.classList.toggle('on-contact', atContact);
+    markLocation(contactLink, atContact);
 
     if (fallback) {
-      const sectionTop = page.getBoundingClientRect().top;
-      // Ease in as Photos enters the viewport, and reverse along the same curve.
-      const progress = Math.max(0, Math.min(1, 1 - sectionTop / innerHeight));
-      const mix = progress * progress * (3 - 2 * progress);
-      document.body.style.setProperty('--photos-mix', (mix * 100).toFixed(2) + '%');
+      const sectionTop = section.top;
+      document.body.style.setProperty('--photos-mix', sectionMix(sectionTop));
       const atPhotos = sectionTop <= 1;
-      if (atPhotos !== header.classList.contains('on-photos')) {
-        header.classList.toggle('on-photos', atPhotos);
-        if (atPhotos) navLink.setAttribute('aria-current', 'location');
-        else navLink.removeAttribute('aria-current');
-      }
+      header.classList.toggle('on-photos', atPhotos);
+      markLocation(navLink, atPhotos && !atContact);
       if (!atPhotos) {
         if (sectionTop >= innerHeight - 1) {
           pointerY = undefined;
@@ -138,7 +152,7 @@ function setupAlbums() {
     }
 
     if (covers.size) {
-      const overlap = Math.max(0, innerHeight - page.getBoundingClientRect().bottom);
+      const overlap = Math.max(0, innerHeight - section.bottom);
       preview.style.setProperty('--footer-overlap', overlap + 'px');
     }
     const top = list.offsetTop;

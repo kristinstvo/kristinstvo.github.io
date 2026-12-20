@@ -260,8 +260,7 @@ main { --print-width: min(62vw, 56svh); }
   --credit-space: clamp(14px, min(3vw, 4svh), 60px);
   --mark-height: min(14.924vw, 42svh);
   position: relative;
-  /* Cover the fixed header even while the albums are still loading. */
-  z-index: 3;
+  isolation: isolate;
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
@@ -279,7 +278,7 @@ main { --print-width: min(62vw, 56svh); }
 .contact p {
   display: flex;
   justify-content: space-between;
-  padding: var(--credit-space) var(--gutter);
+  padding: calc(var(--nav-clearance) + 4px) var(--gutter) var(--credit-space);
 }
 .wordmark {
   position: absolute;

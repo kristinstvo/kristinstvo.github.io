@@ -36,10 +36,20 @@ body {
   font-size: 8vw;
 }
 header .brand svg {
-  color: color-mix(in srgb, var(--lime), #000 var(--photos-mix, 0%));
+  color: color-mix(in srgb, var(--lime), #000 calc(var(--photos-mix, 0%) - var(--contact-mix, 0%)));
   transition: color .35s ease-out;
 }
-header.on-photos::before, .photos-only header::before { display: none; }
+header.on-photos::before {
+  height: var(--nav-clearance);
+  background: linear-gradient(rgb(12 12 6 / .75), rgb(12 12 6 / .56) 60%, transparent);
+  opacity: 0;
+}
+header.on-contact::before { opacity: 1; }
+header.on-contact :is(nav, .brand) { color: white; }
+@media (prefers-reduced-motion: no-preference) {
+  header.on-photos::before { transition: opacity .2s ease-out; }
+  header.on-photos :is(nav, .brand) { transition: color .2s ease-out; }
+}
 /* Keep the tabs and desktop preview inside the album section. */
 .photo-frame {
   position: sticky;
