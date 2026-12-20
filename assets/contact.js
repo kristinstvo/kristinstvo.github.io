@@ -9,7 +9,39 @@ function measure(text) {
   const style = getComputedStyle(text);
   context.font = style.fontWeight + ' ' + style.fontSize + ' ' + style.fontFamily;
   context.letterSpacing = style.letterSpacing;
-  return context.measureText(text.textContent);
+  const metrics = context.measureText(text.textContent);
+  if (metrics.actualBoundingBoxLeft !== 0 || metrics.actualBoundingBoxRight !== metrics.width) {
+    return metrics;
+  }
+
+  // WebKit can report the full advance, including blank side bearings. Trace
+  // the intact string so the SVG keeps the font's own kerning and tracking.
+  const canvas = document.createElement('canvas');
+  const scale = text instanceof SVGTextElement ? 4 : 8;
+  const baseline = Math.ceil(metrics.actualBoundingBoxAscent) + 2;
+  canvas.width = Math.ceil((metrics.width + 16) * scale);
+  canvas.height = Math.ceil((baseline + metrics.actualBoundingBoxDescent + 2) * scale);
+  const ctx = canvas.getContext('2d');
+  ctx.font = context.font;
+  ctx.letterSpacing = style.letterSpacing;
+  ctx.scale(scale, scale);
+  ctx.fillText(text.textContent, 8, baseline);
+  const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+  let left = canvas.width, right = 0;
+  for (let i = 3; i < pixels.length; i += 4) {
+    if (pixels[i] < 8) continue;
+    const x = Math.floor(i / 4) % canvas.width;
+    left = Math.min(left, x);
+    right = Math.max(right, x + 1);
+  }
+  if (right <= left) return metrics;
+  return {
+    rasterized: true,
+    actualBoundingBoxLeft: 8 - left / scale,
+    actualBoundingBoxRight: right / scale - 8,
+    actualBoundingBoxAscent: metrics.actualBoundingBoxAscent,
+    actualBoundingBoxDescent: metrics.actualBoundingBoxDescent,
+  };
 }
 
 // Read the horizontal guides even when the header has scrolled offscreen.
@@ -18,12 +50,14 @@ function alignMark() {
   const photos = document.querySelector('header nav a:last-child');
   const icon = photos.querySelector('svg').getBoundingClientRect();
   const label = photos.querySelector('span');
+  const metrics = icon.width ? null : measure(label);
   // The camera outline is inset 2 units with a 1.9-unit stroke in a 24-unit icon.
   const right = icon.width
     ? icon.right - icon.width * (2 - 1.9 / 2) / 24
-    : label.getBoundingClientRect().left + measure(label).actualBoundingBoxRight;
+    : label.getBoundingClientRect().left + metrics.actualBoundingBoxRight;
+  const scale = metrics?.rasterized ? devicePixelRatio : 1;
   footer.style.setProperty('--mark-left', Math.round(star.left) + 'px');
-  footer.style.setProperty('--mark-right', footer.clientWidth - Math.round(right) + 'px');
+  footer.style.setProperty('--mark-right', footer.clientWidth - Math.round(right * scale) / scale + 'px');
 }
 
 // Fit the viewBox to the loaded glyphs and trace the same outline for the links.
