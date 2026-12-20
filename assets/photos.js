@@ -12,13 +12,21 @@ async function loadAlbums() {
   const source = new DOMParser().parseFromString(await response.text(), 'text/html');
   const content = source.querySelector('#photos');
   if (!content?.querySelector('.albums')) throw new Error('Missing albums');
-  page.replaceChildren(...content.children);
+  return content;
 }
 
-if (fallback) await loadAlbums().catch(error => console.warn(error));
-if (page.querySelector('.albums')) setupAlbums();
+const albumSource = fallback ? await loadAlbums().catch(error => console.warn(error)) : page;
+if (albumSource) {
+  // A direct #contact visit can reach the footer before the album list arrives.
+  const contact = document.querySelector('#contact:target');
+  const keepContact = contact && Math.abs(contact.getBoundingClientRect().top) < 1;
+  if (fallback) page.replaceChildren(...albumSource.children);
+  setupAlbums();
+  if (keepContact) contact.scrollIntoView();
+}
 
 function setupAlbums() {
+  const frame = page.querySelector('.photo-frame');
   const tablist = page.querySelector('.album-tabs');
   const tabs = Array.from(tablist.children);
   const preview = page.querySelector('.preview');
@@ -104,6 +112,10 @@ function setupAlbums() {
   tablist.hidden = false;
 
   function onScroll() {
+    // Let the fixed header leave with the sticky tabs at the end of the albums.
+    const frameTop = frame.getBoundingClientRect().top;
+    header.style.translate = frameTop < 0 ? `0 ${frameTop}px` : '';
+
     if (fallback) {
       const sectionTop = page.getBoundingClientRect().top;
       // Ease in as Photos enters the viewport, and reverse along the same curve.

@@ -255,12 +255,13 @@ main { --print-width: min(62vw, 56svh); }
 .camera-viewer:focus-visible { outline-color: var(--ink); outline-offset: -3px; }
 
 .contact {
-  --stage: min(62svh, max(290px, 45vw));
   --credit-space: clamp(14px, min(3vw, 4svh), 60px);
   --mark-height: min(13.286vw, 24svh);
   position: relative;
-  isolation: isolate;
-  height: var(--stage);
+  /* Cover the fixed header even while the albums are still loading. */
+  z-index: 3;
+  height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   background: var(--ink);
   color: var(--paper);
@@ -322,7 +323,6 @@ main { --print-width: min(62vw, 56svh); }
 }
 @media (max-height: 560px) {
   .contact {
-    --stage: max(154px, 80svh - 108px);
     --mark-height: min(13.286vw, 22svh);
     --credit-space: 10px;
   }
