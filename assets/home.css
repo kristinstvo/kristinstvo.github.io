@@ -89,7 +89,7 @@ button, a {
 }
 h1, #about-title, .wordmark {
   color: var(--lime);
-  font: 700 min(19.75vw, 33.5svh)/.645 "Helvetica Neue", "Overused Grotesk", Arial, sans-serif;
+  font: 700 min(18.5vw, 31.5svh)/.645 "Helvetica Neue", "Overused Grotesk", Arial, sans-serif;
   letter-spacing: -.04em;
 }
 h1, #about-title {
@@ -498,7 +498,7 @@ dialog:has(.cover) button { background: #fff; z-index: 1; border-radius: 50%; to
   .intro { padding-bottom: 7svh; }
   .intro p { font-size: clamp(18px, 3vw, 29px); }
   .intro p span { display: block; }
-  h1, #about-title { font-size: min(24vw, 26svh); line-height: .68; }
+  h1, #about-title { font-size: min(22.5vw, 24.5svh); line-height: .68; }
   .hero-photo { object-position: 55% top; }
   .intro::after { background: linear-gradient(to top, rgb(12 12 6 / .65), rgb(12 12 6 / .13) 62%); }
 }
@@ -516,7 +516,7 @@ dialog:has(.cover) button { background: #fff; z-index: 1; border-radius: 50%; to
 }
 @media (max-aspect-ratio: 3/4) {
   .intro { padding-bottom: 10svh; }
-  h1, #about-title { font-size: 26vw; }
+  h1, #about-title { font-size: 24.5vw; }
   .hero-photo { object-position: 57% top; }
   .intro p { font-size: clamp(18px, 5.4vw, 30px); margin-top: 10vw; }
 }
