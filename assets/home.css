@@ -255,8 +255,10 @@ main { --print-width: min(62vw, 56svh); }
 .camera-viewer:focus-visible { outline-color: var(--ink); outline-offset: -3px; }
 
 .contact {
+  --mark-left: var(--gutter);
+  --mark-right: var(--gutter);
   --credit-space: clamp(14px, min(3vw, 4svh), 60px);
-  --mark-height: min(13.286vw, 24svh);
+  --mark-height: min(14.924vw, 42svh);
   position: relative;
   /* Cover the fixed header even while the albums are still loading. */
   z-index: 3;
@@ -282,9 +284,10 @@ main { --print-width: min(62vw, 56svh); }
 .wordmark {
   position: absolute;
   bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
+  left: var(--mark-left);
+  width: calc(100% - var(--mark-left) - var(--mark-right));
   height: var(--mark-height);
+  text-rendering: geometricPrecision;
   overflow: visible;
   font-size: 216px;
   fill: currentColor;
@@ -292,7 +295,7 @@ main { --print-width: min(62vw, 56svh); }
 }
 .contact-links {
   position: absolute;
-  inset: 0 0 var(--mark-height);
+  inset: 0 var(--mark-right) var(--mark-height) var(--mark-left);
   z-index: 1;
 }
 .contact-links a {
@@ -323,7 +326,6 @@ main { --print-width: min(62vw, 56svh); }
 }
 @media (max-height: 560px) {
   .contact {
-    --mark-height: min(13.286vw, 22svh);
     --credit-space: 10px;
   }
 }

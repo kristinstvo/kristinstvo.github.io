@@ -1,4 +1,4 @@
-import './contact.js';
+import './contact.js?v=2';
 
 const page = document.querySelector('#photos');
 const header = document.querySelector('header');

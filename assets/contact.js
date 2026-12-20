@@ -3,25 +3,48 @@ const mark = footer.querySelector('.wordmark');
 const links = footer.querySelectorAll('.contact-links a');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
-// Trace the top of each letter once in the SVG's own coordinates. This also
-// accounts for devices that render the fallback font instead of Helvetica.
-function letterTops() {
-  const canvas = document.createElement('canvas');
-  canvas.width = mark.viewBox.baseVal.width;
-  canvas.height = mark.viewBox.baseVal.height;
-  const ctx = canvas.getContext('2d');
-  const text = mark.querySelector('text');
+const context = document.createElement('canvas').getContext('2d');
+
+function measure(text) {
   const style = getComputedStyle(text);
-  ctx.font = style.fontWeight + ' ' + style.fontSize + ' ' + style.fontFamily;
-  ctx.letterSpacing = style.letterSpacing;
-  ctx.translate(text.x.baseVal[0].value, text.y.baseVal[0].value);
-  ctx.scale(text.textLength.baseVal.value / ctx.measureText(text.textContent).width, 1);
-  ctx.fillText(text.textContent, 0, 0);
-  const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+  context.font = style.fontWeight + ' ' + style.fontSize + ' ' + style.fontFamily;
+  context.letterSpacing = style.letterSpacing;
+  return context.measureText(text.textContent);
+}
+
+// Read the horizontal guides even when the header has scrolled offscreen.
+function alignMark() {
+  const star = document.querySelector('header .brand svg').getBoundingClientRect();
+  const photos = document.querySelector('header nav a:last-child');
+  const icon = photos.querySelector('svg').getBoundingClientRect();
+  const label = photos.querySelector('span');
+  // The camera outline is inset 2 units with a 1.9-unit stroke in a 24-unit icon.
+  const right = icon.width
+    ? icon.right - icon.width * (2 - 1.9 / 2) / 24
+    : label.getBoundingClientRect().left + measure(label).actualBoundingBoxRight;
+  footer.style.setProperty('--mark-left', Math.round(star.left) + 'px');
+  footer.style.setProperty('--mark-right', footer.clientWidth - Math.round(right) + 'px');
+}
+
+// Fit the viewBox to the loaded glyphs and trace the same outline for the links.
+function letterTops() {
+  const text = mark.querySelector('text');
+  const canvas = context.canvas;
+  canvas.width = 1000;
+  canvas.height = 164;
+  const metrics = measure(text);
+  const left = -metrics.actualBoundingBoxLeft;
+  const top = -metrics.actualBoundingBoxAscent - 2;
+  const width = metrics.actualBoundingBoxRight - left;
+  const height = metrics.actualBoundingBoxDescent - top + 2;
+  mark.setAttribute('viewBox', [left, top, width, height].join(' '));
+  context.scale(canvas.width / width, canvas.height / height);
+  context.fillText(text.textContent, -left, -top);
+  const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
   return Array.from({length: canvas.width}, (_, x) => {
     let y = 0;
     while (y < canvas.height && pixels[4 * (x + y * canvas.width) + 3] < 128) y++;
-    return y;
+    return y / canvas.height;
   });
 }
 
@@ -46,11 +69,13 @@ function landing(tops, x, angle, radius, halfLine) {
   return y;
 }
 
-let tops;
+let outline;
 let entered = false;
 function drop(animate) {
-  tops ??= letterTops();
-  const unit = mark.getBoundingClientRect().width / tops.length;
+  outline ??= letterTops();
+  const bounds = mark.getBoundingClientRect();
+  const unit = bounds.width / outline.length;
+  const tops = outline.map(y => y * bounds.height / unit);
   const height = footer.querySelector('.contact-links').offsetHeight / unit;
   links.forEach((link, index) => {
     const radius = link.offsetHeight / (2 * unit);
@@ -93,6 +118,7 @@ document.fonts.ready.then(() => {
   const trigger = .48;
   let initialSize = true;
   new ResizeObserver(() => {
+    alignMark();
     if (!initialSize || !entered) drop(false);
     initialSize = false;
   }).observe(footer);
