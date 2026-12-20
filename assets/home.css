@@ -297,26 +297,22 @@ main { --print-width: min(62vw, 56svh); }
   position: absolute;
   inset: 0 var(--mark-right) var(--mark-height) var(--mark-left);
   z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
 }
 .contact-links a {
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  transform: translate(-50%, -100%) translateX(-19vw);
   background: rgb(10 10 10 / .72);
   display: grid;
   place-items: center;
   min-height: 44px;
-  padding: .32em .88em .4em;
+  padding: .32em clamp(.3em, 15vw - 42px, .88em) .4em;
   border: max(1.5px, .12vw) solid var(--lime);
   border-radius: 10em;
   font-size: clamp(20px, min(3.5vw, 6svh), 76px);
   letter-spacing: -.04em;
   color: var(--lime);
   transition: color .18s, background .18s;
-}
-.contact-links a + a {
-  transform: translate(-50%, -100%) translateX(19vw);
 }
 .contact-links a:is(:hover, :focus-visible, :active) {
   background: var(--lime);

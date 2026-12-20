@@ -81,7 +81,8 @@ function drop(animate) {
     const radius = link.offsetHeight / (2 * unit);
     const halfLine = link.offsetWidth / (2 * unit) - radius;
     const floor = (x, angle) => landing(tops, x, angle, radius, halfLine);
-    const x = index ? 650 : Math.min(293, 420 - halfLine - radius);
+    // Use each link's untransformed position in the flex row as its landing point.
+    const x = (link.offsetLeft + link.offsetWidth / 2) / unit;
     // Settle at the most stable angle between neighboring ascenders.
     let tilt = 0, lowest = floor(x, 0);
     for (let a = -36; a <= 36; a++) {
@@ -91,26 +92,27 @@ function drop(animate) {
         lowest = y;
       }
     }
-    const pose = (x, angle, y = floor(x, angle)) =>
-      'translate(-50%, -50%) translate(' + (x - 500) * unit + 'px,' + y * unit + 'px) rotate(' + angle + 'deg)';
+    const pose = (at, angle, y = floor(at, angle)) =>
+      'translateY(50%) translate(' + (at - x) * unit + 'px,' + y * unit + 'px) rotate(' + angle + 'deg)';
     const rest = pose(x, tilt, lowest);
     link.getAnimations().filter(animation => animation.id === 'fall').forEach(animation => animation.cancel());
     link.style.transform = rest;
     if (!animate || reduced.matches || link.matches(':focus-visible')) return;
 
     // Each impact changes both the spin and the horizontal velocity.
-    const direction = index ? 1 : -1;
-    const first = x + direction * 55;
-    const rebound = x + direction * 22;
+    const direction = Math.sign(index - (links.length - 1) / 2);
+    const drift = direction * Math.min(95, Math.min(x, 1000 - x) - halfLine - radius);
+    const first = x + drift * .58;
+    const rebound = x + drift * .23;
     const lift = Math.min(height * .15, radius * 1.4);
     link.animate([
-      {offset: 0, transform: pose(x + direction * 95, index ? 32 : -46, -height - radius * 3), easing: 'ease-in'},
+      {offset: 0, transform: pose(x + drift, index % 2 ? 32 : -46, -height - radius * 3), easing: 'ease-in'},
       {offset: .46, transform: pose(first, index ? -12 : 24), easing: 'ease-out'},
       {offset: .63, transform: pose(rebound, tilt - 9, floor(rebound, tilt - 9) - lift), easing: 'ease-in'},
       {offset: .79, transform: pose(x, tilt + 6), easing: 'ease-out'},
       {offset: .89, transform: pose(x, tilt - 2, floor(x, tilt - 2) - lift * .17), easing: 'ease-in'},
       {offset: 1, transform: rest}
-    ], {id: 'fall', duration: index ? 1640 : 1330, delay: index ? 210 : 0, fill: 'backwards'});
+    ], {id: 'fall', duration: index % 2 ? 1640 : 1330, delay: index * 210, fill: 'backwards'});
   });
 }
 
