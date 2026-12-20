@@ -15,7 +15,8 @@ body {
 }
 .photos-only body { --photos-mix: 100%; }
 #photos {
-  --nav-space: clamp(64px, 10svh, 120px);
+  /* Clear the header fade while the tabs scroll into their sticky position. */
+  --nav-space: max(var(--nav-clearance), min(10svh, 120px));
   --tabs-height: clamp(44px, 5.2svh, 62px);
   --top: calc(var(--nav-space) + var(--tabs-height) + 1.5svh);
   /* Keep the corner preview below the widest album name. */
@@ -164,7 +165,7 @@ header.on-photos::before, .photos-only header::before { display: none; }
   .albums small { font-size: clamp(13px, 3.6vw, 21px); }
 }
 @media (max-height: 510px) and (orientation: landscape) {
-  #photos { --nav-space: 60px; --cover: 23svh; }
+  #photos { --cover: 23svh; }
   #photos:has(.albums:not([hidden]) a:only-child) { --cover: min(40vw, 54svh); }
   .albums > * { --album-size: min(12vw, 17svh); }
   .albums small { font-size: 14px; }
