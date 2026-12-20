@@ -63,6 +63,7 @@ h1 {
 
 .gallery { container-type: inline-size; }
 .gallery a { position: relative; cursor: zoom-in; }
+.gallery a > span { font-weight: 550; }
 .gallery img {
   display: block;
   width: 100%;
@@ -124,7 +125,6 @@ h1 {
   justify-content: space-between;
   gap: .45em;
   margin-top: .7em;
-  font-weight: 550;
 }
 small { font-size: max(11px, .87em); }
 footer {
