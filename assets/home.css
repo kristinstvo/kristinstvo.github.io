@@ -271,17 +271,29 @@ main { --print-width: min(62vw, 56svh); }
 }
 .about-page {
   --media-width: min(100cqw, var(--about-limit));
+  --copy-inset: calc(.0355 * var(--media-width));
+  --portrait-inset: calc(var(--copy-inset) + .104 * var(--media-width));
   font-size: var(--intro-size);
 }
 .about-page p {
-  margin-inline: var(--gutter);
-  /* Match the star's pixel edge, allowing for the font's left side bearing. */
-  margin-left: calc(round(nearest, var(--gutter), 1px) - .033em);
+  /* First lines follow the portrait in the centred media row. Other lines follow the star. */
+  --media-margin: calc((100cqw - var(--media-width)) / 2);
+  --portrait-left: calc(var(--media-margin) + var(--portrait-inset));
+  --text-left: calc(round(nearest, var(--gutter), 1px) - .033em);
+  margin-right: calc(var(--media-margin) + var(--copy-inset));
+  margin-left: var(--text-left);
+  text-indent: calc(round(nearest, var(--portrait-left), 1px) - .043em - var(--text-left));
   text-align: justify;
   text-wrap: pretty;
   line-height: 1.06;
   font-weight: 450;
   letter-spacing: -.015em;
+}
+@supports not (margin-left: round(1px, 1px)) {
+  .about-page p {
+    margin-left: var(--gutter);
+    text-indent: calc(var(--portrait-left) - var(--gutter));
+  }
 }
 .about-page a { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .09em; }
 .about-page a:hover { text-decoration-thickness: .1em; }
@@ -294,7 +306,7 @@ main { --print-width: min(62vw, 56svh); }
   margin: calc(.028 * var(--media-width)) auto;
 }
 .about-portrait {
-  margin-left: 13.95cqw;
+  margin-left: var(--portrait-inset);
   width: 34cqw;
   aspect-ratio: 1.88;
   object-fit: cover;
@@ -563,9 +575,10 @@ dialog:has(.cover) button { background: #fff; z-index: 1; border-radius: 50%; to
   #top main { --intro-size: max(16px, 4.85vw); }
   #about { padding-bottom: 6vw; }
   #about-title { margin-bottom: 9vw; }
+  .about-page { --copy-inset: var(--gutter); }
   .about-page p { line-height: 1.1; text-align: left; }
   .about-media { gap: 1%; margin-block: 6vw; }
-  .about-portrait { margin-left: calc(var(--gutter) + 10.4cqw); width: 42cqw; aspect-ratio: 1.4; }
+  .about-portrait { width: 42cqw; aspect-ratio: 1.4; }
   .camera-viewer { width: 41cqw; height: 30.75cqw; margin-block: 0; }
 }
 @media (max-aspect-ratio: 3/4) {
