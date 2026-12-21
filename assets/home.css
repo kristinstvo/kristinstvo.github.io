@@ -56,6 +56,11 @@ button, a {
   display: flex;
   align-items: center;
 }
+#top main {
+  container-type: inline-size;
+  --about-limit: max(720px, 143svh);
+  --intro-size: max(16px, calc(min(100cqw, var(--about-limit)) * .027));
+}
 .intro {
   position: relative;
   isolation: isolate;
@@ -104,10 +109,12 @@ h1 span { display: block; }
   --note-space: max(8svh, 1.65em);
   margin-top: max(1em, 16svh - 1.08em);
   margin-bottom: var(--note-space);
-  font: 450 clamp(19px, 2.05vw, 44px)/1.08 "Overused Grotesk", Arial, sans-serif;
+  font: 450 var(--intro-size)/1.08 "Overused Grotesk", Arial, sans-serif;
   letter-spacing: -.026em;
 }
 .role-pair { white-space: nowrap; }
+/* Keep both paths on the same animation timeline across resizes. */
+.compact-arrow { visibility: hidden; }
 .and-anchor { display: inline-block; position: relative; }
 .portfolio-note {
   /* The path starts at (0, 56), halfway down the left edge of the viewBox. */
@@ -251,7 +258,8 @@ main { --print-width: min(62vw, 56svh); }
   --paragraph-margin: 3.55cqw;
   --paragraph-indent: 10.4cqw;
   container-type: inline-size;
-  width: min(100%, max(720px, 143svh));
+  width: min(100%, var(--about-limit));
+  font-size: var(--intro-size);
   align-self: center;
 }
 .about-page p {
@@ -259,7 +267,6 @@ main { --print-width: min(62vw, 56svh); }
   text-indent: var(--paragraph-indent);
   text-align: justify;
   text-wrap: pretty;
-  font-size: max(16px, 2.7cqw);
   line-height: 1.06;
   font-weight: 450;
   letter-spacing: -.015em;
@@ -530,7 +537,6 @@ dialog:has(.cover) button { background: #fff; z-index: 1; border-radius: 50%; to
   .projects[data-view="list"] .caption small { font-size: 12px; }
 }
 @media (max-aspect-ratio: 6/5) {
-  .intro p { font-size: clamp(18px, 3vw, 29px); }
   h1, #about-title { font-size: min(22.5vw, 24.5svh); line-height: .68; }
   .hero-photo { object-position: 55% top; }
   .intro::after { background: linear-gradient(to top, rgb(12 12 6 / .65), rgb(12 12 6 / .13) 62%); }
@@ -539,10 +545,11 @@ dialog:has(.cover) button { background: #fff; z-index: 1; border-radius: 50%; to
   #projects { padding-block: 12vw; }
 }
 @media (max-width: 700px), (max-aspect-ratio: 4/5) {
+  #top main { --intro-size: max(16px, 4.85vw); }
   #about { padding-bottom: 6vw; }
   #about-title { margin-bottom: 9vw; }
   .about-page { --paragraph-margin: var(--gutter); }
-  .about-page p { font-size: max(16px, 4.85vw); line-height: 1.1; text-align: left; }
+  .about-page p { line-height: 1.1; text-align: left; }
   .about-media { gap: 1cqw; margin-block: 6vw; }
   .about-portrait { width: 42cqw; aspect-ratio: 1.4; }
   .camera-viewer { width: 41cqw; height: 30.75cqw; margin-block: 0; }
@@ -550,17 +557,27 @@ dialog:has(.cover) button { background: #fff; z-index: 1; border-radius: 50%; to
 @media (max-aspect-ratio: 3/4) {
   h1, #about-title { font-size: 24.5vw; }
   .hero-photo { object-position: 57% top; }
-  .intro p { font-size: clamp(18px, 5.4vw, 30px); }
 }
 @media (max-aspect-ratio: 6/5), (max-width: 600px) {
   .intro p {
     --note-space: max(12.8svh, 2.15em);
     line-height: 1.32;
-    margin-top: max(min(4.65vw, 5.1svh) + 12px, 12.5svh - 2.64em);
+    margin-top: max(min(4.65vw, 5.1svh) + 12px, 12.5svh - 1.32em);
   }
 }
-/* Use the subtitle's own font size to decide when the note needs a second line. */
-@container (width < 29em) {
+/* The full subtitle spans 14.87em. Bend the arrow below designer on narrow screens. */
+@container (15em <= width < 29em) {
+  .ux-role {
+    --note-width: min(8.25em, 100cqw - 10.45em);
+    display: inline-block;
+    padding-bottom: max(0px, var(--note-width) / 3 - var(--note-space));
+  }
+  .portfolio-note { width: var(--note-width); }
+  .wide-arrow { visibility: hidden; }
+  .compact-arrow { visibility: visible; }
+  .portfolio-note g { transform: translate(144px, 95px) scale(1.3) rotate(-6deg); }
+}
+@container (width < 15em) {
   .ux-role { display: block; padding-bottom: max(0px, 2.15em - var(--note-space)); }
   .portfolio-note { width: min(12.4em, 100cqw - 4.75em); rotate: 9deg; }
   .portfolio-note g { transform: translate(242px, 16px) rotate(-8deg); }
@@ -568,6 +585,16 @@ dialog:has(.cover) button { background: #fff; z-index: 1; border-radius: 50%; to
 @media (max-height: 400px) and (max-width: 700px) {
   .intro h1 { font-size: min(18.5vw, 23.5svh); }
   .intro p { margin-top: 6svh; line-height: 1.1; }
+}
+/* With enlarged type in landscape, keep the lettering beside the second line. */
+@media (max-height: 500px) and (max-width: 700px) and (orientation: landscape) {
+  .intro p { --note-space: 10svh; }
+  @container (width < 15em) {
+    .ux-role { padding-bottom: 0; }
+    .portfolio-note { rotate: none; }
+    .wide-arrow { transform-origin: 0 56px; transform: rotate(4deg) scale(1.14, .6); }
+    .portfolio-note g { transform: translate(315px, 18px) scale(.77); }
+  }
 }
 @media (max-width: 540px) {
   h2 { font-size: 5.35vw; }
