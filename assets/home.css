@@ -116,7 +116,6 @@ h1 span { display: block; }
   display: inline-block;
   position: relative;
   margin-left: .25em;
-  --circle-time: .72s;
 }
 .role-circle, .portfolio-note {
   position: absolute;
@@ -132,7 +131,7 @@ h1 span { display: block; }
   height: 1.72em;
 }
 .role-pair { white-space: nowrap; }
-/* Keep both paths on the same animation timeline across resizes. */
+/* Both arrow variants keep running on the same timeline across resizes. */
 .compact-arrow { visibility: hidden; }
 .and-anchor { display: inline-block; position: relative; }
 .portfolio-note {
@@ -155,12 +154,21 @@ h1 span { display: block; }
   to { stroke-dashoffset: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .ux-role {
+    --circle-time: .72s;
+    --arc-time: .44s;
+    --tip-time: .2s;
+    --tip-start: calc(var(--circle-time) + var(--arc-time));
+    --writing-start: calc(var(--tip-start) + var(--tip-time));
+  }
   .role-circle path, .portfolio-note path {
     stroke-dasharray: 1;
-    animation: write-note .2s linear calc(var(--circle-time) + .41s + var(--stroke, 0) * .16s) both;
+    animation: write-note .2s linear both;
   }
   .role-circle path { animation: write-note var(--circle-time) ease-in-out both; }
-  .portfolio-note .note-arrow { animation-duration: .44s; animation-delay: var(--circle-time); }
+  .portfolio-note .note-arrow { animation-duration: var(--arc-time); animation-delay: var(--circle-time); }
+  .portfolio-note .note-tip { animation-duration: var(--tip-time); animation-delay: var(--tip-start); }
+  .portfolio-note g path { animation-delay: calc(var(--writing-start) + var(--stroke) * .16s); }
   .portfolio-note g path:last-child { animation-duration: .35s; }
 }
 
