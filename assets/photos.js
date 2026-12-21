@@ -12,10 +12,13 @@ function markLocation(link, current) {
   else link.removeAttribute('aria-current');
 }
 
-// Ease both ends of the album section along the same curve in either direction.
+function smoothstep(value) {
+  const progress = Math.max(0, Math.min(1, value));
+  return progress * progress * (3 - 2 * progress);
+}
+
 function sectionMix(top) {
-  const progress = Math.max(0, Math.min(1, 1 - top / innerHeight));
-  return (100 * progress * progress * (3 - 2 * progress)).toFixed(2) + '%';
+  return (100 * smoothstep(1 - top / innerHeight)).toFixed(2) + '%';
 }
 
 // Both routes use the same album markup. Leave the direct link if it cannot load.
@@ -39,6 +42,7 @@ if (albumSource) {
 }
 
 function setupAlbums() {
+  const credits = document.querySelector('.contact p');
   const tablist = page.querySelector('.album-tabs');
   const tabs = Array.from(tablist.children);
   const preview = page.querySelector('.preview');
@@ -132,6 +136,8 @@ function setupAlbums() {
     tablist.style.opacity = opacity;
     tablist.style.visibility = opacity ? '' : 'hidden';
     const atContact = section.bottom <= navSpace;
+    // Ease the credits down over the last two header heights, without reversing their scroll.
+    credits.style.setProperty('--credit-lift', smoothstep(section.bottom / (2 * navSpace)));
     header.style.setProperty('--contact-mix', sectionMix(section.bottom));
     header.classList.toggle('on-contact', atContact);
     markLocation(contactLink, atContact);

@@ -281,9 +281,11 @@ main { --print-width: min(62vw, 56svh); }
   background: linear-gradient(to bottom, rgb(0 0 0 / .58), rgb(0 0 0 / .24) 42%, rgb(0 0 0 / .55));
 }
 .contact p {
+  --credit-top: calc(var(--nav-clearance) + 4px);
   display: flex;
   justify-content: space-between;
-  padding: calc(var(--nav-clearance) + 4px) var(--gutter) var(--credit-space);
+  padding: var(--credit-top) var(--gutter) var(--credit-space);
+  translate: 0 calc((var(--credit-space) - var(--credit-top)) * var(--credit-lift, 0));
 }
 .wordmark {
   position: absolute;
