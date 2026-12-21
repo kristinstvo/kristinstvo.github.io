@@ -1,8 +1,10 @@
 :root {
   --nav-top: min(3.5svh, clamp(12px, 2.3vw, 48px));
-  --nav-font: clamp(17px, 1.55vw, 34px);
+  /* Keep the 1280px menu size on smaller screens. */
+  --nav-font: clamp(19.84px, 1.55vw, 34px);
+  --nav-star: calc(1.85 * var(--nav-font));
   /* Allow for the star growing taller than the touch targets on wide screens. */
-  --nav-row: max(44px, calc(1.85 * var(--nav-font)));
+  --nav-row: max(44px, var(--nav-star));
   --nav-fade: clamp(14px, 1.2vw, 20px);
   --nav-clearance: calc(var(--nav-top) + var(--nav-row) + 2 * var(--nav-fade));
 }
@@ -59,13 +61,13 @@ nav svg { display: none; }
   min-height: 44px;
   outline-color: currentColor;
 }
-.brand svg { width: 1.85em; color: var(--lime); }
+.brand svg { width: var(--nav-star); color: var(--lime); }
 
 /* The opening bracket stays beside the star. Reveal the moving word and
    closing bracket through a mask anchored just after the opening bracket. */
 .brand-label {
   position: absolute;
-  left: 1.85em;
+  left: var(--nav-star);
   display: flex;
   width: max-content;
   padding: .6em .45em;
@@ -110,7 +112,6 @@ nav svg { display: none; }
   header::before { height: max(110px, 17svh); }
 }
 @media (max-width: 700px) {
-  .brand { font-size: clamp(15px, 4.2vw, 19px); }
   nav {
     gap: clamp(2px, 1.5vw, 12px);
     margin-right: -10px;
@@ -128,6 +129,8 @@ nav svg { display: none; }
   }
 }
 @media (max-width: 480px) {
-  .brand { font-size: min(4vw, 19px); }
-  .brand-label { padding-inline: .35em; }
+  .brand-label { font-size: min(4vw, var(--nav-font)); padding-inline: .35em; }
+}
+@media (max-width: 260px) {
+  .brand-label { display: none; }
 }
