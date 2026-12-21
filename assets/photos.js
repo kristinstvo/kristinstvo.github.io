@@ -18,7 +18,7 @@ function smoothstep(value) {
 }
 
 function sectionMix(top) {
-  return (100 * smoothstep(1 - top / innerHeight)).toFixed(2) + '%';
+  return smoothstep(1 - top / innerHeight);
 }
 
 // Both routes use the same album markup. Leave the direct link if it cannot load.
@@ -42,6 +42,7 @@ if (albumSource) {
 }
 
 function setupAlbums() {
+  const star = header.querySelector('.brand svg');
   const credits = document.querySelector('.contact p');
   const tablist = page.querySelector('.album-tabs');
   const tabs = Array.from(tablist.children);
@@ -138,13 +139,15 @@ function setupAlbums() {
     const atContact = section.bottom <= navSpace;
     // Ease the credits down over the last two header heights, without reversing their scroll.
     credits.style.setProperty('--credit-lift', smoothstep(section.bottom / (2 * navSpace)));
-    header.style.setProperty('--contact-mix', sectionMix(section.bottom));
+    const photosMix = fallback ? sectionMix(section.top) : 1;
+    const brightness = 1 - photosMix + sectionMix(section.bottom);
+    star.style.filter = `brightness(${brightness.toFixed(4)})`;
     header.classList.toggle('on-contact', atContact);
     markLocation(contactLink, atContact);
 
     if (fallback) {
       const sectionTop = section.top;
-      document.body.style.setProperty('--photos-mix', sectionMix(sectionTop));
+      document.body.style.setProperty('--photos-mix', (100 * photosMix).toFixed(2) + '%');
       const atPhotos = sectionTop <= 1;
       header.classList.toggle('on-photos', atPhotos);
       markLocation(navLink, atPhotos && !atContact);

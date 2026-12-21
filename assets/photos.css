@@ -1,15 +1,10 @@
-/* Mix both sections and the fixed navigation from the same two animated values. */
+/* Mix both sections and the header background from the same two animated values. */
 @property --album-color {
   syntax: "<color>";
   inherits: true;
   initial-value: #d6d8cf;
 }
 @property --photos-mix {
-  syntax: "<percentage>";
-  inherits: true;
-  initial-value: 0%;
-}
-@property --contact-mix {
   syntax: "<percentage>";
   inherits: true;
   initial-value: 0%;
@@ -40,11 +35,8 @@ body {
   min-height: 100dvh;
   font-size: 8vw;
 }
-/* Animate the mix values once so the star follows each frame directly. */
-header { transition: --contact-mix .16s ease-out; }
-header .brand svg {
-  color: color-mix(in srgb, var(--lime), #000 calc(var(--photos-mix, 0%) - var(--contact-mix, 0%)));
-}
+/* Keep the lime fill fixed while the star darkens independently of the page. */
+.photos-only .brand svg { filter: brightness(0); }
 header.on-photos::before {
   height: var(--nav-clearance);
   background: linear-gradient(rgb(12 12 6 / .75), rgb(12 12 6 / .56) 60%, transparent);
@@ -53,6 +45,7 @@ header.on-photos::before {
 header.on-contact::before { opacity: 1; }
 header.on-contact :is(nav, .brand) { color: white; }
 @media (prefers-reduced-motion: no-preference) {
+  header .brand svg { transition: filter .35s ease-out; }
   header.on-photos::before { transition: opacity .2s ease-out; }
   header.on-photos :is(nav, .brand) { transition: color .2s ease-out; }
 }
