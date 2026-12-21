@@ -1,5 +1,63 @@
 const prints = document.querySelectorAll('.photo-stack img');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+function setupPortfolio(button) {
+  const title = button.textContent;
+  const alternate = button.dataset.alternate;
+
+  function face(text) {
+    const layer = document.createElement('span');
+    layer.setAttribute('aria-hidden', 'true');
+    let index = 0;
+    for (const word of text.split(' ')) {
+      const group = document.createElement('span');
+      group.className = 'word';
+      for (const char of word) {
+        const letter = document.createElement('span');
+        letter.className = 'letter';
+        letter.style.setProperty('--index', index++);
+        letter.textContent = char;
+        group.append(letter);
+      }
+      if (layer.childNodes.length) layer.append(' ');
+      layer.append(group);
+    }
+    return layer;
+  }
+
+  button.setAttribute('aria-label', title);
+  button.setAttribute('aria-description', alternate);
+  button.replaceChildren(face(title), face(alternate));
+  button.style.setProperty('--last', button.firstChild.querySelectorAll('.letter').length - 1);
+
+  function show(active) {
+    button.classList.toggle('is-swapped', active);
+    button.setAttribute('aria-pressed', active);
+  }
+  show(false);
+  button.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') show(true);
+  });
+  button.addEventListener('pointerleave', event => {
+    if (event.pointerType === 'mouse') show(false);
+  });
+  button.addEventListener('focus', () => {
+    if (button.matches(':focus-visible')) show(true);
+  });
+  button.addEventListener('click', event => {
+    if (event.pointerType !== 'mouse') show(!button.classList.contains('is-swapped'));
+  });
+  button.addEventListener('blur', () => show(false));
+  button.addEventListener('keydown', event => {
+    if (event.key === 'Escape') show(false);
+  });
+  document.addEventListener('pointerdown', event => {
+    if (!button.contains(event.target)) show(false);
+  });
+}
+
+setupPortfolio(document.querySelector('.portfolio'));
+
 let photoTimer;
 let step = 1; // The flower is already visible in the initial markup.
 let picturesVisible = false;
