@@ -9,6 +9,11 @@
   inherits: true;
   initial-value: 0%;
 }
+@property --contact-mix {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
 body {
   --section-paper: color-mix(in srgb, #f6f6f6, var(--album-color, #d6d8cf) var(--photos-mix, 0%));
   transition: --photos-mix .16s ease-out, --album-color .45s ease;
@@ -35,9 +40,10 @@ body {
   min-height: 100dvh;
   font-size: 8vw;
 }
+/* Animate the mix values once so the star follows each frame directly. */
+header { transition: --contact-mix .16s ease-out; }
 header .brand svg {
   color: color-mix(in srgb, var(--lime), #000 calc(var(--photos-mix, 0%) - var(--contact-mix, 0%)));
-  transition: color .35s ease-out;
 }
 header.on-photos::before {
   height: var(--nav-clearance);
