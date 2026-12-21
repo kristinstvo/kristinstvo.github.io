@@ -64,7 +64,7 @@ button, a {
   justify-content: flex-end;
   min-height: 100vh;
   min-height: 100dvh;
-  padding: min(100px, 22svh) var(--gutter) 8svh;
+  padding: calc(var(--nav-top) + var(--nav-row) + 10px) var(--gutter) 0;
   background: #242519;
   color: white;
 }
@@ -100,42 +100,46 @@ h1 span { display: block; }
   h1 span:last-child { text-align: right; }
 }
 .intro p {
-  margin-top: min(6.3vw, 10svh);
+  container-type: inline-size;
+  --note-space: max(8svh, 1.65em);
+  margin-top: max(1em, 16svh - 1.08em);
+  margin-bottom: var(--note-space);
   font: 450 clamp(19px, 2.05vw, 44px)/1.08 "Overused Grotesk", Arial, sans-serif;
   letter-spacing: -.026em;
 }
-.portfolio {
-  display: inline-grid;
-  width: fit-content;
-  max-width: 100%;
-  text-align: left;
-  vertical-align: baseline;
-  outline-color: var(--lime);
-}
-/* Both faces keep their natural widths in the same, stable hit area. */
-.portfolio > span {
-  grid-area: 1 / 1;
+.role-pair { white-space: nowrap; }
+.and-anchor { display: inline-block; position: relative; }
+.portfolio-note {
+  /* The path starts at (0, 56), halfway down the left edge of the viewBox. */
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  translate: 0 -50%;
+  transform-origin: left center;
+  width: 18.15em;
+  overflow: visible;
+  color: #e1ff96;
   pointer-events: none;
 }
-.portfolio .word { white-space: nowrap; }
-.portfolio .letter {
-  display: inline-block;
-  transform-origin: center center -.5em;
-  transition: transform .6s cubic-bezier(.18,.85,.24,1), opacity .6s cubic-bezier(.2,.8,.28,1);
-  transition-delay: calc((var(--last) - var(--index)) * 25ms);
+.note-description {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
-.portfolio > span:last-child .letter {
-  transform: perspective(1000px) rotateX(-90deg);
-  opacity: 0;
+@keyframes write-note {
+  from { stroke-dashoffset: 1; opacity: 0; }
+  3% { opacity: 1; }
+  to { stroke-dashoffset: 0; }
 }
-.portfolio.is-swapped .letter { transition-delay: calc(var(--index) * 30ms); }
-.portfolio.is-swapped > span:first-child .letter {
-  transform: perspective(1000px) rotateX(90deg);
-  opacity: 0;
-}
-.portfolio.is-swapped > span:last-child .letter {
-  transform: none;
-  opacity: 1;
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-note path {
+    stroke-dasharray: 1;
+    animation: write-note .2s linear calc(.41s + var(--stroke, 0) * .16s) both;
+  }
+  .portfolio-note .note-arrow { animation-duration: .44s; animation-delay: 0s; }
+  .portfolio-note g path:last-child { animation-duration: .35s; }
 }
 
 #pictures {
@@ -525,11 +529,7 @@ dialog:has(.cover) button { background: #fff; z-index: 1; border-radius: 50%; to
   .projects[data-view="list"] .caption strong { font-size: 16px; }
   .projects[data-view="list"] .caption small { font-size: 12px; }
 }
-@media (max-aspect-ratio: 6/5), (max-width: 480px) {
-  .intro .portfolio { display: grid; line-height: 1.4; }
-}
 @media (max-aspect-ratio: 6/5) {
-  .intro { padding-bottom: 7svh; }
   .intro p { font-size: clamp(18px, 3vw, 29px); }
   h1, #about-title { font-size: min(22.5vw, 24.5svh); line-height: .68; }
   .hero-photo { object-position: 55% top; }
@@ -548,10 +548,26 @@ dialog:has(.cover) button { background: #fff; z-index: 1; border-radius: 50%; to
   .camera-viewer { width: 41cqw; height: 30.75cqw; margin-block: 0; }
 }
 @media (max-aspect-ratio: 3/4) {
-  .intro { padding-bottom: 10svh; }
   h1, #about-title { font-size: 24.5vw; }
   .hero-photo { object-position: 57% top; }
-  .intro p { font-size: clamp(18px, 5.4vw, 30px); margin-top: 10vw; }
+  .intro p { font-size: clamp(18px, 5.4vw, 30px); }
+}
+@media (max-aspect-ratio: 6/5), (max-width: 600px) {
+  .intro p {
+    --note-space: max(12.8svh, 2.15em);
+    line-height: 1.32;
+    margin-top: max(min(4.65vw, 5.1svh) + 12px, 12.5svh - 2.64em);
+  }
+}
+/* Use the subtitle's own font size to decide when the note needs a second line. */
+@container (width < 29em) {
+  .ux-role { display: block; padding-bottom: max(0px, 2.15em - var(--note-space)); }
+  .portfolio-note { width: min(12.4em, 100cqw - 4.75em); rotate: 9deg; }
+  .portfolio-note g { transform: translate(242px, 16px) rotate(-8deg); }
+}
+@media (max-height: 400px) and (max-width: 700px) {
+  .intro h1 { font-size: min(18.5vw, 23.5svh); }
+  .intro p { margin-top: 6svh; line-height: 1.1; }
 }
 @media (max-width: 540px) {
   h2 { font-size: 5.35vw; }
