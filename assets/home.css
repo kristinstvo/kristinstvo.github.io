@@ -288,7 +288,7 @@ main { --print-width: min(62vw, 56svh); }
   --media-margin: calc((100cqw - var(--media-width)) / 2);
   --portrait-left: calc(var(--media-margin) + var(--portrait-inset));
   --text-left: calc(round(nearest, var(--gutter), 1px) - .033em);
-  margin-right: calc(var(--media-margin) + var(--copy-inset));
+  margin-right: var(--gutter);
   margin-left: var(--text-left);
   text-indent: calc(round(nearest, var(--portrait-left), 1px) - .043em - var(--text-left));
   text-align: justify;
