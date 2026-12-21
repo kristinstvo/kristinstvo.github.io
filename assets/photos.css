@@ -75,7 +75,9 @@ header.on-contact :is(nav, .brand) { color: white; }
   top: var(--nav-space);
   left: var(--gutter);
   pointer-events: auto;
-  font-size: clamp(17px, 1.6vw, 28px);
+  /* Keep the 1280px tab size on tablets, easing down to 17px on phones. */
+  --tab-min: clamp(17px, 3.75vw, 20.48px);
+  font-size: clamp(var(--tab-min), 1.6vw, 28px);
   font-weight: 500;
   letter-spacing: -.025em;
 }
