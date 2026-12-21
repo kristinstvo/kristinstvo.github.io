@@ -270,16 +270,13 @@ main { --print-width: min(62vw, 56svh); }
   margin-bottom: min(4vw, 4.5svh);
 }
 .about-page {
-  --paragraph-margin: 3.55cqw;
-  --paragraph-indent: 10.4cqw;
-  container-type: inline-size;
-  width: min(100%, var(--about-limit));
+  --media-width: min(100cqw, var(--about-limit));
   font-size: var(--intro-size);
-  align-self: center;
 }
 .about-page p {
-  margin-inline: var(--paragraph-margin);
-  text-indent: var(--paragraph-indent);
+  margin-inline: var(--gutter);
+  /* Match the star's pixel edge, allowing for the font's left side bearing. */
+  margin-left: calc(round(nearest, var(--gutter), 1px) - .033em);
   text-align: justify;
   text-wrap: pretty;
   line-height: 1.06;
@@ -289,12 +286,15 @@ main { --print-width: min(62vw, 56svh); }
 .about-page a { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .09em; }
 .about-page a:hover { text-decoration-thickness: .1em; }
 .about-media {
+  container-type: inline-size;
+  width: var(--media-width);
   display: flex;
   align-items: center;
-  gap: 7cqw;
-  margin: 2.8cqw 0 2.8cqw calc(var(--paragraph-margin) + var(--paragraph-indent));
+  gap: 7%;
+  margin: calc(.028 * var(--media-width)) auto;
 }
 .about-portrait {
+  margin-left: 13.95cqw;
   width: 34cqw;
   aspect-ratio: 1.88;
   object-fit: cover;
@@ -563,10 +563,9 @@ dialog:has(.cover) button { background: #fff; z-index: 1; border-radius: 50%; to
   #top main { --intro-size: max(16px, 4.85vw); }
   #about { padding-bottom: 6vw; }
   #about-title { margin-bottom: 9vw; }
-  .about-page { --paragraph-margin: var(--gutter); }
   .about-page p { line-height: 1.1; text-align: left; }
-  .about-media { gap: 1cqw; margin-block: 6vw; }
-  .about-portrait { width: 42cqw; aspect-ratio: 1.4; }
+  .about-media { gap: 1%; margin-block: 6vw; }
+  .about-portrait { margin-left: calc(var(--gutter) + 10.4cqw); width: 42cqw; aspect-ratio: 1.4; }
   .camera-viewer { width: 41cqw; height: 30.75cqw; margin-block: 0; }
 }
 @media (max-aspect-ratio: 3/4) {
