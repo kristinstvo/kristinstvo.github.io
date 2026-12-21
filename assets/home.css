@@ -596,14 +596,45 @@ dialog:has(.cover) button { background: #fff; z-index: 1; border-radius: 50%; to
   .portfolio-note { width: min(12.4em, 100cqw - 4.75em); rotate: 9deg; }
   .portfolio-note g { transform: translate(242px, 16px) rotate(-8deg); }
 }
+/* Keep the name in place on tall phones and give the space below it to the note. */
+@media (max-width: 600px) and (orientation: portrait) {
+  .intro p {
+    margin-top: min(2.1em, 10svh);
+    --note-space: max(min(4.45em, 18svh), 25.3svh - 3.42em);
+  }
+}
+@media (max-width: 600px), (max-width: 950px) and (max-height: 500px) and (orientation: landscape) {
+  /* Anchor to the circled phrase instead of "and", where the curve rises under "ux writer". */
+  @container (width >= 15.3em) {
+    .and-anchor { position: static; }
+    .portfolio-note { left: 14%; top: calc(.5lh + .779em); }
+  }
+  @container (15.3em <= width < 29em) {
+    .ux-role {
+      --note-width: min(11.25em, 100cqw - 7.45em, 57svh);
+      padding-bottom: max(0px, var(--note-width) / 3 + .45em - var(--note-space));
+    }
+    .compact-arrow { transform-origin: 0 56px; transform: scale(.72, .92); }
+    .portfolio-note g { transform: translate(103px, 102px) scale(1.46) rotate(-6deg); }
+  }
+  @container (width >= 29em) {
+    .portfolio-note { width: min(23.5em, 100cqw - 8em); }
+    .wide-arrow { transform-origin: 0 56px; transform: scaleX(1.08); }
+    .portfolio-note g { transform-origin: 120px 54px; transform: translate(262px, 0) rotate(-6deg); }
+  }
+}
 @media (max-height: 400px) and (max-width: 700px) {
   .intro h1 { font-size: min(18.5vw, 23.5svh); }
   .intro p { margin-top: max(6svh, .76em); line-height: 1.1; }
 }
-/* With enlarged type in landscape, keep the lettering beside the second line. */
-@media (max-height: 500px) and (max-width: 700px) and (orientation: landscape) {
+/* Leave room for the curve in landscape, including enlarged text. */
+@media (max-height: 500px) and (max-width: 950px) and (orientation: landscape) {
   .intro { container-type: inline-size; font-size: var(--intro-size); }
-  .intro p { --note-space: 10svh; font-size: inherit; }
+  .intro p { font-size: inherit; --note-space: 2.25em; margin-top: max(16svh - 1.08em, 6.4svh + 1.64em); }
+  @container (width < 29em) {
+    .intro h1 { font-size: min(18.5vw, 23.5svh); }
+    .intro p { --note-space: 10svh; margin-top: max(6svh, 1.12em); }
+  }
   @container (width < 15.3em) {
     .intro h1 { font-size: min(18.5vw, 15svh); }
     .intro p { margin-top: 5svh; --note-space: max(12.8svh, .9em); }
