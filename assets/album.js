@@ -1,10 +1,58 @@
 const frames = Array.from(document.querySelectorAll('.gallery a'));
 const viewer = document.querySelector('dialog');
+const viewport = viewer.querySelector('.photo-viewport');
 const image = viewer.querySelector('img');
 const counter = viewer.querySelector('span');
+const zoomIn = viewer.querySelector('.zoom-in');
+const zoomOut = viewer.querySelector('.zoom-out');
+const scales = [1, 1.5, 2, 3, 4];
 let current;
+let level = 0;
+let x = 0;
+let y = 0;
+let drag;
+
+function clamp(value, limit) {
+  return Math.max(-limit, Math.min(value, limit));
+}
+
+function positionImage() {
+  if (!level || !image.naturalWidth) {
+    image.style.transform = '';
+    return;
+  }
+  // Bound movement by the actual photo, excluding the margins from object-fit.
+  const width = viewport.clientWidth;
+  const height = viewport.clientHeight;
+  const fit = Math.min(width / image.naturalWidth, height / image.naturalHeight);
+  const scale = scales[level];
+  x = clamp(x, Math.max(0, (image.naturalWidth * fit * scale - width) / 2));
+  y = clamp(y, Math.max(0, (image.naturalHeight * fit * scale - height) / 2));
+  image.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+}
+
+function setZoom(next, animate = true) {
+  if (next < 0 || next >= scales.length) return;
+  const ratio = scales[next] / scales[level];
+  x = next ? x * ratio : 0;
+  y = next ? y * ratio : 0;
+  level = next;
+  drag = null;
+  viewport.classList.remove('panning');
+  viewport.classList.toggle('zoom-transition', animate);
+  viewport.classList.toggle('zoomed', level > 0);
+  zoomOut.setAttribute('aria-disabled', String(level === 0));
+  zoomIn.setAttribute('aria-disabled', String(level === scales.length - 1));
+  positionImage();
+}
+
+zoomIn.onclick = () => setZoom(level + 1);
+zoomOut.onclick = () => setZoom(level - 1);
+image.addEventListener('load', positionImage);
+window.addEventListener('resize', positionImage);
 
 function show(index) {
+  setZoom(0, false);
   current = (index + frames.length) % frames.length;
   const frame = frames[current];
   image.alt = frame.textContent.trim();
@@ -51,20 +99,38 @@ viewer.addEventListener('cancel', event => {
   closeViewer();
 });
 viewer.addEventListener('keydown', event => {
+  if (event.ctrlKey || event.metaKey || event.altKey) return;
   if (event.key === 'ArrowLeft') step(-1);
   if (event.key === 'ArrowRight') step(1);
+  if (event.key === '+' || event.key === '=') setZoom(level + 1);
+  if (event.key === '-') setZoom(level - 1);
+  if (event.key === '0') setZoom(0);
 });
 
-let start;
-image.addEventListener('touchstart', event => {
-  start = event.touches.length === 1 ? event.touches[0] : null;
+// At full view a swipe changes photos. When zoomed, it moves the same photo.
+viewport.addEventListener('pointerdown', event => {
+  if (!event.isPrimary || event.button !== 0) return;
+  if (!level && event.pointerType !== 'touch') return;
+  drag = {id: event.pointerId, startX: event.clientX, startY: event.clientY, x, y};
+  viewport.setPointerCapture(event.pointerId);
+  if (level) viewport.classList.add('panning');
 });
-image.addEventListener('touchend', event => {
-  if (!start) return;
-  const dx = event.changedTouches[0].clientX - start.clientX;
-  const dy = event.changedTouches[0].clientY - start.clientY;
+viewport.addEventListener('pointermove', event => {
+  if (!level || drag?.id !== event.pointerId) return;
+  x = drag.x + event.clientX - drag.startX;
+  y = drag.y + event.clientY - drag.startY;
+  positionImage();
+});
+viewport.addEventListener('pointerup', event => {
+  if (level || drag?.id !== event.pointerId) return;
+  const dx = event.clientX - drag.startX;
+  const dy = event.clientY - drag.startY;
   if (Math.abs(dx) > Math.max(40, Math.abs(dy))) step(dx < 0 ? 1 : -1);
-  start = null;
+});
+viewport.addEventListener('lostpointercapture', event => {
+  if (drag?.id !== event.pointerId) return;
+  drag = null;
+  viewport.classList.remove('panning');
 });
 
 window.addEventListener('hashchange', syncViewer);

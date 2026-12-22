@@ -47,11 +47,11 @@ function measure(text) {
 // Read the horizontal guides even when the header has scrolled offscreen.
 function alignMark() {
   const star = document.querySelector('header .brand svg').getBoundingClientRect();
-  const photos = document.querySelector('header nav a:last-child');
-  const icon = photos.querySelector('svg').getBoundingClientRect();
-  const label = photos.querySelector('span');
+  const lastLink = document.querySelector('header nav a:last-child');
+  const icon = lastLink.querySelector('svg').getBoundingClientRect();
+  const label = lastLink.querySelector('span');
   const metrics = icon.width ? null : measure(label);
-  // The camera outline is inset 2 units with a 1.9-unit stroke in a 24-unit icon.
+  // The envelope outline is inset 2 units with a 1.9-unit stroke in a 24-unit icon.
   const right = icon.width
     ? icon.right - icon.width * (2 - 1.9 / 2) / 24
     : label.getBoundingClientRect().left + metrics.actualBoundingBoxRight;

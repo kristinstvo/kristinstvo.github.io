@@ -130,7 +130,6 @@ header.on-contact :is(nav, .brand) { color: white; }
   container-type: inline-size;
   pointer-events: auto;
   z-index: 1;
-  /* Fit the print between the tabs and the rising footer. */
   bottom: calc(3svh + var(--footer-overlap, 0px));
   right: var(--gutter);
   width: min(var(--cover), 100dvh - var(--top) - 6svh - var(--footer-overlap, 0px));
@@ -141,7 +140,13 @@ header.on-contact :is(nav, .brand) { color: white; }
   user-select: none;
   -webkit-user-drag: none;
 }
-.preview:not([href]) { cursor: grab; }
+/* Scroll with the first row until the frame sticks, then settle in the corner. */
+.preview.entering {
+  transform: translateY(calc(var(--top) + 100% + 3svh - 100dvh));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .preview { transition: transform .38s cubic-bezier(.2,.7,.25,1); }
+}
 .preview > * {
   position: absolute;
   inset: 0;

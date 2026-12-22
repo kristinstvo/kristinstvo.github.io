@@ -73,17 +73,35 @@ button, a {
   background: #242519;
   color: white;
 }
-.hero-photo, .intro::after, .contact-photo, .contact::before {
+.hero, .intro::after, .contact-photo, .contact::before {
   position: absolute;
   inset: 0;
   height: 100%;
   width: 100%;
 }
-.hero-photo, .contact-photo {
+.hero, .contact-photo {
   z-index: -2;
   filter: grayscale(100%);
+}
+/* Keep the tiny placeholder and the decoded portrait in the same crop. */
+.hero {
+  --crop: 54% top;
+  overflow: clip;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  filter: blur(max(.7vw, 1vh));
+  background: url("data:image/webp;base64,UklGRiwCAABXRUJQVlA4ICACAAAwDACdASpIADAAPwl0qVArpyOisRgO2XAhCUAYjPZVZRLH2wW/90rSElpL71j9f2tsbqJGNu9oP4rTFtN2xO3GJ6YjLA7o/pX4KquI8FSV0Yb0X0TeCSKSO6YecZjkYiEU3HIG+QGk3d2AAP73Bgysmww0NM02m9W4cadZthnXUprY6D60qX554ADtt2PtuFPdatlgYtDmeJEZOTCTecMy8qzYfH2zJGkCytmNcbGGA7AQEOfZJWG+EQN1nu7STGDIidXu2aXrpC3suKqW22nqftrx8SNnYWD2hkQx1odDDzDqmTVibPf0aN/5H16zLjCnMf3YA0crI11TRxU40/+i4h0XIX0jxQ201H8rcIxcNod6Ja6mCmKUDXKavBJxm2bVX/jzKrld0KQ00kiNucwFv1VO7b0ypkpl7M8A0DfBgbL93pJW0WWGuFMjN/45Mco5sVOaLykwu3pPZcKX69C9LiUIdZIAKLxyv0sKPNH5QVOM+ZFizOEP0awRXY9nM84zL9Un/A79xhODdln30j5QhpMeAevhG8K/Sd6RJgXoYJTTeq9AbgroY9FvX9+sK/PfNZo6W7/v5b6EzUQ4kDCnieOBn65b4kX+VURfIcqyiG1g5UnRKYDCqm+MBXA+a/kFPP8LX6tlyoTiTAmCvUgEyT1mWP3u+ITmLVee6mxttvpx48/Q2KAvJvK2DLTIlSQL/Yg1S+lHqddOiK+CpIAA") var(--crop) / cover;
+}
+.hero-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  object-position: 54% 0;
+  object-position: var(--crop);
 }
 .intro::after {
   content: "";
@@ -182,24 +200,31 @@ h1 span { display: block; }
   min-height: 100dvh;
   background: #335993;
   color: white;
+  user-select: none;
 }
-/* The left third of the Bali frame is clear sky. */
+#pictures > * { pointer-events: none; }
 .sky {
   position: absolute;
-  inset: 0 auto auto 0;
-  width: 285%;
+  inset: 0;
+  width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: left 67%;
-  filter: brightness(.67) contrast(3.6) saturate(1.5);
+  filter: saturate(1.35);
   z-index: -2;
 }
-#pictures::before {
+#pictures::before, #pictures::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(#102d60a6, #183f7d33 50%, #102d60a6);
   z-index: -1;
+}
+#pictures::before {
+  background: linear-gradient(#102d608c, #194e9559 48%, #102d60b3);
+}
+#pictures::after {
+  background: url("grain.svg");
+  opacity: .16;
+  mix-blend-mode: overlay;
 }
 main { --print-width: min(62vw, 56svh); }
 .photo-story {
@@ -208,8 +233,6 @@ main { --print-width: min(62vw, 56svh); }
   gap: calc(var(--print-width) * .16);
   font: 450 calc(var(--print-width) * .1)/1 "Overused Grotesk", Arial, sans-serif;
   letter-spacing: -.026em;
-  outline-color: white;
-  outline-offset: .5em;
 }
 .photo-line {
   display: flex;
@@ -231,7 +254,6 @@ main { --print-width: min(62vw, 56svh); }
   position: relative;
   width: var(--print-width);
   aspect-ratio: 4/3;
-  pointer-events: none;
 }
 .stack-base img, .photo-stack img {
   position: absolute;
@@ -317,6 +339,11 @@ main { --print-width: min(62vw, 56svh); }
   margin-left: var(--portrait-inset);
   width: 34cqw;
   aspect-ratio: 1.88;
+}
+.about-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: center top;
   filter: grayscale(100%);
@@ -347,7 +374,7 @@ main { --print-width: min(62vw, 56svh); }
   font: 500 clamp(13px, min(1.55vw, 3svh), 34px)/1.15 "Overused Grotesk", Arial, sans-serif;
   letter-spacing: -.025em;
 }
-.contact-photo { object-position: 50% 42%; }
+.contact-photo { object-fit: cover; object-position: 50% 42%; }
 .contact::before {
   content: "";
   z-index: -1;
@@ -573,7 +600,7 @@ dialog:has(.cover) button { background: #fff; z-index: 1; border-radius: 50%; to
 }
 @media (max-aspect-ratio: 6/5) {
   h1, #about-title { font-size: min(22.5vw, 24.5svh); line-height: .68; }
-  .hero-photo { object-position: 55% top; }
+  .hero { --crop: 55% top; }
   .intro::after { background: linear-gradient(to top, rgb(12 12 6 / .65), rgb(12 12 6 / .13) 62%); }
 }
 @media (max-width: 700px) {
@@ -591,7 +618,7 @@ dialog:has(.cover) button { background: #fff; z-index: 1; border-radius: 50%; to
 }
 @media (max-aspect-ratio: 3/4) {
   h1, #about-title { font-size: 24.5vw; }
-  .hero-photo { object-position: 57% top; }
+  .hero { --crop: 57% top; }
 }
 @media (max-aspect-ratio: 6/5), (max-width: 600px) {
   .intro p {

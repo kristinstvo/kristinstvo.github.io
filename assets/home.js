@@ -1,5 +1,13 @@
 const prints = document.querySelectorAll('.photo-stack img');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const portrait = document.querySelector('.hero-photo');
+
+// Leave cached portraits and reduced-motion visits instant.
+if (!portrait.complete && !reducedMotion.matches) {
+  portrait.addEventListener('load', () => {
+    portrait.animate([{opacity: 0}, {opacity: 1}], {duration: 480, easing: 'ease-out'});
+  }, {once: true});
+}
 
 let photoTimer;
 let step = 1; // The flower is already visible in the initial markup.

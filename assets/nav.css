@@ -66,14 +66,20 @@ nav svg { display: none; }
 /* The opening bracket stays beside the star. Reveal the moving word and
    closing bracket through a mask anchored just after the opening bracket. */
 .brand-label {
+  --bracket-gap: .35em;
+  --bracket-width: .35em;
   position: absolute;
   left: var(--nav-star);
   display: flex;
   width: max-content;
   padding: .6em .45em;
   pointer-events: none;
-  --shift: calc(100% - .35em);
+  --shift: calc(100% - var(--bracket-width));
   --motion: .45s cubic-bezier(.2,.75,.2,1);
+}
+.brand-label::before, .brand-label span::after {
+  width: var(--bracket-width);
+  text-align: center;
 }
 .brand-label::before {
   content: "(";
@@ -81,7 +87,9 @@ nav svg { display: none; }
   transition: opacity .04s .6s;
 }
 .brand-label span {
-  padding-left: .35em;
+  display: flex;
+  padding-left: var(--bracket-gap);
+  gap: var(--bracket-gap);
   transform: translateX(calc(-1 * var(--shift)));
   clip-path: inset(0 0 0 var(--shift));
   opacity: 0;
@@ -89,10 +97,6 @@ nav svg { display: none; }
 }
 .brand-label span::after {
   content: ")";
-  display: inline-block;
-  margin-left: .35em;
-  width: .35em;
-  text-align: right;
 }
 .brand:is(:hover, :focus-visible, :active) .brand-label {
   --shift: 0%;

@@ -1,4 +1,4 @@
-import './contact.js?v=5';
+import './contact.js?v=6';
 
 const page = document.querySelector('#photos');
 const header = document.querySelector('header');
@@ -51,7 +51,6 @@ function setupAlbums() {
   let list;
   let active;
   let pointerY;
-  let drag;
 
   const covers = new Map();
   // Let the CSS layout decide whether to load covers, including after rotation.
@@ -103,7 +102,6 @@ function setupAlbums() {
       if (selected) list = panel;
     }
     pointerY = undefined;
-    preview.style.translate = '';
     select(list.firstElementChild);
   }
 
@@ -145,24 +143,23 @@ function setupAlbums() {
     header.classList.toggle('on-contact', atContact);
     markLocation(contactLink, atContact);
 
+    if (covers.size) {
+      const overlap = Math.max(0, innerHeight - section.bottom);
+      preview.classList.toggle('entering', section.top > 1);
+      preview.style.setProperty('--footer-overlap', overlap + 'px');
+    }
+
     if (fallback) {
       const sectionTop = section.top;
       document.body.style.setProperty('--photos-mix', (100 * photosMix).toFixed(2) + '%');
       const atPhotos = sectionTop <= 1;
       header.classList.toggle('on-photos', atPhotos);
       markLocation(navLink, atPhotos && !atContact);
-      if (!atPhotos) {
-        if (sectionTop >= innerHeight - 1) {
-          pointerY = undefined;
-          select(list.firstElementChild);
-        }
+      if (sectionTop >= innerHeight - 1) {
+        pointerY = undefined;
+        select(list.firstElementChild);
         return;
       }
-    }
-
-    if (covers.size) {
-      const overlap = Math.max(0, innerHeight - section.bottom);
-      preview.style.setProperty('--footer-overlap', overlap + 'px');
     }
     const top = list.offsetTop;
     const albums = list.children;
@@ -183,14 +180,13 @@ function setupAlbums() {
   window.addEventListener('scroll', onScroll, {passive: true});
   window.addEventListener('resize', () => {
     pointerY = undefined;
-    preview.style.translate = '';
     prepareCovers();
     onScroll();
   });
   onScroll();
 
   document.addEventListener('pointermove', event => {
-    if (drag || event.pointerType === 'touch') return;
+    if (event.pointerType === 'touch') return;
     const row = event.target.closest('.albums > *');
     pointerY = row ? event.clientY : undefined;
     if (row) select(row);
@@ -214,28 +210,5 @@ function setupAlbums() {
     next?.focus();
   });
 
-  // A click opens the album. A drag repositions the print, as in the reference.
   preview.addEventListener('dragstart', event => event.preventDefault());
-  preview.addEventListener('pointerdown', event => {
-    if (event.button !== 0 || event.pointerType === 'touch') return;
-    const rect = preview.getBoundingClientRect();
-    drag = {x: event.clientX, y: event.clientY, rect};
-    preview.setPointerCapture(event.pointerId);
-  });
-  preview.addEventListener('pointermove', event => {
-    if (!drag) return;
-    const {rect} = drag;
-    const dx = event.clientX - drag.x;
-    const dy = event.clientY - drag.y;
-    if (!drag.moved && Math.hypot(dx, dy) < 5) return;
-    drag.moved = true;
-    const x = Math.max(0, Math.min(rect.left + dx, innerWidth - rect.width));
-    const frameTop = preview.parentElement.getBoundingClientRect().top;
-    const y = Math.max(list.offsetTop, Math.min(rect.top + dy - frameTop, innerHeight - rect.height));
-    preview.style.translate = (x - preview.offsetLeft) + 'px ' + (y - preview.offsetTop) + 'px';
-  });
-  preview.addEventListener('lostpointercapture', () => {
-    if (drag?.moved) preview.addEventListener('click', event => event.preventDefault(), {once: true});
-    drag = null;
-  });
 }

@@ -11,12 +11,15 @@
   <meta property="og:image" content="https://kristinstvo.com/media/kristina-field.jpg">
   <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="preload" as="image" type="image/avif" fetchpriority="high"
+    imagesrcset="/media/kristina-field-1440.avif 1440w, /media/kristina-field-1920.avif 1920w, /media/kristina-field.avif 2700w"
+    imagesizes="(max-aspect-ratio: 3/2) 150vh, 100vw">
   <link rel="preload" href="/assets/overused-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/home.css?v=36">
-  <link rel="stylesheet" href="/assets/nav.css?v=10">
-  <link rel="stylesheet" href="/assets/photos.css?v=22">
-  <script src="/assets/home.js?v=10" defer></script>
-  <script type="module" src="/assets/photos.js?v=22"></script>
+  <link rel="stylesheet" href="/assets/home.css?v=37">
+  <link rel="stylesheet" href="/assets/nav.css?v=11">
+  <link rel="stylesheet" href="/assets/photos.css?v=24">
+  <script src="/assets/home.js?v=11" defer></script>
+  <script type="module" src="/assets/photos.js?v=24"></script>
   <script type="module" src="/assets/camera-viewer.js?v=2"></script>
 </head>
 <body id="top">
@@ -35,23 +38,28 @@
         <svg aria-hidden="true"><use href="/assets/nav-icons.svg?v=2#about"/></svg>
         <span>about</span>
       </a>
-      <a href="#contact">
-        <svg aria-hidden="true"><use href="/assets/nav-icons.svg?v=2#contact"/></svg>
-        <span>contact</span>
-      </a>
       <a href="#photos">
         <svg aria-hidden="true"><use href="/assets/nav-icons.svg?v=2#photos"/></svg>
         <span>my photos</span>
+      </a>
+      <a href="#contact">
+        <svg aria-hidden="true"><use href="/assets/nav-icons.svg?v=2#contact"/></svg>
+        <span>contact</span>
       </a>
     </nav>
   </header>
 
   <main>
     <div class="intro">
-      <img class="hero-photo" alt="" fetchpriority="high"
-        src="/media/kristina-field.jpg"
-        srcset="/media/kristina-field-1440.jpg 1440w, /media/kristina-field.jpg 2700w"
-        sizes="(max-aspect-ratio: 3/2) 150vh, 100vw">
+      <picture class="hero">
+        <source type="image/avif"
+          srcset="/media/kristina-field-1440.avif 1440w, /media/kristina-field-1920.avif 1920w, /media/kristina-field.avif 2700w"
+          sizes="(max-aspect-ratio: 3/2) 150vh, 100vw">
+        <img class="hero-photo" alt="" fetchpriority="high" width="2700" height="1800"
+          src="/media/kristina-field.jpg"
+          srcset="/media/kristina-field-1440.jpg 1440w, /media/kristina-field.jpg 2700w"
+          sizes="(max-aspect-ratio: 3/2) 150vh, 100vw">
+      </picture>
       <h1><span>kristina</span> <span>popova</span></h1>
       <p>photographer, <span class="ux-role">ux writer <span class="role-pair"><span class="and-anchor">and<svg
             class="portfolio-note" viewBox="0 0 540 112" fill="none" stroke="currentColor"
@@ -85,13 +93,16 @@
     </div>
 
     <section id="pictures" aria-label="Photography">
-      <img class="sky" loading="lazy" src="/media/d485c6367f7f95c7d1229861.jpg" alt="">
+      <!-- Raysonho, CC0 https://commons.wikimedia.org/wiki/File:BlueSkyWhiteClouds22.jpg -->
+      <img class="sky" loading="lazy" src="/media/sky-1600.webp" alt=""
+        srcset="/media/sky-1600.webp 1600w, /media/sky-3200.webp 3200w"
+        sizes="(max-aspect-ratio: 3/2) 151vh, 100vw">
       <div class="stack-base" aria-hidden="true">
         <img loading="lazy" src="/media/18e6ec05d9f03b24d3471d14.jpg" alt="">
         <img loading="lazy" src="/media/cdf1ea3e7320c4298c3bf194.jpg" alt="">
         <img loading="lazy" src="/media/5058af62b1ba5fe0e5568071.jpg" alt="">
       </div>
-      <a class="photo-story" href="#photos" aria-label="i take a lot of pictures — open my photos">
+      <div class="photo-story">
         <span class="photo-line"><span>i take</span> <span>a lot</span></span>
         <span class="photo-stack" aria-hidden="true">
           <img class="shown" loading="lazy" src="/media/a3f8d47b6bd6d27acab4e6f7.jpg" alt="">
@@ -116,15 +127,18 @@
           <img data-src="/media/706f0b689010c54d3eaec61b.jpg" alt="">
         </span>
         <span class="photo-line"><span>of</span> <span>pictures</span></span>
-      </a>
+      </div>
     </section>
 
     <section id="about" aria-labelledby="about-title">
       <h2 id="about-title">about</h2>
       <div class="about-page">
-        <p>hi! i’m kristina popova, a&nbsp;photographer with&nbsp;a&nbsp;soft spot for&nbsp;everyday things. a&nbsp;yellow truck in&nbsp;china, the&nbsp;lights of&nbsp;a&nbsp;carousel in&nbsp;moscow, a&nbsp;white flower on&nbsp;the&nbsp;coast of&nbsp;bali. sometimes it takes one tiny detail to&nbsp;bring back an&nbsp;entire trip</p>
+        <p>hi! i’m kristina, a&nbsp;photographer with&nbsp;a&nbsp;soft spot for&nbsp;everyday things. a&nbsp;yellow truck in&nbsp;china, the&nbsp;lights of&nbsp;a&nbsp;carousel in&nbsp;moscow, a&nbsp;white flower on&nbsp;the&nbsp;coast of&nbsp;bali. sometimes it takes one tiny detail to&nbsp;bring back an&nbsp;entire trip</p>
         <div class="about-media">
-          <img class="about-portrait" loading="lazy" src="/media/kristina-field-1440.jpg" alt="Kristina Popova in a field">
+          <picture class="about-portrait">
+            <source type="image/avif" srcset="/media/kristina-field-1440.avif">
+            <img loading="lazy" src="/media/kristina-field-1440.jpg" alt="Kristina in a field">
+          </picture>
           <canvas class="camera-viewer" tabindex="0" role="img"
             aria-label="Fujifilm X-T20. Drag or use the arrow keys to rotate. Space pauses or resumes rotation."></canvas>
         </div>
