@@ -42,6 +42,7 @@ if (albumSource) {
 }
 
 function setupAlbums() {
+  const onHome = Boolean(document.getElementById('about'));
   const star = header.querySelector('.brand svg');
   const credits = document.querySelector('.contact p');
   const tablist = page.querySelector('.album-tabs');
@@ -135,6 +136,7 @@ function setupAlbums() {
 
   // Both tabs use the space beside the widest Places title and photo count.
   function layoutPreview() {
+    if (!page.getClientRects().length) return;
     page.style.removeProperty('--cover-limit');
     preview.style.removeProperty('--footer-overlap');
     if (preview.offsetWidth) {
@@ -161,6 +163,7 @@ function setupAlbums() {
   }
 
   function onScroll() {
+    if (!page.getClientRects().length) return;
     const section = page.getBoundingClientRect();
     const navSpace = tablist.offsetTop;
     const tabHeight = tablist.offsetHeight;
@@ -171,7 +174,7 @@ function setupAlbums() {
     const atContact = section.bottom <= navSpace;
     // Ease the credits down over the last two header heights, without reversing their scroll.
     credits.style.setProperty('--credit-lift', smoothstep(section.bottom / (2 * navSpace)));
-    const photosMix = fallback ? sectionMix(section.top) : 1;
+    const photosMix = onHome ? sectionMix(section.top) : 1;
     const brightness = 1 - photosMix + sectionMix(section.bottom, Math.min(innerHeight, section.height));
     star.style.filter = `brightness(${brightness.toFixed(4)})`;
     header.classList.toggle('on-contact', atContact);
@@ -181,7 +184,7 @@ function setupAlbums() {
     const atPhotos = section.top <= 8;
     if (covers.size) placePreview(section, atPhotos);
 
-    if (fallback) {
+    if (onHome) {
       const sectionTop = section.top;
       document.body.style.setProperty('--photos-mix', (100 * photosMix).toFixed(2) + '%');
       header.classList.toggle('on-photos', atPhotos);

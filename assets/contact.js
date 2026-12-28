@@ -106,6 +106,7 @@ function landing(tops, x, angle, radius, halfLine) {
 let outline;
 let entered = false;
 function drop(animate) {
+  if (!footer.offsetWidth) return;
   outline ??= letterTops();
   const bounds = mark.getBoundingClientRect();
   const unit = bounds.width / outline.length;
@@ -154,6 +155,7 @@ document.fonts.ready.then(() => {
   const trigger = .48;
   let initialSize = true;
   new ResizeObserver(() => {
+    if (!footer.offsetWidth) return;
     alignMark();
     if (!initialSize || !entered) drop(false);
     initialSize = false;

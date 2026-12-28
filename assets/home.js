@@ -36,6 +36,7 @@ const about = document.querySelector('#about');
 const header = document.querySelector('header');
 
 function updateHeader() {
+  if (!header.offsetHeight) return;
   const paperTop = about.getBoundingClientRect().top;
   const navCenter = header.offsetTop + header.offsetHeight / 2;
   header.classList.toggle('on-paper', paperTop <= navCenter);

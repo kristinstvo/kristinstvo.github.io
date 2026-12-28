@@ -1,0 +1,81 @@
+.fragment,
+.sections {
+  display: contents;
+}
+.photos-only .sections {
+  display: none;
+}
+.album-page h1:focus {
+  outline: none;
+}
+.gallery picture {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at top left, var(--tl), transparent 75%),
+    radial-gradient(ellipse at bottom right, var(--br), transparent 75%),
+    linear-gradient(225deg, var(--tr) 30%, var(--bl) 70%);
+}
+.gallery picture img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+.gallery picture[data-status='ready'] img {
+  opacity: 1;
+}
+.gallery picture[data-status='failed']::before {
+  content: '↻ retry';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-weight: 500;
+  font-size: clamp(11px, 1.4vw, 20px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gallery picture[data-status='loading']::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.055;
+    background: url('/assets/grain.svg');
+  }
+  .gallery picture[data-status='loading']::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      transparent 10%,
+      rgb(255 255 255 / 0.12) 32%,
+      rgb(255 255 255 / 0.36) 50%,
+      rgb(255 255 255 / 0.12) 68%,
+      transparent 90%
+    );
+    animation: light 2.4s ease-in-out -0.45s infinite;
+  }
+  .gallery picture img {
+    transition: opacity 0.46s ease-out;
+  }
+  .album-page main {
+    animation: arrive 0.28s ease-out;
+  }
+}
+@keyframes light {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}

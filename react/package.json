@@ -1,0 +1,21 @@
+{
+  "name": "kristinstvo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node serve.mjs",
+    "test": "node test.mjs"
+  },
+  "dependencies": {
+    "react": "19.2.6",
+    "react-dom": "19.2.6"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.1",
+    "parse5": "7.3.0",
+    "playwright-core": "1.62.1",
+    "prettier": "3.6.2",
+    "sharp": "0.35.4"
+  }
+}
