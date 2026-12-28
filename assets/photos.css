@@ -2,7 +2,7 @@
 @property --album-color {
   syntax: "<color>";
   inherits: true;
-  initial-value: #d6d8cf;
+  initial-value: #bad57a;
 }
 @property --photos-mix {
   syntax: "<percentage>";
@@ -10,7 +10,7 @@
   initial-value: 0%;
 }
 body {
-  --section-paper: color-mix(in srgb, #f6f6f6, var(--album-color, #d6d8cf) var(--photos-mix, 0%));
+  --section-paper: color-mix(in srgb, #f6f6f6, var(--album-color, #bad57a) var(--photos-mix, 0%));
   transition: --photos-mix .16s ease-out, --album-color .45s ease;
 }
 .photos-only body { --photos-mix: 100%; }
@@ -19,8 +19,9 @@ body {
   --nav-space: max(var(--nav-clearance), min(10svh, 120px));
   --tabs-height: clamp(44px, 5.2svh, 62px);
   --top: calc(var(--nav-space) + var(--tabs-height) + 1.5svh);
-  /* Keep the corner preview below the widest album name. */
+  /* Leave room for the preview at either end of the list viewport. */
   --cover: min(31.25vw, calc((100dvh - var(--top)) * .36 - 3svh));
+  --preview-size: min(var(--cover), var(--cover-limit, 100vw));
   --album-size: min(12vw, 17svh);
   position: relative;
   z-index: 1;
@@ -108,10 +109,24 @@ header.on-contact :is(nav, .brand) { color: white; }
   letter-spacing: -.05em;
   transition: opacity .23s ease;
 }
-.albums a:only-child { min-height: max(1em, calc((100dvh - var(--top)) / 5)); }
-#people { position: sticky; top: var(--top); }
+/* Reserve room for the cover without stretching the first album row. */
+#photos:has(#people:not([hidden])) {
+  min-height: 0;
+  --preview-clearance: 3svh;
+}
+#people {
+  min-height: calc(var(--preview-size) + 3svh);
+  padding-bottom: 3svh;
+}
+/* Measure the same title widths on a direct visit to People. */
+#places.measuring {
+  display: block;
+  position: absolute;
+  inset-inline: 0;
+  visibility: hidden;
+}
 /* Keep descenders inside the visible rows. */
-#places > * > * {
+.albums > * > * {
   position: relative;
   bottom: calc(var(--album-size) * .07);
 }
@@ -121,7 +136,6 @@ header.on-contact :is(nav, .brand) { color: white; }
   letter-spacing: -.01em;
   white-space: nowrap;
 }
-#photos:has(.albums:not([hidden]) a:only-child) { --cover: min(46vw, 65svh); }
 .albums:has(.selected) > :not(.selected, :focus-visible) { opacity: .34; }
 .albums > :focus-visible { outline: none; }
 .albums > :focus-visible span { text-decoration: underline; text-decoration-thickness: .045em; }
@@ -132,7 +146,7 @@ header.on-contact :is(nav, .brand) { color: white; }
   z-index: 1;
   bottom: calc(3svh + var(--footer-overlap, 0px));
   right: var(--gutter);
-  width: min(var(--cover), 100dvh - var(--top) - 6svh - var(--footer-overlap, 0px));
+  width: min(var(--preview-size), 100dvh - var(--top) - var(--preview-clearance, 6svh) - var(--footer-overlap, 0px));
   aspect-ratio: 1;
   overflow: hidden;
   border-radius: 6%;
@@ -140,12 +154,13 @@ header.on-contact :is(nav, .brand) { color: white; }
   user-select: none;
   -webkit-user-drag: none;
 }
-/* Scroll with the first row until the frame sticks, then settle in the corner. */
-.preview.entering {
+/* Scroll with the first row, then glide into the lower corner. */
+.preview.upper {
+  bottom: 3svh;
   transform: translateY(calc(var(--top) + 100% + 3svh - 100dvh));
 }
 @media (prefers-reduced-motion: no-preference) {
-  .preview { transition: transform .38s cubic-bezier(.2,.7,.25,1); }
+  #photos:has(#places:not([hidden])) .preview { transition: transform .38s cubic-bezier(.2,.7,.25,1); }
 }
 .preview > * {
   position: absolute;
@@ -172,6 +187,7 @@ header.on-contact :is(nav, .brand) { color: white; }
 
 @media (max-width: 760px), (max-aspect-ratio: 1/1), (max-height: 510px) and (pointer: coarse) {
   .preview { display: none; }
+  #people { min-height: 0; }
   .albums { container-type: inline-size; }
   .albums > * {
     --album-size: min(16.4cqw, 12svh);
@@ -182,7 +198,6 @@ header.on-contact :is(nav, .brand) { color: white; }
 }
 @media (max-height: 510px) and (orientation: landscape) {
   #photos { --cover: 23svh; }
-  #photos:has(.albums:not([hidden]) a:only-child) { --cover: min(40vw, 54svh); }
   .albums > * { --album-size: min(12vw, 17svh); }
   .albums small { font-size: 14px; }
 }

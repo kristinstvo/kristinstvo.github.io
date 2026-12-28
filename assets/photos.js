@@ -17,8 +17,8 @@ function smoothstep(value) {
   return progress * progress * (3 - 2 * progress);
 }
 
-function sectionMix(top) {
-  return smoothstep(1 - top / innerHeight);
+function sectionMix(top, distance = innerHeight) {
+  return smoothstep(1 - top / distance);
 }
 
 // Both routes use the same album markup. Leave the direct link if it cannot load.
@@ -46,6 +46,7 @@ function setupAlbums() {
   const credits = document.querySelector('.contact p');
   const tablist = page.querySelector('.album-tabs');
   const tabs = Array.from(tablist.children);
+  const places = page.querySelector('#places');
   const preview = page.querySelector('.preview');
   const soon = preview.querySelector('#album-soon');
   let list;
@@ -103,6 +104,7 @@ function setupAlbums() {
     }
     pointerY = undefined;
     select(list.firstElementChild);
+    if (!tablist.hidden) onScroll();
   }
 
   tabs.forEach((tab, index) => {
@@ -126,6 +128,47 @@ function setupAlbums() {
   showCategory(tabs.find(tab => tab.getAttribute('aria-controls') === category) ?? tabs[0]);
   tablist.hidden = false;
 
+  // Both tabs use the space beside the widest Places title and photo count.
+  let wideRows = [];
+  function layoutPreview() {
+    page.style.removeProperty('--cover-limit');
+    preview.style.removeProperty('--footer-overlap');
+    wideRows = [];
+    if (preview.offsetWidth) {
+      if (places.hidden) places.classList.add('measuring');
+      const {left, right} = preview.getBoundingClientRect();
+      const gap = Math.max(12, innerWidth * .0155);
+      let edge = left;
+      for (const row of places.children) {
+        const end = row.lastElementChild.getBoundingClientRect().right + gap;
+        if (end > left) wideRows.push(row);
+        edge = Math.max(edge, end);
+      }
+      places.classList.remove('measuring');
+      if (wideRows.length) page.style.setProperty('--cover-limit', Math.floor(right - edge) + 'px');
+    }
+    onScroll();
+  }
+
+  function placePreview(section) {
+    // The frame follows the section until it reaches the top of the viewport.
+    const overlap = Math.max(0, innerHeight + Math.max(0, section.top) - section.bottom);
+    preview.style.setProperty('--footer-overlap', overlap + 'px');
+    // Keep the cover at the top of the compact People list.
+    let upper = list !== places || section.top > -list.firstElementChild.offsetHeight / 2;
+    if (!upper && wideRows.length && !overlap) {
+      // Delay the usual slide until the long row approaches the upper corner.
+      // On the way back, wait for it to approach the lower corner instead.
+      const atTop = preview.classList.contains('upper');
+      const limit = atTop ? list.offsetTop + preview.offsetHeight : preview.offsetTop;
+      upper = wideRows.some(row => {
+        const bounds = row.getBoundingClientRect();
+        return (atTop ? bounds.top : bounds.bottom) > limit;
+      });
+    }
+    preview.classList.toggle('upper', upper);
+  }
+
   function onScroll() {
     const section = page.getBoundingClientRect();
     const navSpace = tablist.offsetTop;
@@ -138,16 +181,12 @@ function setupAlbums() {
     // Ease the credits down over the last two header heights, without reversing their scroll.
     credits.style.setProperty('--credit-lift', smoothstep(section.bottom / (2 * navSpace)));
     const photosMix = fallback ? sectionMix(section.top) : 1;
-    const brightness = 1 - photosMix + sectionMix(section.bottom);
+    const brightness = 1 - photosMix + sectionMix(section.bottom, Math.min(innerHeight, section.height));
     star.style.filter = `brightness(${brightness.toFixed(4)})`;
     header.classList.toggle('on-contact', atContact);
     markLocation(contactLink, atContact);
 
-    if (covers.size) {
-      const overlap = Math.max(0, innerHeight - section.bottom);
-      preview.classList.toggle('entering', section.top > 1);
-      preview.style.setProperty('--footer-overlap', overlap + 'px');
-    }
+    if (covers.size) placePreview(section);
 
     if (fallback) {
       const sectionTop = section.top;
@@ -181,9 +220,10 @@ function setupAlbums() {
   window.addEventListener('resize', () => {
     pointerY = undefined;
     prepareCovers();
-    onScroll();
+    layoutPreview();
   });
-  onScroll();
+  layoutPreview();
+  document.fonts.ready.then(layoutPreview);
 
   document.addEventListener('pointermove', event => {
     if (event.pointerType === 'touch') return;

@@ -16,6 +16,20 @@ function clamp(value, limit) {
   return Math.max(-limit, Math.min(value, limit));
 }
 
+function updatePhotoSource() {
+  const frame = frames[current];
+  const zoomed = level > 0 || window.visualViewport?.scale > 1.05;
+  // Use the full file for zoom and for screens that exceed the smaller view.
+  const thumb = frame.querySelector('img');
+  const fit = Math.min(viewport.clientWidth / Number(thumb.getAttribute('width')),
+                       viewport.clientHeight / Number(thumb.getAttribute('height')));
+  const full = zoomed || fit * devicePixelRatio > 1;
+  const src = !full && frame.dataset.view ? frame.dataset.view : frame.getAttribute('href');
+  if (src === image.getAttribute('src')) return;
+  image.setAttribute('aria-busy', 'true');
+  image.src = src;
+}
+
 function positionImage() {
   if (!level || !image.naturalWidth) {
     image.style.transform = '';
@@ -43,22 +57,42 @@ function setZoom(next, animate = true) {
   viewport.classList.toggle('zoomed', level > 0);
   zoomOut.setAttribute('aria-disabled', String(level === 0));
   zoomIn.setAttribute('aria-disabled', String(level === scales.length - 1));
+  updatePhotoSource();
   positionImage();
 }
 
 zoomIn.onclick = () => setZoom(level + 1);
 zoomOut.onclick = () => setZoom(level - 1);
-image.addEventListener('load', positionImage);
-window.addEventListener('resize', positionImage);
+image.addEventListener('load', () => {
+  image.removeAttribute('aria-busy');
+  positionImage();
+});
+image.addEventListener('error', () => {
+  const frame = frames[current];
+  const thumbnail = frame?.querySelector('img');
+  if (frame?.dataset.view && image.src === frame.href) {
+    image.src = frame.dataset.view;
+  } else if (thumbnail?.currentSrc && image.src !== thumbnail.currentSrc) {
+    image.src = thumbnail.currentSrc;
+  } else {
+    image.removeAttribute('aria-busy');
+  }
+});
+function resizeViewer() {
+  if (!viewer.open) return;
+  if (frames[current]?.dataset.view) updatePhotoSource();
+  positionImage();
+}
+window.addEventListener('resize', resizeViewer);
+window.visualViewport?.addEventListener('resize', resizeViewer);
 
 function show(index) {
-  setZoom(0, false);
   current = (index + frames.length) % frames.length;
   const frame = frames[current];
   image.alt = frame.textContent.trim();
-  image.src = frame.href;
   counter.textContent = (current + 1) + ' / ' + frames.length;
   if (!viewer.open) viewer.showModal();
+  setZoom(0, false);
 }
 
 function step(direction) {
