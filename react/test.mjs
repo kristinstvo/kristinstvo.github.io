@@ -1,6 +1,7 @@
 // Run against the local or hybrid preview, with desktop Chrome installed.
 import { chromium } from 'playwright-core';
 import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
 
 const baseURL = 'http://127.0.0.1:' + (process.env.PORT || 4302);
 const browser = await chromium.launch({ channel: 'chrome' });
@@ -109,6 +110,55 @@ try {
   await p.unroute('**/media/bangkok-hq/5744-*');
   await p.click('#piece-5744');
   await p.waitForSelector('#piece-5744 picture[data-status="ready"]');
+
+  // Use the matching local files to make cloud timing and failures reproducible.
+  await p.goto('/istanbul/');
+  await p.waitForSelector('#piece-6218 picture[data-status="ready"]');
+  const original = (id) => p.locator('#piece-' + id).evaluate((a) => a.href);
+  const first = await original(6218);
+  const second = await original(6304);
+  const viewerShows = (suffix) =>
+    p.waitForFunction((suffix) => {
+      const img = document.querySelector('dialog img');
+      return img?.naturalWidth && img.currentSrc.endsWith(suffix);
+    }, suffix);
+  const fixture = (url) =>
+    fileURLToPath(new URL('..' + url.slice(url.indexOf('/media/')), import.meta.url));
+  let release;
+  const delayed = new Promise((resolve) => {
+    release = resolve;
+  });
+  await p.route(first, async (route) => {
+    await delayed;
+    await route.fulfill({ path: fixture(first), contentType: 'image/webp' });
+  });
+  await p.route(second, (route) => route.fulfill({ path: fixture(second), contentType: 'image/webp' }));
+  const started = p.waitForRequest(first);
+  await p.click('#piece-6218');
+  await started;
+  await viewerShows('/6218-1920.webp');
+  await p.keyboard.press('ArrowRight');
+  await viewerShows(second);
+  release();
+  await p.click('.zoom-in');
+  await p.click('.zoom-out');
+  await viewerShows(second);
+  await p.keyboard.press('ArrowLeft');
+  await viewerShows(first);
+  assert.deepEqual(
+    await p.locator('dialog img').evaluate((img) => [img.naturalWidth, img.naturalHeight]),
+    [4000, 6000],
+  );
+  await p.click('dialog .close');
+  await p.waitForSelector('dialog', { state: 'detached' });
+  // Use a fresh frame so Chrome cannot reuse the previously decoded original.
+  const third = await original(6417);
+  await p.route(third, (route) => route.abort());
+  const failed = p.waitForEvent('requestfailed', (request) => request.url() === third);
+  await p.click('#piece-6417');
+  await failed;
+  await viewerShows('/6417-1920.webp');
+  console.log('Full resolution on open, fast navigation, zoom and offline fallback OK');
   assert.deepEqual(errors, []);
   console.log(paths.length, 'albums, direct links and retry OK');
 } finally {

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 
 const scales = [1, 1.5, 2, 3, 4];
 const clamp = (value, limit) => Math.max(-limit, Math.min(value, limit));
@@ -8,30 +8,47 @@ function Print({ photo, level, step }) {
   const image = useRef(null);
   const pan = useRef({ x: 0, y: 0 });
   const drag = useRef(null);
-  const [pinch, setPinch] = useState(false);
   const [source, setSource] = useState(() => {
     const thumb = document.getElementById(photo.id).querySelector('img');
-    return thumb.naturalWidth ? thumb.currentSrc : photo.view || photo.href;
+    return thumb.naturalWidth ? thumb.currentSrc : photo.view || photo.img.src;
   });
-  const full = level > 0 || pinch;
-  // Leave the thumbnail in place until the larger file is decoded, even on slow connections.
-  useEffect(() => {
+  // Print is keyed by frame. Start the largest file on open, independently of zoom.
+  useLayoutEffect(() => {
+    const initial = image.current.src;
+    const maximum = new URL(photo.href, document.baseURI).href;
+    if (initial === maximum) return;
+
     let active = true;
-    const next = new Image();
-    next.src = full ? photo.href : photo.view || photo.href;
-    if (next.src !== source)
-      next
-        .decode()
-        .then(() => {
-          if (active) setSource(next.src);
-        })
-        .catch(() => {
-          /* Keep the last usable resolution. */
-        });
+    let best = 0;
+    const pending = new Set();
+    async function load(url, quality) {
+      const next = new Image();
+      pending.add(next);
+      next.fetchPriority = quality === 2 ? 'high' : 'auto';
+      next.src = url;
+      try {
+        await next.decode();
+        if (active && quality > best) {
+          best = quality;
+          setSource(next.src);
+        }
+      } catch {
+        // Keep the current resolution if a download fails or the visitor moves on.
+      } finally {
+        pending.delete(next);
+      }
+    }
+    load(maximum, 2);
+    // The local intermediate can arrive before the cloud file, never replace it.
+    if (photo.view) {
+      const intermediate = new URL(photo.view, document.baseURI).href;
+      if (intermediate !== initial && intermediate !== maximum) load(intermediate, 1);
+    }
     return () => {
       active = false;
+      for (const request of pending) request.removeAttribute('src');
     };
-  }, [photo, full]);
+  }, [photo]);
   function position() {
     const box = viewport.current,
       img = image.current;
@@ -42,7 +59,6 @@ function Print({ photo, level, step }) {
     p.x = clamp(p.x, Math.max(0, (Math.min(w, h * aspect) * scale - w) / 2));
     p.y = clamp(p.y, Math.max(0, (Math.min(h, w / aspect) * scale - h) / 2));
     img.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px) scale(' + scale + ')';
-    setPinch(window.visualViewport?.scale > 1.05);
   }
   useLayoutEffect(() => {
     const p = pan.current,
