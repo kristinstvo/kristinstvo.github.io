@@ -41,7 +41,7 @@
   <link rel="stylesheet" href="/assets/nav.css?v=11">
   <link rel="stylesheet" href="/assets/photos.css?v=36">
   <script src="/assets/home.js?v=11" defer></script>
-  <script type="module" src="/assets/photos.js?v=35"></script>
+  <script type="module" src="/assets/photos.js?v=40"></script>
   <script type="module" src="/assets/camera-viewer.js?v=2"></script>
 </head>
 <body id="top">
@@ -166,10 +166,6 @@
         </div>
         <p>i’m also a&nbsp;ux writer and product designer. part of&nbsp;my job is helping people figure out what to&nbsp;do next. in&nbsp;your case, i’d suggest taking a&nbsp;look at&nbsp;<a href="#photos">my&nbsp;photos</a></p>
       </div>
-    </section>
-
-    <section id="photos" aria-label="my photos">
-      <a class="album-link" href="/photos/">my photos ↗</a>
     </section>
   </main>
 

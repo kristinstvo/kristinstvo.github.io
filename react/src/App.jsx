@@ -8,7 +8,7 @@ const markup = (html) => ({ __html: html });
 // Keep the camera, contact animation and album preview mounted across visits.
 const Home = memo(function Home() {
   useLayoutEffect(() => {
-    const modules = ['/assets/photos.js', '/assets/home.js', '/assets/camera-viewer.js'];
+    const modules = ['/assets/photos.js?v=40', '/assets/home.js', '/assets/camera-viewer.js'];
     for (const url of modules) import(url);
   }, []);
   return (
@@ -32,10 +32,10 @@ const Home = memo(function Home() {
                 </button>
               ))}
             </div>
-            <a className="preview" tabIndex={-1} aria-hidden="true" hidden>
-              <span id="album-soon">soon</span>
-            </a>
           </div>
+          <a className="preview" tabIndex={-1} aria-hidden="true" hidden>
+            <span id="album-soon">soon</span>
+          </a>
           {categories.map(({ id, rows }) => (
             <div className="albums" id={id} key={id} role="tabpanel" aria-labelledby={id + '-tab'}>
               {rows.map(({ props, name, count }) =>
@@ -62,9 +62,8 @@ const Home = memo(function Home() {
 function Album({ album }) {
   return (
     <div className="album-page">
-      <header className="on-paper on-photos" dangerouslySetInnerHTML={markup(album.header)} />
+      <header className="intro" dangerouslySetInnerHTML={markup(album.header)} />
       <main>
-        <div className="intro" dangerouslySetInnerHTML={markup(album.intro)} />
         <Gallery album={album} />
       </main>
       <footer dangerouslySetInnerHTML={markup(album.footer)} />
@@ -87,10 +86,7 @@ function applyRoute(path) {
   document.head.insertAdjacentHTML('beforeend', meta[path]);
 }
 
-function savePosition() {
-  const category = document
-    .querySelector('.album-tabs [aria-selected="true"]')
-    ?.getAttribute('aria-controls');
+function savePosition(category = document.querySelector('.albums:not([hidden])')?.id) {
   history.replaceState({ ...history.state, y: scrollY, category }, '');
 }
 
@@ -105,19 +101,28 @@ export function App({ initialPath }) {
     if (!route.initial) applyRoute(path);
     const restore = route.restore;
     if (!album) {
-      const category = restore?.category || new URLSearchParams(location.search).get('category');
-      if (categories.some((c) => c.id === category)) document.getElementById(category + '-tab')?.click();
+      const category = history.state?.category || new URLSearchParams(location.search).get('category');
+      if (categories.some((c) => c.id === category)) {
+        // On a fresh visit the tab listeners may still be loading.
+        if (document.querySelector('.album-tabs').hidden) {
+          for (const { id } of categories) document.getElementById(id).hidden = id !== category;
+        } else document.getElementById(category + '-tab').click();
+      }
     }
     const target = location.hash ? document.getElementById(location.hash.slice(1)) : null;
-    if (restore?.y != null) window.scrollTo(0, restore.y);
+    const photos = !album && albums[route.from] && document.getElementById('photos');
+    const row = photos && restore && photos.querySelector('.albums:not([hidden]) a[href="' + route.from + '"]');
+    if (photos) {
+      // The list may have been only partly visible, or moved after a resize.
+      const top = scrollY + photos.getBoundingClientRect().top;
+      window.scrollTo(0, Math.max(top, restore?.y ?? 0));
+      if (row) row.scrollIntoView({ block: 'nearest' });
+    } else if (restore?.y != null) window.scrollTo(0, restore.y);
     else if (target && !album) target.scrollIntoView();
     else if (!route.initial) window.scrollTo(0, 0);
     if (!route.initial && !album) window.dispatchEvent(new Event('resize'));
     if (!route.initial) {
-      const focus = album
-        ? document.querySelector('.album-page h1')
-        : (restore && document.querySelector('.albums:not([hidden]) a[href="' + route.from + '"]')) ||
-          target;
+      const focus = album ? document.querySelector('.album-page h1') : row || photos || target;
       if (focus && !focus.closest('[hidden]')) {
         if (focus.tabIndex < 0) focus.tabIndex = -1;
         focus.focus({ preventScroll: true });
@@ -166,11 +171,11 @@ export function App({ initialPath }) {
     if (url.origin !== location.origin || !Object.hasOwn(meta, next)) return;
     if (path === next && !album) return;
     event.preventDefault();
-    if (album && history.state?.fromList && a.matches('.back, footer a')) {
+    if (album && history.state?.fromList && a.matches('.back')) {
       history.back();
       return;
     }
-    savePosition();
+    savePosition(a.closest('.albums')?.id);
     if (url.href !== location.href)
       history.pushState({ fromList: !album && Boolean(albums[next]) }, '', url);
     setRoute({ path: next, from: path });

@@ -11,41 +11,18 @@
   <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="preload" href="/assets/overused-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/nav.css?v=11">
   <link rel="stylesheet" href="/assets/album.css?v=17">
   <script src="/assets/album.js?v=5" defer></script>
 </head>
 <body>
-  <header class="on-paper on-photos">
-    <a class="brand" href="/#top" aria-label="kristinstvo — home">
-      <svg aria-hidden="true" viewBox="0 0 100 96" fill="currentColor">
-        <path d="M50 0 62 36H100L69 59 81 95 50 73 19 95 31 59 0 36H38Z"/>
-      </svg>
-      <span class="brand-label" aria-hidden="true"><span>kristinstvo</span></span>
+  <header class="intro">
+    <a class="back" href="/photos/" aria-label="back to my photos">
+      <svg viewBox="0 0 32 24" aria-hidden="true"><path d="M30 12H2m10-10L2 12l10 10"/></svg>
     </a>
-    <nav aria-label="main">
-      <a href="/#about">
-        <svg aria-hidden="true"><use href="/assets/nav-icons.svg?v=2#about"/></svg>
-        <span>about</span>
-      </a>
-      <a href="/#photos" aria-current="true">
-        <svg aria-hidden="true"><use href="/assets/nav-icons.svg?v=2#photos"/></svg>
-        <span>my photos</span>
-      </a>
-      <a href="/#contact">
-        <svg aria-hidden="true"><use href="/assets/nav-icons.svg?v=2#contact"/></svg>
-        <span>contact</span>
-      </a>
-    </nav>
+    <h1>saint-petersburg</h1>
+    <p>19 photos on fujifilm x-t20<br>september 2025</p>
   </header>
   <main>
-    <div class="intro">
-      <a class="back" href="/#photos" aria-label="back to my photos">
-        <svg viewBox="0 0 32 24" aria-hidden="true"><path d="M30 12H2m10-10L2 12l10 10"/></svg>
-      </a>
-      <h1>saint-petersburg</h1>
-      <p>19 photos on fujifilm x-t20<br>september 2025</p>
-    </div>
     <section class="gallery" aria-label="saint-petersburg photographs">
       <div class="spread">
         <a id="piece-84412049" href="/media/8abdc95535db8d4fdff7f223.jpg">
@@ -174,7 +151,6 @@
     </section>
   </main>
   <footer>
-    <a href="/#photos">← my photos</a>
     <span>© kristina popova</span>
   </footer>
   <dialog aria-label="photo viewer">

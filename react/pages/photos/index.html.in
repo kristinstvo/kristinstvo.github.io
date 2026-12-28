@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="/assets/home.css?v=37">
   <link rel="stylesheet" href="/assets/nav.css?v=11">
   <link rel="stylesheet" href="/assets/photos.css?v=36">
-  <script type="module" src="/assets/photos.js?v=35"></script>
+  <script type="module" src="/assets/photos.js?v=40"></script>
 </head>
 <body>
   <header class="on-paper on-photos">
@@ -46,10 +46,10 @@
         <button id="places-tab" role="tab" aria-controls="places" aria-selected="true">places</button>
         <button id="people-tab" role="tab" aria-controls="people" aria-selected="false" tabindex="-1">people</button>
       </div>
-      <a class="preview" tabindex="-1" aria-hidden="true" hidden>
-        <span id="album-soon">soon</span>
-      </a>
     </div>
+    <a class="preview" tabindex="-1" aria-hidden="true" hidden>
+      <span id="album-soon">soon</span>
+    </a>
     <div class="albums" id="places" role="tabpanel" aria-labelledby="places-tab">
       <a href="/bali/" data-color="#bad57a" data-cover="/media/aa8fbda761b079dcda08e928.jpg">
         <span>bali</span><small>(57 photos)</small>

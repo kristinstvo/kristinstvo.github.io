@@ -19,22 +19,18 @@ body {
   --nav-space: max(var(--nav-clearance), min(10svh, 120px));
   --tabs-height: clamp(44px, 5.2svh, 62px);
   --top: calc(var(--nav-space) + var(--tabs-height) + 1.5svh);
-  /* Leave room for the preview at either end of the list viewport. */
+  --preview-gap: 3svh;
   --cover: min(31.25vw, calc((100dvh - var(--top)) * .36 - 3svh));
   --preview-size: min(var(--cover), var(--cover-limit, 100vw));
   --album-size: min(12vw, 17svh);
+  display: grid;
+  grid-template: var(--top) auto / minmax(0, 1fr);
   position: relative;
   z-index: 1;
   min-height: 100dvh;
   overflow: clip;
   font-family: "Overused Grotesk", Arial, sans-serif;
   background: var(--section-paper);
-}
-.album-link {
-  display: grid;
-  place-items: center;
-  min-height: 100dvh;
-  font-size: 8vw;
 }
 /* Keep the lime fill fixed while the star darkens independently of the page. */
 .photos-only .brand svg { filter: brightness(0); }
@@ -57,21 +53,22 @@ header.on-contact :is(nav, .brand) { color: white; }
   header.on-photos::after { transition: opacity .2s ease-out; }
   header.on-photos :is(nav, .brand) { transition: color .2s ease-out; }
 }
-/* Keep the tabs and desktop preview inside the album section. */
+/* The tabs stick across the section. The cover stays inside the album rows. */
+.albums, .preview { grid-area: 2 / 1; }
+#places:not([hidden]) + #people { grid-row: 3; }
 .photo-frame {
+  grid-area: 1 / 1 / -1 / -1;
   position: sticky;
   top: 0;
-  z-index: 1;
-  height: 100dvh;
-  margin-bottom: calc(var(--top) - 100dvh);
+  z-index: 2;
+  height: var(--top);
   pointer-events: none;
 }
 .photo-frame::before {
   content: "";
   position: absolute;
-  inset-inline: 0;
-  top: 0;
-  height: calc(var(--top) + var(--album-size) * .06);
+  inset: 0;
+  z-index: 1;
   background: var(--section-paper);
   pointer-events: auto;
 }
@@ -79,6 +76,7 @@ header.on-contact :is(nav, .brand) { color: white; }
   display: flex;
   gap: .45em;
   position: absolute;
+  z-index: 2;
   top: var(--nav-space);
   left: var(--gutter);
   pointer-events: auto;
@@ -116,13 +114,12 @@ header.on-contact :is(nav, .brand) { color: white; }
   letter-spacing: -.05em;
   transition: opacity .23s ease;
 }
-/* Reserve room for the cover without stretching the first album row. */
+/* Leave some space between the last album and the footer. */
+#places > :last-child { margin-bottom: .19em; }
 #photos:has(#people:not([hidden])) {
   min-height: 0;
-  --preview-clearance: 3svh;
 }
 #people {
-  min-height: calc(var(--preview-size) + 3svh);
   padding-bottom: 3svh;
 }
 /* Measure the same title widths on a direct visit to People. */
@@ -147,28 +144,20 @@ header.on-contact :is(nav, .brand) { color: white; }
 .albums > :focus-visible { outline: none; }
 .albums > :focus-visible span { text-decoration: underline; text-decoration-thickness: .045em; }
 .preview {
-  position: absolute;
+  position: sticky;
   container-type: inline-size;
-  pointer-events: auto;
+  top: calc(100dvh - var(--preview-size) - var(--preview-gap));
+  place-self: start end;
   z-index: 1;
-  bottom: calc(3svh + var(--footer-overlap, 0px));
-  right: var(--gutter);
-  width: min(var(--preview-size), 100dvh - var(--top) - var(--preview-clearance, 6svh) - var(--footer-overlap, 0px));
+  margin-right: var(--gutter);
+  margin-bottom: var(--preview-gap);
+  width: var(--preview-size);
   aspect-ratio: 1;
   overflow: hidden;
   border-radius: 6%;
   box-shadow: 0 1.6vw 3vw -1.3vw #17141d55;
   user-select: none;
   -webkit-user-drag: none;
-}
-.preview.upper {
-  bottom: 3svh;
-  transform: translateY(calc(var(--top) + 100% + 3svh - 100dvh));
-}
-@media (prefers-reduced-motion: no-preference) {
-  #photos:has(#places:not([hidden])) .preview {
-    transition: transform .28s cubic-bezier(.22,.72,.28,1);
-  }
 }
 .preview > * {
   position: absolute;
@@ -195,7 +184,6 @@ header.on-contact :is(nav, .brand) { color: white; }
 
 @media (max-width: 760px), (max-aspect-ratio: 1/1), (max-height: 510px) and (pointer: coarse) {
   .preview { display: none; }
-  #people { min-height: 0; }
   .albums { container-type: inline-size; }
   .albums > * {
     --album-size: min(16.4cqw, 12svh);

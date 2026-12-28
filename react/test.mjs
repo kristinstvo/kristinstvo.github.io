@@ -21,12 +21,66 @@ async function pageFor(width) {
   });
   return page;
 }
+
+async function checkPreview(page) {
+  const card = page.locator('.preview');
+  const last = page.locator('#places > :last-child');
+  const footer = page.locator('#contact');
+  const scroll = (y) =>
+    page.evaluate(async (y) => {
+      window.scrollTo(0, y);
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    }, y);
+  const { height } = page.viewportSize();
+  const base = await page.evaluate(() => scrollY);
+  const start = await card.boundingBox();
+  const row = await last.boundingBox();
+  const footerTop = (await footer.boundingBox()).y;
+  const release = base + footerTop - height;
+  assert(Math.abs(start.y + start.height - height * .97) < 1);
+  assert(footerTop - row.y - row.height > 12);
+  if (base > 0) {
+    // The cover enters beside Bali, then sticks before the tabs reach the top.
+    const first = page.locator('#places > :first-child');
+    const enter = base + (await first.boundingBox()).y - start.y;
+    await scroll(enter - 40);
+    assert(Math.abs((await card.boundingBox()).y - (await first.boundingBox()).y) < 1);
+    await scroll(enter + 40);
+    assert.deepEqual(await card.boundingBox(), start);
+  }
+  await scroll((base + release) / 2);
+  assert.deepEqual(await card.boundingBox(), start);
+  await scroll(release - 2);
+  assert.deepEqual(await card.boundingBox(), start);
+  assert(await last.evaluate((el) => el.classList.contains('selected')));
+  assert.equal(await card.getAttribute('href'), null);
+  assert(await card.locator('#album-soon.selected').isVisible());
+  await scroll(release + 100);
+  assert(Math.abs((await footer.boundingBox()).y - height + 100) < 1);
+  assert(Math.abs((await card.boundingBox()).y - start.y + 100) < 1);
+  assert(Math.abs((await last.boundingBox()).y - row.y + release + 100 - base) < 1);
+  await scroll(base);
+  assert.deepEqual(await card.boundingBox(), start);
+  assert.equal(await card.evaluate((el) => el.pathname), '/bali/');
+  await page.click('#people-tab');
+  assert((await footer.boundingBox()).y < height);
+  await page.click('#people button');
+  assert(await card.locator('#album-soon.selected').isVisible());
+  assert.equal(await card.getAttribute('href'), null);
+  await page.click('#places-tab');
+}
+
 try {
   for (const width of [390, 1440]) {
     const p = await pageFor(width);
     await p.goto('/#photos');
     await p.waitForSelector('#places .selected');
+    assert.deepEqual(await p.locator('#places button').allTextContents(), [
+      'seoul', 'hong kong', 'sri lanka', 'dubai', 'erevan', 'tokyo', 'tbilisi',
+    ]);
+    assert.deepEqual(await p.locator('#people button').allTextContents(), ['kostya']);
     const position = () => p.evaluate(() => [performance.timeOrigin, scrollY]);
+    if (width === 1440) await checkPreview(p);
     const before = await position();
     let allow;
     const gate = new Promise((r) => {
@@ -50,6 +104,15 @@ try {
     await p.waitForSelector('.gallery picture[data-status="ready"]');
     await p.unroute('**/media/**', hold);
     assert.deepEqual(await geometry(), grid);
+    assert.equal(await p.locator('nav:visible, .brand:visible').count(), 0);
+    const header = p.locator('.album-page header');
+    const start = await header.boundingBox();
+    assert.equal(start.y, 0);
+    await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    assert((await position())[1] > 0);
+    assert.deepEqual(await header.boundingBox(), start);
+    assert.equal((await p.locator('.album-page footer span').boundingBox()).x, start.x);
+    await p.evaluate(() => window.scrollTo(0, 0));
     await p
       .locator('.gallery a')
       .first()
@@ -74,12 +137,41 @@ try {
     await p.click('.back');
     await p.waitForSelector('#people:visible');
     assert.equal((await position())[0], before[0]);
+    await p.click('#people a');
+    await p.waitForSelector('.gallery');
+    await p.reload();
+    await p.click('.back');
+    await p.waitForSelector('#people .selected');
+    assert(await p.locator('#places').isHidden());
+
+    // Enter an album before the list reaches the top, then change viewport height.
+    await p.click('#places-tab');
+    await p.evaluate(() => window.scrollBy(0, -250));
+    assert((await p.locator('#photos').boundingBox()).y > 200);
+    await p.click('#places a[href="/bali/"]');
+    await p.waitForSelector('.gallery');
+    await p.setViewportSize({ width, height: 1040 });
+    await p.goBack();
+    await p.waitForSelector('#places:visible');
+    assert(Math.abs((await p.locator('#photos').boundingBox()).y) <= 1);
+    assert.equal(await p.locator('#photos .album-link').count(), 0);
+    await p.click('header a[href="#contact"]');
+    await p.waitForSelector('header.on-contact');
+    // The light About background must not cover the dark footer photo.
+    const nav = p.locator('header nav');
+    assert.equal(await nav.evaluate((el) => getComputedStyle(el).color), 'rgb(255, 255, 255)');
+    assert.equal(await p.locator('header').evaluate((el) => getComputedStyle(el, '::before').opacity), '0');
+    await p.click('header a[href="#photos"]');
+    await p.waitForSelector('header.on-photos:not(.on-contact)');
+    assert.equal(await nav.evaluate((el) => getComputedStyle(el).color), 'rgb(16, 16, 16)');
     await p.close();
     console.log(width, 'stable layout, SPA, viewer, back/forward, categories OK');
   }
   const p = await pageFor(1280);
   await p.goto('/photos/');
   await p.waitForSelector('#places .selected');
+  await p.evaluate(() => document.fonts.ready);
+  await checkPreview(p);
   const paths = await p.locator('.albums a').evaluateAll((links) => links.map((link) => link.pathname));
   await p.click('header nav a[href="#about"]');
   await p.waitForSelector('#about:visible');
@@ -87,6 +179,10 @@ try {
   for (const path of paths) {
     await p.goto(path);
     await p.waitForSelector('picture[data-status="ready"]');
+    assert.equal(await p.locator('header nav').count(), 0);
+    assert(await p.locator('header.intro h1').isVisible());
+    assert.equal((await p.locator('.album-page footer').innerText()).trim(), '© kristina popova');
+    assert.equal(await p.locator('.album-page footer a').count(), 0);
     assert.equal(
       await p.locator('link[rel=canonical]').getAttribute('href'),
       'https://kristinstvo.com' + path,
@@ -104,6 +200,7 @@ try {
   assert.equal(new URL(p.url()).hash, '');
   await p.click('.back');
   await p.waitForSelector('#places .selected');
+  assert.equal(new URL(p.url()).pathname, '/photos/');
   await p.route('**/media/bangkok-hq/5744-*', (r) => r.abort());
   await p.click('#places a[href="/bangkok/"]');
   await p.waitForSelector('#piece-5744 picture[data-status="failed"]');
@@ -160,6 +257,22 @@ try {
   await p.click('#piece-6417');
   await failed;
   await viewerShows('/6417-1920.webp');
+  // A direct album should return to the correct list even before its controls load.
+  let resumeTabs;
+  const tabsReady = new Promise((resolve) => {
+    resumeTabs = resolve;
+  });
+  await p.route('**/assets/photos.js*', async (route) => {
+    await tabsReady;
+    await route.continue();
+  });
+  await p.goto('/album/');
+  await p.click('.back');
+  await p.waitForSelector('#people a:visible');
+  assert(await p.locator('#places').isHidden());
+  assert.equal((await p.locator('#photos').boundingBox()).y, 0);
+  resumeTabs();
+  await p.waitForSelector('#people .selected');
   console.log('Full resolution on open, fast navigation, zoom and offline fallback OK');
   assert.deepEqual(errors, []);
   console.log(paths.length, 'albums, direct links and retry OK');

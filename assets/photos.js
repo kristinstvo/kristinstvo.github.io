@@ -2,7 +2,6 @@ import './contact.js?v=6';
 
 const page = document.querySelector('#photos');
 const header = document.querySelector('header');
-const fallback = page.querySelector('.album-link');
 const navLink = header.querySelector('[href="#photos"]');
 const contactLink = header.querySelector('[href="#contact"]');
 
@@ -21,25 +20,11 @@ function sectionMix(top, distance = innerHeight) {
   return smoothstep(1 - top / distance);
 }
 
-// Both routes use the same album markup. Leave the direct link if it cannot load.
-async function loadAlbums() {
-  const response = await fetch(fallback.href, {cache: 'no-cache'});
-  if (!response.ok) throw new Error('Album list unavailable');
-  const source = new DOMParser().parseFromString(await response.text(), 'text/html');
-  const content = source.querySelector('#photos');
-  if (!content?.querySelector('.albums')) throw new Error('Missing albums');
-  return content;
-}
-
-const albumSource = fallback ? await loadAlbums().catch(error => console.warn(error)) : page;
-if (albumSource) {
-  // A direct #contact visit can reach the footer before the album list arrives.
-  const contact = document.querySelector('#contact:target');
-  const keepContact = contact && Math.abs(contact.getBoundingClientRect().top) < 1;
-  if (fallback) page.replaceChildren(...albumSource.children);
-  setupAlbums();
-  if (keepContact) contact.scrollIntoView();
-}
+// Hiding inactive rows can move the footer on a direct #contact visit.
+const contact = document.querySelector('#contact:target');
+const keepContact = contact && Math.abs(contact.getBoundingClientRect().top) < 1;
+setupAlbums();
+if (keepContact) contact.scrollIntoView();
 
 function setupAlbums() {
   const onHome = Boolean(document.getElementById('about'));
@@ -48,6 +33,7 @@ function setupAlbums() {
   const tablist = page.querySelector('.album-tabs');
   const tabs = Array.from(tablist.children);
   const places = page.querySelector('#places');
+  const frame = page.querySelector('.photo-frame');
   const preview = page.querySelector('.preview');
   const soon = preview.querySelector('#album-soon');
   let list;
@@ -110,7 +96,7 @@ function setupAlbums() {
     }
     pointerY = undefined;
     select(list.firstElementChild);
-    if (!tablist.hidden) onScroll();
+    if (!tablist.hidden) layoutPreview();
   }
 
   tabs.forEach((tab, index) => {
@@ -128,7 +114,7 @@ function setupAlbums() {
       tabs[next].focus({preventScroll: true});
     });
   });
-  const category = new URLSearchParams(location.search).get('category');
+  const category = history.state?.category || new URLSearchParams(location.search).get('category');
   preview.hidden = false;
   prepareCovers();
   showCategory(tabs.find(tab => tab.getAttribute('aria-controls') === category) ?? tabs[0]);
@@ -138,7 +124,6 @@ function setupAlbums() {
   function layoutPreview() {
     if (!page.getClientRects().length) return;
     page.style.removeProperty('--cover-limit');
-    preview.style.removeProperty('--footer-overlap');
     if (preview.offsetWidth) {
       if (places.hidden) places.classList.add('measuring');
       const {left, right} = preview.getBoundingClientRect();
@@ -152,14 +137,6 @@ function setupAlbums() {
       if (edge > left) page.style.setProperty('--cover-limit', Math.floor(right - edge) + 'px');
     }
     onScroll();
-  }
-
-  function placePreview(section, atPhotos) {
-    // The frame follows the section until it reaches the top of the viewport.
-    const overlap = Math.max(0, innerHeight + Math.max(0, section.top) - section.bottom);
-    preview.style.setProperty('--footer-overlap', overlap + 'px');
-    // Slide down as soon as the tabs stick, even if scrolling stops there.
-    preview.classList.toggle('upper', list !== places || !atPhotos);
   }
 
   function onScroll() {
@@ -182,7 +159,6 @@ function setupAlbums() {
 
     // Restoring #photos can leave a few pixels above the section after layout.
     const atPhotos = section.top <= 8;
-    if (covers.size) placePreview(section, atPhotos);
 
     if (onHome) {
       const sectionTop = section.top;
@@ -195,7 +171,7 @@ function setupAlbums() {
         return;
       }
     }
-    const top = list.offsetTop;
+    const top = frame.offsetHeight;
     const albums = list.children;
     const focused = list.querySelector(':focus-visible');
     if (focused && pointerY === undefined) {
@@ -205,8 +181,14 @@ function setupAlbums() {
         return;
       }
     }
-    // A name can wrap, so each row has its own height.
-    const y = pointerY ?? top + list.firstElementChild.offsetHeight / 2;
+    // Reach the last cover as the footer enters, without pausing the list.
+    const distance = section.height - innerHeight;
+    const progress = preview.offsetWidth && distance > 0
+      ? Math.max(0, Math.min(1, -section.top / distance))
+      : 0;
+    const start = top + list.firstElementChild.offsetHeight / 2;
+    const end = innerHeight - list.lastElementChild.offsetHeight / 2;
+    const y = pointerY ?? (start + (end - start) * progress);
     const row = Array.from(albums).find(album => album.getBoundingClientRect().bottom > y);
     select(row ?? list.lastElementChild);
   }

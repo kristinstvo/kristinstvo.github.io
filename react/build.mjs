@@ -156,7 +156,6 @@ for (const {
     throw Error('Check ' + href);
   albums[href] = {
     header: serialize(find(body, 'header')),
-    intro: serialize(find(main, 'div')),
     footer: serialize(find(body, 'footer')),
     label: attrs(section)['aria-label'],
     groups,
@@ -169,10 +168,7 @@ const data = {
   categories,
   home: {
     header: serializeOuter(find(home.body, 'svg')) + serializeOuter(find(home.body, 'header')),
-    sections: children(home.main)
-      .filter((n) => attrs(n).id !== 'photos')
-      .map(serializeOuter)
-      .join(''),
+    sections: children(home.main).map(serializeOuter).join(''),
     footer: serialize(find(home.body, 'footer')),
   },
 };
@@ -216,20 +212,22 @@ const serverFile = resolve('dist/render.mjs');
 writeFileSync(serverFile, server.outputFiles[0].contents);
 const { render } = await import(serverFile);
 rmSync(serverFile);
-const styles = [];
-for (const [name, paths] of Object.entries({
-  home: ['home', 'photos'],
-  album: ['album'],
-  shared: ['nav'],
-})) {
-  let css = paths
+function stylesheets(...paths) {
+  return paths
     .map((p) =>
       read('assets/' + p + '.css')
         .replaceAll('url("', 'url("/assets/')
         .replaceAll('/assets/data:', 'data:'),
     )
     .join('\n');
-  if (name === 'shared') css += readFileSync('src/app.css', 'utf8');
+}
+const styles = [];
+for (const [name, css] of Object.entries({
+  // Photos and Contact override the base navigation colors and gradients.
+  home: stylesheets('home', 'nav', 'photos'),
+  album: stylesheets('album'),
+  shared: readFileSync('src/app.css', 'utf8'),
+})) {
   styles.push([name, (await transform(css, { loader: 'css', minify: true })).code]);
 }
 const pages = new Set();
