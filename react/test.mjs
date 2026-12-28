@@ -191,7 +191,29 @@ try {
       await p.locator('.gallery a').count(),
       Number((await p.locator('.intro p').textContent()).match(/\d+/)[0]),
     );
-    assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await p.evaluate(() => document.fonts.ready);
+    for (const width of [320, 390, 1280]) {
+      await p.setViewportSize({ width, height: 900 });
+      const fits = await p.locator('header.intro').evaluate((header) => {
+        const title = document.createRange();
+        title.selectNodeContents(header.querySelector('h1'));
+        const caption = header.querySelector('p');
+        const details = caption.getBoundingClientRect();
+        const arrow = header.querySelector('.back svg').getBoundingClientRect();
+        const centerY = (rect) => rect.top + rect.height / 2;
+        const gallery = document.querySelector('.gallery').getBoundingClientRect();
+        return (
+          title.getClientRects().length === 1 &&
+          title.getBoundingClientRect().right < details.left &&
+          getComputedStyle(caption).textAlign === 'right' &&
+          Math.abs(centerY(details) - centerY(arrow)) < 1 &&
+          details.bottom < gallery.top &&
+          Math.abs(details.right - gallery.right) < 1 &&
+          document.documentElement.scrollWidth <= innerWidth
+        );
+      });
+      assert(fits, path + ' header at ' + width);
+    }
   }
   await p.goto('/bangkok/#piece-5744');
   await p.waitForSelector('dialog[open]');
