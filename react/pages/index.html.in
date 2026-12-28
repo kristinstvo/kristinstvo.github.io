@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#242519">
+  <title>the world through my eyes — kristina popova</title>
+  <meta name="description" content="a visual diary of the small, beautiful, sometimes peculiar things I find while wandering around the world">
+  <link rel="canonical" href="https://kristinstvo.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="kristinstvo">
+  <meta property="og:url" content="https://kristinstvo.com/">
+  <meta property="og:title" content="the world through my eyes — kristina popova">
+  <meta property="og:description" content="a visual diary of the small, beautiful, sometimes peculiar things I find while wandering around the world">
+  <meta property="og:image" content="https://kristinstvo.com/media/kristina-popova-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Black-and-white portrait of Kristina Popova in a field with her name in green">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="https://kristinstvo.com/favicon.svg" type="image/svg+xml" sizes="any">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "url": "https://kristinstvo.com/",
+      "name": "kristinstvo",
+      "alternateName": "кристинство",
+      "creator": {
+        "@type": "Person",
+        "name": "Kristina Popova",
+        "alternateName": ["Кристина Попова", "kristinstvo", "кристинство"]
+      }
+    }
+  </script>
+  <link rel="preload" as="image" type="image/avif" fetchpriority="high"
+    imagesrcset="/media/kristina-field-1440.avif 1440w, /media/kristina-field-1920.avif 1920w, /media/kristina-field.avif 2700w"
+    imagesizes="(max-aspect-ratio: 3/2) 150vh, 100vw">
+  <link rel="preload" href="/assets/overused-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/home.css?v=37">
+  <link rel="stylesheet" href="/assets/nav.css?v=11">
+  <link rel="stylesheet" href="/assets/photos.css?v=36">
+  <script src="/assets/home.js?v=11" defer></script>
+  <script type="module" src="/assets/photos.js?v=35"></script>
+  <script type="module" src="/assets/camera-viewer.js?v=2"></script>
+</head>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></symbol>
+  </svg>
+  <header>
+    <a class="brand" href="#top" aria-label="kristinstvo — home">
+      <svg aria-hidden="true" viewBox="0 0 100 96" fill="currentColor">
+        <path d="M50 0 62 36H100L69 59 81 95 50 73 19 95 31 59 0 36H38Z"/>
+      </svg>
+      <span class="brand-label" aria-hidden="true"><span>kristinstvo</span></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#about">
+        <svg aria-hidden="true"><use href="/assets/nav-icons.svg?v=2#about"/></svg>
+        <span>about</span>
+      </a>
+      <a href="#photos">
+        <svg aria-hidden="true"><use href="/assets/nav-icons.svg?v=2#photos"/></svg>
+        <span>my photos</span>
+      </a>
+      <a href="#contact">
+        <svg aria-hidden="true"><use href="/assets/nav-icons.svg?v=2#contact"/></svg>
+        <span>contact</span>
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="intro">
+      <picture class="hero">
+        <source type="image/avif"
+          srcset="/media/kristina-field-1440.avif 1440w, /media/kristina-field-1920.avif 1920w, /media/kristina-field.avif 2700w"
+          sizes="(max-aspect-ratio: 3/2) 150vh, 100vw">
+        <img class="hero-photo" alt="" fetchpriority="high" width="2700" height="1800"
+          src="/media/kristina-field.jpg"
+          srcset="/media/kristina-field-1440.jpg 1440w, /media/kristina-field.jpg 2700w"
+          sizes="(max-aspect-ratio: 3/2) 150vh, 100vw">
+      </picture>
+      <h1><span>kristina</span> <span>popova</span></h1>
+      <p>photographer, <span class="ux-role">ux writer <span class="role-pair"><span class="and-anchor">and<svg
+            class="portfolio-note" viewBox="0 0 540 112" fill="none" stroke="currentColor"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path class="note-arrow wide-arrow" pathLength="1" stroke-width="2.6"
+              d="M0 56 C40 99 153 88 221 64"/>
+            <path class="note-tip wide-arrow" pathLength="1" stroke-width="2.6"
+              d="M193 59 Q208 64 221 64 Q211 72 205 85"/>
+            <path class="note-arrow compact-arrow" pathLength="1" stroke-width="4"
+              d="M0 56 C-9 117 34 171 110 160"/>
+            <path class="note-tip compact-arrow" pathLength="1" stroke-width="4"
+              d="M88 148 Q96 157 110 160 Q102 172 99 187"/>
+            <g transform="translate(240 0) rotate(-6 120 54)" stroke-width="3.1">
+              <path pathLength="1" style="--stroke: 0" d="M8 36 Q6 49 -3 78 C1 55 12 28 21 35 S14 61 7 54 L31 43"/>
+              <path pathLength="1" style="--stroke: 1" d="M42 36 C37 28 26 40 28 50 S44 51 44 39 C43 30 33 35 40 39 Q47 43 54 35 L49 53 Q59 27 66 34 Q69 42 78 37"/>
+              <path pathLength="1" style="--stroke: 2" d="M87 16 C82 25 69 56 78 55 Q83 56 96 40 M69 33 L98 29"/>
+              <path pathLength="1" style="--stroke: 3" d="M121 17 C130 -5 108 1 99 39 S82 87 79 74 Q77 65 101 46 M92 36 Q103 35 121 31"/>
+              <path pathLength="1" style="--stroke: 4" d="M130 37 C122 26 110 55 121 54 C134 56 139 28 128 35 Q124 44 142 38"/>
+              <path pathLength="1" style="--stroke: 5" d="M138 47 Q165 14 154 9 C147 6 132 55 143 54 Q148 54 159 40 Q151 66 173 45 M164 27 l1 -2"/>
+              <path pathLength="1" style="--stroke: 6" d="M186 37 C178 30 166 51 175 56 C186 61 195 33 184 35 Q177 42 199 39"/>
+              <path pathLength="1" style="--stroke: 7" d="M229 35 C231 28 211 34 214 40 S227 48 220 54 Q213 59 207 54 L236 43"/>
+              <path pathLength="1" style="--stroke: 8" d="M247 37 C239 30 228 53 238 55 C248 57 255 33 246 35 Q237 42 258 39 M270 38 C261 29 249 54 260 56 C271 56 276 33 267 35 Q260 43 281 37 L277 54 C301 16 286 56 297 54 Q302 54 310 45" transform="translate(46 0) scale(.8 1)"/>
+            </g>
+          </svg></span> designer</span><svg class="role-circle" viewBox="0 0 960 160"
+            preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="6"
+            stroke-linecap="round" aria-hidden="true">
+            <path pathLength="1" d="M478 -4 C400 15 6 -5 1 81
+              C-3 157 178 152 463 152 C756 152 965 154 959 79
+              C951 -3 356 27 248 -7"/>
+          </svg></span><span class="note-description"> — portfolio soon</span></p>
+    </div>
+
+    <section id="pictures" aria-label="Photography">
+      <!-- Raysonho, CC0 https://commons.wikimedia.org/wiki/File:BlueSkyWhiteClouds22.jpg -->
+      <img class="sky" loading="lazy" src="/media/sky-1600.webp" alt=""
+        srcset="/media/sky-1600.webp 1600w, /media/sky-3200.webp 3200w"
+        sizes="(max-aspect-ratio: 3/2) 151vh, 100vw">
+      <div class="stack-base" aria-hidden="true">
+        <img loading="lazy" src="/media/18e6ec05d9f03b24d3471d14.jpg" alt="">
+        <img loading="lazy" src="/media/cdf1ea3e7320c4298c3bf194.jpg" alt="">
+        <img loading="lazy" src="/media/5058af62b1ba5fe0e5568071.jpg" alt="">
+      </div>
+      <div class="photo-story">
+        <span class="photo-line"><span>i take</span> <span>a lot</span></span>
+        <span class="photo-stack" aria-hidden="true">
+          <img class="shown" loading="lazy" src="/media/a3f8d47b6bd6d27acab4e6f7.jpg" alt="">
+          <img data-src="/media/74a7bcd3762f27f2fed0ad0e.jpg" alt="">
+          <img data-src="/media/89df83d3a1def291f21534bc.jpg" alt="">
+          <img data-src="/media/6f02c5a5b595f86b2a3367e2.jpg" alt="">
+          <img data-src="/media/1f1d9417a04bcf0181a5b4d3.jpg" alt="">
+          <img data-src="/media/6fc6a5b3cc36a825df1143e8.jpg" alt="">
+          <img data-src="/media/e476ec94183430733258aca5.jpg" alt="">
+          <img data-src="/media/bda2860e04638922add3925d.jpg" alt="">
+          <img data-src="/media/cd3b09baea1be38ed01cff37.jpg" alt="">
+          <img data-src="/media/ea1591ffe6d9a3db51c4ec9a.jpg" alt="">
+          <img data-src="/media/66d3a5518331e3f74acd5770.jpg" alt="">
+          <img data-src="/media/06ded26fbf50d32b47bc1904.jpg" alt="">
+          <img data-src="/media/bb38d69a9c5c69c8dfa28c20.jpg" alt="">
+          <img data-src="/media/d13b13d7caba2790e9738d0e.jpg" alt="">
+          <img data-src="/media/4422039cf8d951b8a58d8175.jpg" alt="">
+          <img data-src="/media/0fae5f18a8977b4de7e63267.jpg" alt="">
+          <img data-src="/media/606c0ec9c006c738fa93a401.jpg" alt="">
+          <img data-src="/media/f47f34924b7165df22baaa49.jpg" alt="">
+          <img data-src="/media/42b962448b2740feb7c17af4.jpg" alt="">
+          <img data-src="/media/706f0b689010c54d3eaec61b.jpg" alt="">
+        </span>
+        <span class="photo-line"><span>of</span> <span>pictures</span></span>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="about-title">
+      <h2 id="about-title">about</h2>
+      <div class="about-page">
+        <p>hi! i’m kristina, a&nbsp;photographer with&nbsp;a&nbsp;soft spot for&nbsp;everyday things. a&nbsp;yellow truck in&nbsp;china, the&nbsp;lights of&nbsp;a&nbsp;carousel in&nbsp;moscow, a&nbsp;white flower on&nbsp;the&nbsp;coast of&nbsp;bali. sometimes it takes one tiny detail to&nbsp;bring back an&nbsp;entire trip</p>
+        <div class="about-media">
+          <picture class="about-portrait">
+            <source type="image/avif" srcset="/media/kristina-field-1440.avif">
+            <img loading="lazy" src="/media/kristina-field-1440.jpg" alt="Kristina in a field">
+          </picture>
+          <canvas class="camera-viewer" tabindex="0" role="img"
+            aria-label="Fujifilm X-T20. Drag or use the arrow keys to rotate. Space pauses or resumes rotation."></canvas>
+        </div>
+        <p>i’m also a&nbsp;ux writer and product designer. part of&nbsp;my job is helping people figure out what to&nbsp;do next. in&nbsp;your case, i’d suggest taking a&nbsp;look at&nbsp;<a href="#photos">my&nbsp;photos</a></p>
+      </div>
+    </section>
+
+    <section id="photos" aria-label="my photos">
+      <a class="album-link" href="/photos/">my photos ↗</a>
+    </section>
+  </main>
+
+  <footer class="contact" id="contact">
+    <img class="contact-photo" loading="lazy" alt="" src="/media/footer-houses.jpg"
+      srcset="/media/footer-houses-1440.jpg 1440w, /media/footer-houses.jpg 2700w"
+      sizes="100vw">
+    <p><span>© 2026 kristina popova</span> <span>protected by copyright</span></p>
+    <div class="contact-links">
+      <a href="https://t.me/kristinstvoo" target="_blank" rel="noopener noreferrer">telegram</a>
+      <a href="https://wa.me/79500268646" target="_blank" rel="noopener noreferrer">whatsapp</a>
+      <a href="https://www.linkedin.com/in/kristinstvo/" target="_blank" rel="noopener noreferrer">linkedin</a>
+    </div>
+    <svg class="wordmark" viewBox="14 -156 967 161" preserveAspectRatio="none" role="img" aria-label="kristinstvo">
+      <text>kristinstvo</text>
+    </svg>
+  </footer>
+
+  <template id="projects-preview">
+    <section id="projects" aria-labelledby="projects-title">
+      <div class="section-head">
+        <h2 id="projects-title">Selected projects<sup>02</sup></h2>
+        <p>Concept projects</p>
+        <div class="views" role="group" aria-label="Project layout">
+          <button aria-label="Grid" aria-pressed="true" data-view="grid">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M2 2h9v9H2zm11 0h9v9h-9zM2 13h9v9H2zm11 0h9v9h-9z"/></svg>
+          </button>
+          <button aria-label="List" aria-pressed="false" data-view="list">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="projects" data-view="grid">
+        <button class="project" aria-controls="roam" aria-haspopup="dialog">
+          <span class="cover roam" aria-hidden="true">
+            <span class="phone explore">
+              <span class="status">9:41</span>
+              <b>roam✳</b>
+              <strong>Where to?</strong>
+              <span class="search">⌕　 Search places</span>
+              <span class="filters"><b>All</b>　 Nature　　 Mountains　　 Food</span>
+              <span class="destination"><img src="/media/4b010a75009197f56c721a91.jpg" alt=""><b>Bali</b>Indonesia</span>
+              <span class="destination"><img src="/media/1ac820823e6a148a35a1a138.jpg" alt=""><b>Kintamani</b>Indonesia</span>
+            </span>
+            <span class="phone route">
+              <span class="status">9:41</span>
+              <span class="destination"><img src="/media/cbfd64e8395412cd747ad09f.jpg" alt=""><b>Kintamani</b>Bali, Indonesia</span>
+              <span class="itinerary">
+                <b>Walking　　 6 hrs　　 12 km</b>
+                <strong>About this route</strong>
+                Start at Lake Batur at sunrise and walk up to the viewpoints.
+                <b>Start route　 →</b>
+              </span>
+            </span>
+          </span>
+          <span class="caption"><strong>Roam — travel routes</strong><small>Product design · iOS</small></span>
+          <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+        </button>
+
+        <button class="project" aria-controls="forma" aria-haspopup="dialog">
+          <span class="cover forma" aria-hidden="true">
+            <span class="gallery">
+              <span class="gallery-menu"><b>✳</b> Exhibitions　　　 Collection　　　 About <span>Tickets ↗</span></span>
+              <span class="gallery-title">Forma</span>
+              <img src="/media/89df83d3a1def291f21534bc.jpg" alt="">
+              <span class="sticker">New<br>show<br>↗</span>
+            </span>
+          </span>
+          <span class="caption"><strong>Forma — gallery website</strong><small>Web design · Art direction</small></span>
+          <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <dialog id="roam" aria-labelledby="roam-title">
+      <form method="dialog"><button aria-label="Close">×</button></form>
+      <h2 id="roam-title">Roam</h2>
+      <p>A concept for a travel app. Pick a destination, check the walking distance and duration, then open the route. This one takes you through Kintamani, Bali.</p>
+      <a href="/bali/">Photos from Bali ↗</a>
+    </dialog>
+    <dialog id="forma" aria-labelledby="forma-title">
+      <form method="dialog"><button aria-label="Close">×</button></form>
+      <h2 id="forma-title">Forma</h2>
+      <p>A gallery website concept. The homepage doubles as an exhibition poster and lets visitors explore the collection or book tickets.</p>
+      <a href="/saint-petersburg/">Photos from St. Petersburg ↗</a>
+    </dialog>
+  </template>
+</body>
+</html>

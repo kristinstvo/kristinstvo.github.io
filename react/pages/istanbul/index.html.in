@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>kristinstvo — istanbul</title>
+  <meta name="description" content="istanbul · 64 photos on fujifilm x-t20 by kristina popova, november – december 2026.">
+  <link rel="canonical" href="https://kristinstvo.com/istanbul/">
+  <meta property="og:title" content="istanbul — kristina popova">
+  <meta property="og:image" content="https://kristinstvo.com/media/istanbul-cover.jpg">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="preload" href="/assets/overused-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/nav.css?v=11">
+  <link rel="stylesheet" href="/assets/album.css?v=17">
+  <script src="/assets/album.js?v=5" defer></script>
+</head>
+<body>
+  <header class="on-paper on-photos">
+    <a class="brand" href="/#top" aria-label="kristinstvo — home">
+      <svg aria-hidden="true" viewBox="0 0 100 96" fill="currentColor">
+        <path d="M50 0 62 36H100L69 59 81 95 50 73 19 95 31 59 0 36H38Z"/>
+      </svg>
+      <span class="brand-label" aria-hidden="true"><span>kristinstvo</span></span>
+    </a>
+    <nav aria-label="main">
+      <a href="/#about">
+        <svg aria-hidden="true"><use href="/assets/nav-icons.svg?v=2#about"/></svg>
+        <span>about</span>
+      </a>
+      <a href="/#photos" aria-current="true">
+        <svg aria-hidden="true"><use href="/assets/nav-icons.svg?v=2#photos"/></svg>
+        <span>my photos</span>
+      </a>
+      <a href="/#contact">
+        <svg aria-hidden="true"><use href="/assets/nav-icons.svg?v=2#contact"/></svg>
+        <span>contact</span>
+      </a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <a class="back" href="/#photos" aria-label="back to my photos">
+        <svg viewBox="0 0 32 24" aria-hidden="true"><path d="M30 12H2m10-10L2 12l10 10"/></svg>
+      </a>
+      <h1>istanbul</h1>
+      <p>64 photos on fujifilm x-t20<br>november – december&nbsp;2026</p>
+    </div>
+    <section class="gallery" aria-label="istanbul photographs">
+      <div class="spread">
+        <a id="piece-6218" href="/media/istanbul-hq/6218-zoom.webp" data-view="/media/istanbul-hq/6218-1920.webp">
+          <img fetchpriority="high" width="1920" height="2880" alt=""
+            src="/media/istanbul-hq/6218-1080.webp" sizes="46vw"
+            srcset="/media/istanbul-hq/6218-480.webp 480w, /media/istanbul-hq/6218-768.webp 768w, /media/istanbul-hq/6218-1080.webp 1080w, /media/istanbul-hq/6218-1920.webp 1920w">
+          <span>the shopkeeper <small>2026</small></span>
+        </a>
+        <a id="piece-6304" href="/media/istanbul-hq/6304-zoom.webp" data-view="/media/istanbul-hq/6304-1920.webp">
+          <img fetchpriority="high" width="1920" height="2880" alt=""
+            src="/media/istanbul-hq/6304-1080.webp" sizes="46vw"
+            srcset="/media/istanbul-hq/6304-480.webp 480w, /media/istanbul-hq/6304-768.webp 768w, /media/istanbul-hq/6304-1080.webp 1080w, /media/istanbul-hq/6304-1920.webp 1920w">
+          <span>a passing tram <small>2026</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-6417" style="--columns: 1 / span 4" href="/media/istanbul-hq/6417-zoom.webp" data-view="/media/istanbul-hq/6417-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/istanbul-hq/6417-1080.webp" sizes="(max-width: 700px) 44vw, 30vw"
+            srcset="/media/istanbul-hq/6417-480.webp 480w, /media/istanbul-hq/6417-768.webp 768w, /media/istanbul-hq/6417-1080.webp 1080w, /media/istanbul-hq/6417-1920.webp 1920w">
+          <span>a break in the clouds <small>2026</small></span>
+        </a>
+        <a id="piece-6702" style="--columns: 7 / span 4" href="/media/istanbul-hq/6702-zoom.webp" data-view="/media/istanbul-hq/6702-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/istanbul-hq/6702-1080.webp" sizes="(max-width: 700px) 44vw, 30vw"
+            srcset="/media/istanbul-hq/6702-480.webp 480w, /media/istanbul-hq/6702-768.webp 768w, /media/istanbul-hq/6702-1080.webp 1080w, /media/istanbul-hq/6702-1920.webp 1920w">
+          <span>along the pier <small>2026</small></span>
+        </a>
+      </div>
+      <div class="collage" style="--tracks: 92">
+        <a id="piece-6430" class="label-left" style="grid-area: 1 / 66 / span 33 / span 22" href="/media/istanbul-hq/6430-zoom.webp" data-view="/media/istanbul-hq/6430-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/istanbul-hq/6430-1080.webp" sizes="22vw"
+            srcset="/media/istanbul-hq/6430-480.webp 480w, /media/istanbul-hq/6430-768.webp 768w, /media/istanbul-hq/6430-1080.webp 1080w, /media/istanbul-hq/6430-1920.webp 1920w">
+          <span>flags in the wind <small>2026</small></span>
+        </a>
+        <a id="piece-6602" style="grid-area: 13 / 45 / span 19 / span 28" href="/media/istanbul-hq/6602-zoom.webp" data-view="/media/istanbul-hq/6602-1920.webp">
+          <img loading="lazy" width="1920" height="1280" alt=""
+            src="/media/istanbul-hq/6602-1080.webp" sizes="28vw"
+            srcset="/media/istanbul-hq/6602-480.webp 480w, /media/istanbul-hq/6602-768.webp 768w, /media/istanbul-hq/6602-1080.webp 1080w, /media/istanbul-hq/6602-1920.webp 1920w">
+          <span>lights on the bosphorus <small>2026</small></span>
+        </a>
+        <a id="piece-6519" style="grid-area: 9 / 32 / span 26 / span 17" href="/media/istanbul-hq/6519-zoom.webp" data-view="/media/istanbul-hq/6519-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/istanbul-hq/6519-1080.webp" sizes="17vw"
+            srcset="/media/istanbul-hq/6519-480.webp 480w, /media/istanbul-hq/6519-768.webp 768w, /media/istanbul-hq/6519-1080.webp 1080w, /media/istanbul-hq/6519-1920.webp 1920w">
+          <span>under grey skies <small>2026</small></span>
+        </a>
+        <a id="piece-6221" style="grid-area: 19 / 16 / span 32 / span 21" href="/media/istanbul-hq/6221-zoom.webp" data-view="/media/istanbul-hq/6221-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/istanbul-hq/6221-1080.webp" sizes="21vw"
+            srcset="/media/istanbul-hq/6221-480.webp 480w, /media/istanbul-hq/6221-768.webp 768w, /media/istanbul-hq/6221-1080.webp 1080w, /media/istanbul-hq/6221-1920.webp 1920w">
+          <span>uphill <small>2026</small></span>
+        </a>
+        <a id="piece-6355" class="label-below" style="grid-area: 31 / 1 / span 30 / span 20" href="/media/istanbul-hq/6355-zoom.webp" data-view="/media/istanbul-hq/6355-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/istanbul-hq/6355-1080.webp" sizes="20vw"
+            srcset="/media/istanbul-hq/6355-480.webp 480w, /media/istanbul-hq/6355-768.webp 768w, /media/istanbul-hq/6355-1080.webp 1080w, /media/istanbul-hq/6355-1920.webp 1920w">
+          <span>flowers for tea <small>2026</small></span>
+        </a>
+        <a id="piece-6279" style="grid-area: 44 / 18 / span 33 / span 22" href="/media/istanbul-hq/6279-zoom.webp" data-view="/media/istanbul-hq/6279-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/istanbul-hq/6279-1080.webp" sizes="22vw"
+            srcset="/media/istanbul-hq/6279-480.webp 480w, /media/istanbul-hq/6279-768.webp 768w, /media/istanbul-hq/6279-1080.webp 1080w, /media/istanbul-hq/6279-1920.webp 1920w">
+          <span>along the wall <small>2026</small></span>
+        </a>
+        <a id="piece-6580" class="label-right" style="grid-area: 55 / 35 / span 36 / span 24" href="/media/istanbul-hq/6580-zoom.webp" data-view="/media/istanbul-hq/6580-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/istanbul-hq/6580-1080.webp" sizes="24vw"
+            srcset="/media/istanbul-hq/6580-480.webp 480w, /media/istanbul-hq/6580-768.webp 768w, /media/istanbul-hq/6580-1080.webp 1080w, /media/istanbul-hq/6580-1920.webp 1920w">
+          <span>palace gates <small>2026</small></span>
+        </a>
+        <a id="piece-6297" class="label-bottom" style="grid-area: 69 / 55 / span 30 / span 20" href="/media/istanbul-hq/6297-zoom.webp" data-view="/media/istanbul-hq/6297-1920.webp">
+          <img loading="lazy" width="1920" height="2881" alt=""
+            src="/media/istanbul-hq/6297-1080.webp" sizes="20vw"
+            srcset="/media/istanbul-hq/6297-480.webp 480w, /media/istanbul-hq/6297-768.webp 768w, /media/istanbul-hq/6297-1080.webp 1080w, /media/istanbul-hq/6297-1920.webp 1920w">
+          <span>simit cart <small>2026</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-6408" style="--columns: 3 / span 3" href="/media/istanbul-hq/6408-zoom.webp" data-view="/media/istanbul-hq/6408-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/istanbul-hq/6408-1080.webp" sizes="(max-width: 700px) 44vw, 23vw"
+            srcset="/media/istanbul-hq/6408-480.webp 480w, /media/istanbul-hq/6408-768.webp 768w, /media/istanbul-hq/6408-1080.webp 1080w, /media/istanbul-hq/6408-1920.webp 1920w">
+          <span>over the rooftops <small>2026</small></span>
+        </a>
+        <a id="piece-6605" style="--columns: 8 / span 3" href="/media/istanbul-hq/6605-zoom.webp" data-view="/media/istanbul-hq/6605-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/istanbul-hq/6605-1080.webp" sizes="(max-width: 700px) 44vw, 23vw"
+            srcset="/media/istanbul-hq/6605-480.webp 480w, /media/istanbul-hq/6605-768.webp 768w, /media/istanbul-hq/6605-1080.webp 1080w, /media/istanbul-hq/6605-1920.webp 1920w">
+          <span>by the water <small>2026</small></span>
+        </a>
+      </div>
+      <div class="spread">
+        <a id="piece-6364" href="/media/istanbul-hq/6364-zoom.webp" data-view="/media/istanbul-hq/6364-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/istanbul-hq/6364-1080.webp" sizes="46vw"
+            srcset="/media/istanbul-hq/6364-480.webp 480w, /media/istanbul-hq/6364-768.webp 768w, /media/istanbul-hq/6364-1080.webp 1080w, /media/istanbul-hq/6364-1920.webp 1920w">
+          <span>a hundred eyes <small>2026</small></span>
+        </a>
+        <a id="piece-6533" href="/media/istanbul-hq/6533-zoom.webp" data-view="/media/istanbul-hq/6533-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/istanbul-hq/6533-1080.webp" sizes="46vw"
+            srcset="/media/istanbul-hq/6533-480.webp 480w, /media/istanbul-hq/6533-768.webp 768w, /media/istanbul-hq/6533-1080.webp 1080w, /media/istanbul-hq/6533-1920.webp 1920w">
+          <span>across the bridge <small>2026</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-6311" style="--columns: 1 / span 4" href="/media/istanbul-hq/6311-zoom.webp" data-view="/media/istanbul-hq/6311-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/istanbul-hq/6311-1080.webp" sizes="(max-width: 700px) 44vw, 30vw"
+            srcset="/media/istanbul-hq/6311-480.webp 480w, /media/istanbul-hq/6311-768.webp 768w, /media/istanbul-hq/6311-1080.webp 1080w, /media/istanbul-hq/6311-1920.webp 1920w">
+          <span>one headlight <small>2026</small></span>
+        </a>
+        <a id="piece-6784" style="--columns: 7 / span 4" href="/media/istanbul-hq/6784-zoom.webp" data-view="/media/istanbul-hq/6784-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/istanbul-hq/6784-1080.webp" sizes="(max-width: 700px) 44vw, 30vw"
+            srcset="/media/istanbul-hq/6784-480.webp 480w, /media/istanbul-hq/6784-768.webp 768w, /media/istanbul-hq/6784-1080.webp 1080w, /media/istanbul-hq/6784-1920.webp 1920w">
+          <span>the promenade <small>2026</small></span>
+        </a>
+      </div>
+      <div class="collage" id="istanbul-streets" style="--tracks: 85">
+        <a id="piece-6443" class="label-right" style="grid-area: 2 / 41 / span 20 / span 13" href="/media/istanbul-hq/6443-zoom.webp" data-view="/media/istanbul-hq/6443-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/istanbul-hq/6443-1080.webp" sizes="14vw"
+            srcset="/media/istanbul-hq/6443-480.webp 480w, /media/istanbul-hq/6443-768.webp 768w, /media/istanbul-hq/6443-1080.webp 1080w, /media/istanbul-hq/6443-1920.webp 1920w">
+          <span>under the tree <small>2026</small></span>
+        </a>
+        <a id="piece-6720" class="label-left" style="grid-area: 12 / 17 / span 18 / span 27" href="/media/istanbul-hq/6720-zoom.webp" data-view="/media/istanbul-hq/6720-1920.webp">
+          <img loading="lazy" width="1920" height="1280" alt=""
+            src="/media/istanbul-hq/6720-1080.webp" sizes="29vw"
+            srcset="/media/istanbul-hq/6720-480.webp 480w, /media/istanbul-hq/6720-768.webp 768w, /media/istanbul-hq/6720-1080.webp 1080w, /media/istanbul-hq/6720-1920.webp 1920w">
+          <span>one more cast <small>2026</small></span>
+        </a>
+        <a id="piece-6482" style="grid-area: 23 / 1 / span 26 / span 17" href="/media/istanbul-hq/6482-zoom.webp" data-view="/media/istanbul-hq/6482-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/istanbul-hq/6482-1080.webp" sizes="18vw"
+            srcset="/media/istanbul-hq/6482-480.webp 480w, /media/istanbul-hq/6482-768.webp 768w, /media/istanbul-hq/6482-1080.webp 1080w, /media/istanbul-hq/6482-1920.webp 1920w">
+          <span>fruit stand <small>2026</small></span>
+        </a>
+        <a id="piece-6341" style="grid-area: 34 / 16 / span 20 / span 13" href="/media/istanbul-hq/6341-zoom.webp" data-view="/media/istanbul-hq/6341-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/istanbul-hq/6341-1080.webp" sizes="14vw"
+            srcset="/media/istanbul-hq/6341-480.webp 480w, /media/istanbul-hq/6341-768.webp 768w, /media/istanbul-hq/6341-1080.webp 1080w, /media/istanbul-hq/6341-1920.webp 1920w">
+          <span>blue hour <small>2026</small></span>
+        </a>
+        <a id="piece-6438" class="label-top" style="grid-area: 39 / 26 / span 24 / span 16" href="/media/istanbul-hq/6438-zoom.webp" data-view="/media/istanbul-hq/6438-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/istanbul-hq/6438-1080.webp" sizes="17vw"
+            srcset="/media/istanbul-hq/6438-480.webp 480w, /media/istanbul-hq/6438-768.webp 768w, /media/istanbul-hq/6438-1080.webp 1080w, /media/istanbul-hq/6438-1920.webp 1920w">
+          <span>through the gate <small>2026</small></span>
+        </a>
+        <a id="piece-6858" style="grid-area: 45 / 39 / span 26 / span 17" href="/media/istanbul-hq/6858-zoom.webp" data-view="/media/istanbul-hq/6858-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/istanbul-hq/6858-1080.webp" sizes="18vw"
+            srcset="/media/istanbul-hq/6858-480.webp 480w, /media/istanbul-hq/6858-768.webp 768w, /media/istanbul-hq/6858-1080.webp 1080w, /media/istanbul-hq/6858-1920.webp 1920w">
+          <span>galata tower <small>2026</small></span>
+        </a>
+        <a id="piece-6446" class="label-bottom" style="grid-area: 52 / 52 / span 23 / span 34" href="/media/istanbul-hq/6446-zoom.webp" data-view="/media/istanbul-hq/6446-1920.webp">
+          <img loading="lazy" width="1920" height="1280" alt=""
+            src="/media/istanbul-hq/6446-1080.webp" sizes="36vw"
+            srcset="/media/istanbul-hq/6446-480.webp 480w, /media/istanbul-hq/6446-768.webp 768w, /media/istanbul-hq/6446-1080.webp 1080w, /media/istanbul-hq/6446-1920.webp 1920w">
+          <span>a street in colour <small>2026</small></span>
+        </a>
+        <a id="piece-6823" style="grid-area: 69 / 44 / span 23 / span 15" href="/media/istanbul-hq/6823-zoom.webp" data-view="/media/istanbul-hq/6823-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/istanbul-hq/6823-1080.webp" sizes="16vw"
+            srcset="/media/istanbul-hq/6823-480.webp 480w, /media/istanbul-hq/6823-768.webp 768w, /media/istanbul-hq/6823-1080.webp 1080w, /media/istanbul-hq/6823-1920.webp 1920w">
+          <span>through the window <small>2026</small></span>
+        </a>
+        <a id="piece-6373" class="label-left" style="grid-area: 77 / 27 / span 29 / span 19" href="/media/istanbul-hq/6373-zoom.webp" data-view="/media/istanbul-hq/6373-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/istanbul-hq/6373-1080.webp" sizes="20vw"
+            srcset="/media/istanbul-hq/6373-480.webp 480w, /media/istanbul-hq/6373-768.webp 768w, /media/istanbul-hq/6373-1080.webp 1080w, /media/istanbul-hq/6373-1920.webp 1920w">
+          <span>striped arches <small>2026</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-6839" style="--columns: 1 / span 7" href="/media/istanbul-hq/6839-zoom.webp" data-view="/media/istanbul-hq/6839-1920.webp">
+          <img loading="lazy" width="1920" height="1280" alt=""
+            src="/media/istanbul-hq/6839-1080.webp" sizes="(max-width: 700px) 44vw, 53vw"
+            srcset="/media/istanbul-hq/6839-480.webp 480w, /media/istanbul-hq/6839-768.webp 768w, /media/istanbul-hq/6839-1080.webp 1080w, /media/istanbul-hq/6839-1920.webp 1920w">
+          <span>in our wake <small>2026</small></span>
+        </a>
+        <a id="piece-6201" style="--columns: 9 / span 3" href="/media/istanbul-hq/6201-zoom.webp" data-view="/media/istanbul-hq/6201-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/istanbul-hq/6201-1080.webp" sizes="(max-width: 700px) 44vw, 23vw"
+            srcset="/media/istanbul-hq/6201-480.webp 480w, /media/istanbul-hq/6201-768.webp 768w, /media/istanbul-hq/6201-1080.webp 1080w, /media/istanbul-hq/6201-1920.webp 1920w">
+          <span>hiding in the leaves <small>2026</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-6766" style="--columns: 2 / span 7" href="/media/istanbul-hq/6766-zoom.webp" data-view="/media/istanbul-hq/6766-1920.webp">
+          <img loading="lazy" width="1920" height="1280" alt=""
+            src="/media/istanbul-hq/6766-1080.webp" sizes="(max-width: 700px) 44vw, 53vw"
+            srcset="/media/istanbul-hq/6766-480.webp 480w, /media/istanbul-hq/6766-768.webp 768w, /media/istanbul-hq/6766-1080.webp 1080w, /media/istanbul-hq/6766-1920.webp 1920w">
+          <span>along the railing <small>2026</small></span>
+        </a>
+        <a id="piece-6268" style="--columns: 10 / span 3" href="/media/istanbul-hq/6268-zoom.webp" data-view="/media/istanbul-hq/6268-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/istanbul-hq/6268-1080.webp" sizes="(max-width: 700px) 44vw, 23vw"
+            srcset="/media/istanbul-hq/6268-480.webp 480w, /media/istanbul-hq/6268-768.webp 768w, /media/istanbul-hq/6268-1080.webp 1080w, /media/istanbul-hq/6268-1920.webp 1920w">
+          <span>across the garden <small>2026</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-6320" style="--columns: 5 / span 4; width: min(100%, 66vw); justify-self: center" href="/media/istanbul-hq/6320-zoom.webp" data-view="/media/istanbul-hq/6320-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/istanbul-hq/6320-1080.webp" sizes="(max-width: 700px) 66vw, 30vw"
+            srcset="/media/istanbul-hq/6320-480.webp 480w, /media/istanbul-hq/6320-768.webp 768w, /media/istanbul-hq/6320-1080.webp 1080w, /media/istanbul-hq/6320-1920.webp 1920w">
+          <span>rush hour <small>2026</small></span>
+        </a>
+      </div>
+      <div class="collage" id="istanbul-shore" style="--tracks: 90">
+        <a id="piece-6589" class="label-right" style="grid-area: 1 / 1 / span 24 / span 16" href="/media/istanbul-hq/6589-zoom.webp" data-view="/media/istanbul-hq/6589-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/istanbul-hq/6589-1080.webp" sizes="16vw"
+            srcset="/media/istanbul-hq/6589-480.webp 480w, /media/istanbul-hq/6589-768.webp 768w, /media/istanbul-hq/6589-1080.webp 1080w, /media/istanbul-hq/6589-1920.webp 1920w">
+          <span>after dark <small>2026</small></span>
+        </a>
+        <a id="piece-6615" style="grid-area: 8 / 14 / span 20 / span 13" href="/media/istanbul-hq/6615-zoom.webp" data-view="/media/istanbul-hq/6615-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/istanbul-hq/6615-1080.webp" sizes="13vw"
+            srcset="/media/istanbul-hq/6615-480.webp 480w, /media/istanbul-hq/6615-768.webp 768w, /media/istanbul-hq/6615-1080.webp 1080w, /media/istanbul-hq/6615-1920.webp 1920w">
+          <span>a green glow <small>2026</small></span>
+        </a>
+        <a id="piece-6274" style="grid-area: 13 / 24 / span 24 / span 16" href="/media/istanbul-hq/6274-zoom.webp" data-view="/media/istanbul-hq/6274-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/istanbul-hq/6274-1080.webp" sizes="16vw"
+            srcset="/media/istanbul-hq/6274-480.webp 480w, /media/istanbul-hq/6274-768.webp 768w, /media/istanbul-hq/6274-1080.webp 1080w, /media/istanbul-hq/6274-1920.webp 1920w">
+          <span>the crescent <small>2026</small></span>
+        </a>
+        <a id="piece-6754" class="label-right" style="grid-area: 26 / 37 / span 22 / span 33" href="/media/istanbul-hq/6754-zoom.webp" data-view="/media/istanbul-hq/6754-1920.webp">
+          <img loading="lazy" width="1920" height="1280" alt=""
+            src="/media/istanbul-hq/6754-1080.webp" sizes="33vw"
+            srcset="/media/istanbul-hq/6754-480.webp 480w, /media/istanbul-hq/6754-768.webp 768w, /media/istanbul-hq/6754-1080.webp 1080w, /media/istanbul-hq/6754-1920.webp 1920w">
+          <span>wings over the city <small>2026</small></span>
+        </a>
+        <a id="piece-6642" style="grid-area: 38 / 67 / span 36 / span 24" href="/media/istanbul-hq/6642-zoom.webp" data-view="/media/istanbul-hq/6642-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/istanbul-hq/6642-1080.webp" sizes="24vw"
+            srcset="/media/istanbul-hq/6642-480.webp 480w, /media/istanbul-hq/6642-768.webp 768w, /media/istanbul-hq/6642-1080.webp 1080w, /media/istanbul-hq/6642-1920.webp 1920w">
+          <span>amber light <small>2026</small></span>
+        </a>
+        <a id="piece-6854" class="label-bottom" style="grid-area: 52 / 54 / span 27 / span 18" href="/media/istanbul-hq/6854-zoom.webp" data-view="/media/istanbul-hq/6854-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/istanbul-hq/6854-1080.webp" sizes="18vw"
+            srcset="/media/istanbul-hq/6854-480.webp 480w, /media/istanbul-hq/6854-768.webp 768w, /media/istanbul-hq/6854-1080.webp 1080w, /media/istanbul-hq/6854-1920.webp 1920w">
+          <span>on deck <small>2026</small></span>
+        </a>
+        <a id="piece-6718" class="label-left" style="grid-area: 61 / 23 / span 23 / span 34" href="/media/istanbul-hq/6718-zoom.webp" data-view="/media/istanbul-hq/6718-1920.webp">
+          <img loading="lazy" width="1920" height="1280" alt=""
+            src="/media/istanbul-hq/6718-1080.webp" sizes="34vw"
+            srcset="/media/istanbul-hq/6718-480.webp 480w, /media/istanbul-hq/6718-768.webp 768w, /media/istanbul-hq/6718-1080.webp 1080w, /media/istanbul-hq/6718-1920.webp 1920w">
+          <span>fishing on the shore <small>2026</small></span>
+        </a>
+        <a id="piece-6654" class="label-bottom" style="grid-area: 77 / 10 / span 24 / span 16" href="/media/istanbul-hq/6654-zoom.webp" data-view="/media/istanbul-hq/6654-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/istanbul-hq/6654-1080.webp" sizes="16vw"
+            srcset="/media/istanbul-hq/6654-480.webp 480w, /media/istanbul-hq/6654-768.webp 768w, /media/istanbul-hq/6654-1080.webp 1080w, /media/istanbul-hq/6654-1920.webp 1920w">
+          <span>the red bridge <small>2026</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-6562" style="--columns: 3 / span 8" href="/media/istanbul-hq/6562-zoom.webp" data-view="/media/istanbul-hq/6562-1920.webp">
+          <img loading="lazy" width="1920" height="1281" alt=""
+            src="/media/istanbul-hq/6562-1080.webp" sizes="(max-width: 700px) 91vw, 61vw"
+            srcset="/media/istanbul-hq/6562-480.webp 480w, /media/istanbul-hq/6562-768.webp 768w, /media/istanbul-hq/6562-1080.webp 1080w, /media/istanbul-hq/6562-1920.webp 1920w">
+          <span>ferries in the mist <small>2026</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-6288" style="--columns: 1 / span 4" href="/media/istanbul-hq/6288-zoom.webp" data-view="/media/istanbul-hq/6288-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/istanbul-hq/6288-1080.webp" sizes="(max-width: 700px) 44vw, 30vw"
+            srcset="/media/istanbul-hq/6288-480.webp 480w, /media/istanbul-hq/6288-768.webp 768w, /media/istanbul-hq/6288-1080.webp 1080w, /media/istanbul-hq/6288-1920.webp 1920w">
+          <span>market lights <small>2026</small></span>
+        </a>
+        <a id="piece-6475" style="--columns: 7 / span 4" href="/media/istanbul-hq/6475-zoom.webp" data-view="/media/istanbul-hq/6475-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/istanbul-hq/6475-1080.webp" sizes="(max-width: 700px) 44vw, 30vw"
+            srcset="/media/istanbul-hq/6475-480.webp 480w, /media/istanbul-hq/6475-768.webp 768w, /media/istanbul-hq/6475-1080.webp 1080w, /media/istanbul-hq/6475-1920.webp 1920w">
+          <span>mirror selfie <small>2026</small></span>
+        </a>
+      </div>
+      <div class="collage" style="--tracks: 92">
+        <a id="piece-6818" class="label-left" style="grid-area: 1 / 42 / span 16 / span 24" href="/media/istanbul-hq/6818-zoom.webp" data-view="/media/istanbul-hq/6818-1920.webp">
+          <img loading="lazy" width="1920" height="1280" alt=""
+            src="/media/istanbul-hq/6818-1080.webp" sizes="24vw"
+            srcset="/media/istanbul-hq/6818-480.webp 480w, /media/istanbul-hq/6818-768.webp 768w, /media/istanbul-hq/6818-1080.webp 1080w, /media/istanbul-hq/6818-1920.webp 1920w">
+          <span>steel and sky <small>2026</small></span>
+        </a>
+        <a id="piece-6252" style="grid-area: 7 / 61 / span 20 / span 29" href="/media/istanbul-hq/6252-zoom.webp" data-view="/media/istanbul-hq/6252-1920.webp">
+          <img loading="lazy" width="1920" height="1280" alt=""
+            src="/media/istanbul-hq/6252-1080.webp" sizes="29vw"
+            srcset="/media/istanbul-hq/6252-480.webp 480w, /media/istanbul-hq/6252-768.webp 768w, /media/istanbul-hq/6252-1080.webp 1080w, /media/istanbul-hq/6252-1920.webp 1920w">
+          <span>between minarets <small>2026</small></span>
+        </a>
+        <a id="piece-6729" style="grid-area: 19 / 48 / span 12 / span 18" href="/media/istanbul-hq/6729-zoom.webp" data-view="/media/istanbul-hq/6729-1920.webp">
+          <img loading="lazy" width="1920" height="1280" alt=""
+            src="/media/istanbul-hq/6729-1080.webp" sizes="18vw"
+            srcset="/media/istanbul-hq/6729-480.webp 480w, /media/istanbul-hq/6729-768.webp 768w, /media/istanbul-hq/6729-1080.webp 1080w, /media/istanbul-hq/6729-1920.webp 1920w">
+          <span>in formation <small>2026</small></span>
+        </a>
+        <a id="piece-6478" style="grid-area: 15 / 17 / span 24 / span 36" href="/media/istanbul-hq/6478-zoom.webp" data-view="/media/istanbul-hq/6478-1920.webp">
+          <img loading="lazy" width="1920" height="1280" alt=""
+            src="/media/istanbul-hq/6478-1080.webp" sizes="36vw"
+            srcset="/media/istanbul-hq/6478-480.webp 480w, /media/istanbul-hq/6478-768.webp 768w, /media/istanbul-hq/6478-1080.webp 1080w, /media/istanbul-hq/6478-1920.webp 1920w">
+          <span>blue and stone <small>2026</small></span>
+        </a>
+        <a id="piece-6764" class="label-right" style="grid-area: 36 / 6 / span 45 / span 30" href="/media/istanbul-hq/6764-zoom.webp" data-view="/media/istanbul-hq/6764-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/istanbul-hq/6764-1080.webp" sizes="30vw"
+            srcset="/media/istanbul-hq/6764-480.webp 480w, /media/istanbul-hq/6764-768.webp 768w, /media/istanbul-hq/6764-1080.webp 1080w, /media/istanbul-hq/6764-1920.webp 1920w">
+          <span>gulls at sunset <small>2026</small></span>
+        </a>
+        <a id="piece-6813" style="grid-area: 56 / 31 / span 24 / span 35" href="/media/istanbul-hq/6813-view.webp">
+          <img loading="lazy" width="3754" height="2503" alt=""
+            src="/media/istanbul-hq/6813-1080.webp" sizes="35vw"
+            srcset="/media/istanbul-hq/6813-480.webp 480w, /media/istanbul-hq/6813-768.webp 768w, /media/istanbul-hq/6813-1080.webp 1080w, /media/istanbul-hq/6813-view.webp 3754w">
+          <span>the way to üsküdar <small>2026</small></span>
+        </a>
+        <a id="piece-6660" class="label-bottom" style="grid-area: 70 / 60 / span 22 / span 33" href="/media/istanbul-hq/6660-zoom.webp" data-view="/media/istanbul-hq/6660-1920.webp">
+          <img loading="lazy" width="1920" height="1280" alt=""
+            src="/media/istanbul-hq/6660-1080.webp" sizes="33vw"
+            srcset="/media/istanbul-hq/6660-480.webp 480w, /media/istanbul-hq/6660-768.webp 768w, /media/istanbul-hq/6660-1080.webp 1080w, /media/istanbul-hq/6660-1920.webp 1920w">
+          <span>a row of rods <small>2026</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-6569" style="--columns: 1 / span 3" href="/media/istanbul-hq/6569-zoom.webp" data-view="/media/istanbul-hq/6569-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/istanbul-hq/6569-1080.webp" sizes="(max-width: 700px) 44vw, 23vw"
+            srcset="/media/istanbul-hq/6569-480.webp 480w, /media/istanbul-hq/6569-768.webp 768w, /media/istanbul-hq/6569-1080.webp 1080w, /media/istanbul-hq/6569-1920.webp 1920w">
+          <span>before dusk <small>2026</small></span>
+        </a>
+        <a id="piece-6272" style="--columns: 5 / span 4" href="/media/istanbul-hq/6272-zoom.webp" data-view="/media/istanbul-hq/6272-1920.webp">
+          <img loading="lazy" width="1920" height="1280" alt=""
+            src="/media/istanbul-hq/6272-1080.webp" sizes="(max-width: 700px) 44vw, 30vw"
+            srcset="/media/istanbul-hq/6272-480.webp 480w, /media/istanbul-hq/6272-768.webp 768w, /media/istanbul-hq/6272-1080.webp 1080w, /media/istanbul-hq/6272-1920.webp 1920w">
+          <span>through a simit <small>2026</small></span>
+        </a>
+        <a id="piece-6331" style="--columns: 10 / span 3" href="/media/istanbul-hq/6331-zoom.webp" data-view="/media/istanbul-hq/6331-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/istanbul-hq/6331-1080.webp" sizes="(max-width: 700px) 66vw, 23vw"
+            srcset="/media/istanbul-hq/6331-480.webp 480w, /media/istanbul-hq/6331-768.webp 768w, /media/istanbul-hq/6331-1080.webp 1080w, /media/istanbul-hq/6331-1920.webp 1920w">
+          <span>above the awning <small>2026</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-6542" style="--columns: 1 / span 5" href="/media/istanbul-hq/6542-zoom.webp" data-view="/media/istanbul-hq/6542-1920.webp">
+          <img loading="lazy" width="1920" height="1280" alt=""
+            src="/media/istanbul-hq/6542-1080.webp" sizes="(max-width: 700px) 44vw, 38vw"
+            srcset="/media/istanbul-hq/6542-480.webp 480w, /media/istanbul-hq/6542-768.webp 768w, /media/istanbul-hq/6542-1080.webp 1080w, /media/istanbul-hq/6542-1920.webp 1920w">
+          <span>under an umbrella <small>2026</small></span>
+        </a>
+        <a id="piece-6522" style="--columns: 8 / span 5" href="/media/istanbul-hq/6522-zoom.webp" data-view="/media/istanbul-hq/6522-1920.webp">
+          <img loading="lazy" width="1920" height="1280" alt=""
+            src="/media/istanbul-hq/6522-1080.webp" sizes="(max-width: 700px) 44vw, 38vw"
+            srcset="/media/istanbul-hq/6522-480.webp 480w, /media/istanbul-hq/6522-768.webp 768w, /media/istanbul-hq/6522-1080.webp 1080w, /media/istanbul-hq/6522-1920.webp 1920w">
+          <span>the waterfront <small>2026</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-6245" style="--columns: 2 / span 3" href="/media/istanbul-hq/6245-zoom.webp" data-view="/media/istanbul-hq/6245-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/istanbul-hq/6245-1080.webp" sizes="(max-width: 700px) 44vw, 23vw"
+            srcset="/media/istanbul-hq/6245-480.webp 480w, /media/istanbul-hq/6245-768.webp 768w, /media/istanbul-hq/6245-1080.webp 1080w, /media/istanbul-hq/6245-1920.webp 1920w">
+          <span>bare branches <small>2026</small></span>
+        </a>
+        <a id="piece-6630" style="--columns: 6 / span 7" href="/media/istanbul-hq/6630-zoom.webp" data-view="/media/istanbul-hq/6630-1920.webp">
+          <img loading="lazy" width="1920" height="1280" alt=""
+            src="/media/istanbul-hq/6630-1080.webp" sizes="(max-width: 700px) 44vw, 53vw"
+            srcset="/media/istanbul-hq/6630-480.webp 480w, /media/istanbul-hq/6630-768.webp 768w, /media/istanbul-hq/6630-1080.webp 1080w, /media/istanbul-hq/6630-1920.webp 1920w">
+          <span>red towers <small>2026</small></span>
+        </a>
+      </div>
+      <div class="spread">
+        <a id="piece-6682" href="/media/istanbul-hq/6682-zoom.webp" data-view="/media/istanbul-hq/6682-1920.webp">
+          <img loading="lazy" width="1920" height="1280" alt=""
+            src="/media/istanbul-hq/6682-1080.webp" sizes="46vw"
+            srcset="/media/istanbul-hq/6682-480.webp 480w, /media/istanbul-hq/6682-768.webp 768w, /media/istanbul-hq/6682-1080.webp 1080w, /media/istanbul-hq/6682-1920.webp 1920w">
+          <span>a flock in the fog <small>2026</small></span>
+        </a>
+        <a id="piece-6844" href="/media/istanbul-hq/6844-zoom.webp" data-view="/media/istanbul-hq/6844-1920.webp">
+          <img loading="lazy" width="1920" height="1280" alt=""
+            src="/media/istanbul-hq/6844-1080.webp" sizes="46vw"
+            srcset="/media/istanbul-hq/6844-480.webp 480w, /media/istanbul-hq/6844-768.webp 768w, /media/istanbul-hq/6844-1080.webp 1080w, /media/istanbul-hq/6844-1920.webp 1920w">
+          <span>flying the flag <small>2026</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-6841" style="--columns: 1 / span 5" href="/media/istanbul-hq/6841-zoom.webp" data-view="/media/istanbul-hq/6841-1920.webp">
+          <img loading="lazy" width="1920" height="1280" alt=""
+            src="/media/istanbul-hq/6841-1080.webp" sizes="(max-width: 700px) 44vw, 38vw"
+            srcset="/media/istanbul-hq/6841-480.webp 480w, /media/istanbul-hq/6841-768.webp 768w, /media/istanbul-hq/6841-1080.webp 1080w, /media/istanbul-hq/6841-1920.webp 1920w">
+          <span>lights on the shore <small>2026</small></span>
+        </a>
+        <a id="piece-6834" style="--columns: 8 / span 5" href="/media/istanbul-hq/6834-zoom.webp" data-view="/media/istanbul-hq/6834-1920.webp">
+          <img loading="lazy" width="1920" height="1280" alt=""
+            src="/media/istanbul-hq/6834-1080.webp" sizes="(max-width: 700px) 44vw, 38vw"
+            srcset="/media/istanbul-hq/6834-480.webp 480w, /media/istanbul-hq/6834-768.webp 768w, /media/istanbul-hq/6834-1080.webp 1080w, /media/istanbul-hq/6834-1920.webp 1920w">
+          <span>the crossing <small>2026</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-6338" style="--columns: 5 / span 4; width: min(100%, 66vw); justify-self: center" href="/media/istanbul-hq/6338-zoom.webp" data-view="/media/istanbul-hq/6338-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/istanbul-hq/6338-1080.webp" sizes="(max-width: 700px) 66vw, 30vw"
+            srcset="/media/istanbul-hq/6338-480.webp 480w, /media/istanbul-hq/6338-768.webp 768w, /media/istanbul-hq/6338-1080.webp 1080w, /media/istanbul-hq/6338-1920.webp 1920w">
+          <span>roasted corn <small>2026</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-6870" style="--columns: 1 / span 7" href="/media/istanbul-hq/6870-zoom.webp" data-view="/media/istanbul-hq/6870-1920.webp">
+          <img loading="lazy" width="1920" height="1280" alt=""
+            src="/media/istanbul-hq/6870-1080.webp" sizes="(max-width: 700px) 44vw, 53vw"
+            srcset="/media/istanbul-hq/6870-480.webp 480w, /media/istanbul-hq/6870-768.webp 768w, /media/istanbul-hq/6870-1080.webp 1080w, /media/istanbul-hq/6870-1920.webp 1920w">
+          <span>night crossing <small>2026</small></span>
+        </a>
+        <a id="piece-6877" style="--columns: 9 / span 3" href="/media/istanbul-hq/6877-zoom.webp" data-view="/media/istanbul-hq/6877-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/istanbul-hq/6877-1080.webp" sizes="(max-width: 700px) 44vw, 23vw"
+            srcset="/media/istanbul-hq/6877-480.webp 480w, /media/istanbul-hq/6877-768.webp 768w, /media/istanbul-hq/6877-1080.webp 1080w, /media/istanbul-hq/6877-1920.webp 1920w">
+          <span>the evening crowd <small>2026</small></span>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a href="/#photos">← my photos</a>
+    <span>© kristina popova</span>
+  </footer>
+  <dialog aria-label="photo viewer">
+    <div class="viewer-tools">
+      <button class="zoom-out" aria-label="zoom out" title="zoom out (−)" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m15.5 15.5 6 6M6.5 10h7"/></svg>
+      </button>
+      <button class="zoom-in" aria-label="zoom in" title="zoom in (+)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m15.5 15.5 6 6M6.5 10h7M10 6.5v7"/></svg>
+      </button>
+      <button class="close" aria-label="close" autofocus>×</button>
+    </div>
+    <div class="photo-viewport">
+      <img alt="" draggable="false">
+    </div>
+    <div class="viewer-nav">
+      <button class="prev" aria-label="previous photo">←</button>
+      <span aria-live="polite"></span>
+      <button class="next" aria-label="next photo">→</button>
+    </div>
+  </dialog>
+</body>
+</html>

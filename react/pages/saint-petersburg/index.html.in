@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>kristinstvo — saint-petersburg</title>
+  <meta name="description" content="saint-petersburg · 19 photos by kristina popova, september 2025.">
+  <link rel="canonical" href="https://kristinstvo.com/saint-petersburg/">
+  <meta property="og:title" content="saint-petersburg — kristina popova">
+  <meta property="og:image" content="https://kristinstvo.com/media/422a5a42aaebf039d7c6b0aa.jpg">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="preload" href="/assets/overused-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/nav.css?v=11">
+  <link rel="stylesheet" href="/assets/album.css?v=17">
+  <script src="/assets/album.js?v=5" defer></script>
+</head>
+<body>
+  <header class="on-paper on-photos">
+    <a class="brand" href="/#top" aria-label="kristinstvo — home">
+      <svg aria-hidden="true" viewBox="0 0 100 96" fill="currentColor">
+        <path d="M50 0 62 36H100L69 59 81 95 50 73 19 95 31 59 0 36H38Z"/>
+      </svg>
+      <span class="brand-label" aria-hidden="true"><span>kristinstvo</span></span>
+    </a>
+    <nav aria-label="main">
+      <a href="/#about">
+        <svg aria-hidden="true"><use href="/assets/nav-icons.svg?v=2#about"/></svg>
+        <span>about</span>
+      </a>
+      <a href="/#photos" aria-current="true">
+        <svg aria-hidden="true"><use href="/assets/nav-icons.svg?v=2#photos"/></svg>
+        <span>my photos</span>
+      </a>
+      <a href="/#contact">
+        <svg aria-hidden="true"><use href="/assets/nav-icons.svg?v=2#contact"/></svg>
+        <span>contact</span>
+      </a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <a class="back" href="/#photos" aria-label="back to my photos">
+        <svg viewBox="0 0 32 24" aria-hidden="true"><path d="M30 12H2m10-10L2 12l10 10"/></svg>
+      </a>
+      <h1>saint-petersburg</h1>
+      <p>19 photos on fujifilm x-t20<br>september 2025</p>
+    </div>
+    <section class="gallery" aria-label="saint-petersburg photographs">
+      <div class="spread">
+        <a id="piece-84412049" href="/media/8abdc95535db8d4fdff7f223.jpg">
+          <img fetchpriority="high" width="1776" height="1184" alt=""
+            src="/media/saint-petersburg-hq/84412049-1080.webp" sizes="66vw"
+            srcset="/media/saint-petersburg-hq/84412049-480.webp 480w, /media/saint-petersburg-hq/84412049-768.webp 768w, /media/saint-petersburg-hq/84412049-1080.webp 1080w, /media/8abdc95535db8d4fdff7f223.jpg 1776w">
+          <span>marble embrace <small>2025</small></span>
+        </a>
+        <a id="piece-84411676" href="/media/b4ddc101d87d9e20a406f127.jpg">
+          <img fetchpriority="high" width="1776" height="1184" alt=""
+            src="/media/saint-petersburg-hq/84411676-1080.webp" sizes="66vw"
+            srcset="/media/saint-petersburg-hq/84411676-480.webp 480w, /media/saint-petersburg-hq/84411676-768.webp 768w, /media/saint-petersburg-hq/84411676-1080.webp 1080w, /media/b4ddc101d87d9e20a406f127.jpg 1776w">
+          <span>river view <small>2025</small></span>
+        </a>
+      </div>
+      <div class="collage" style="--tracks: 94">
+        <a id="piece-84411675" class="label-right" style="grid-area: 2 / 42 / span 18 / span 12" href="/media/8f03ae520ad0430c9a60dfed.jpg">
+          <img loading="lazy" width="1184" height="1776" alt=""
+            src="/media/saint-petersburg-hq/84411675-768.webp" sizes="16vw"
+            srcset="/media/saint-petersburg-hq/84411675-480.webp 480w, /media/saint-petersburg-hq/84411675-768.webp 768w, /media/8f03ae520ad0430c9a60dfed.jpg 1184w">
+          <span>a friend <small>2025</small></span>
+        </a>
+        <a id="piece-84411672" style="grid-area: 9 / 31 / span 20 / span 13" href="/media/4d10cbec8f33d4a2784ae22f.jpg">
+          <img loading="lazy" width="1184" height="1776" alt=""
+            src="/media/saint-petersburg-hq/84411672-768.webp" sizes="18vw"
+            srcset="/media/saint-petersburg-hq/84411672-480.webp 480w, /media/saint-petersburg-hq/84411672-768.webp 768w, /media/4d10cbec8f33d4a2784ae22f.jpg 1184w">
+          <span>in the spotlight <small>2025</small></span>
+        </a>
+        <a id="piece-84411674" class="label-left" style="grid-area: 19 / 13 / span 15 / span 22" href="/media/c619b6473fd06bc114b731dd.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/saint-petersburg-hq/84411674-1080.webp" sizes="30vw"
+            srcset="/media/saint-petersburg-hq/84411674-480.webp 480w, /media/saint-petersburg-hq/84411674-768.webp 768w, /media/saint-petersburg-hq/84411674-1080.webp 1080w, /media/c619b6473fd06bc114b731dd.jpg 1776w">
+          <span>coffee bar <small>2025</small></span>
+        </a>
+        <a id="piece-84411671" style="grid-area: 27 / 1 / span 23 / span 15" href="/media/9ff685086286c2d9732317f7.jpg">
+          <img loading="lazy" width="1184" height="1776" alt=""
+            src="/media/saint-petersburg-hq/84411671-768.webp" sizes="20vw"
+            srcset="/media/saint-petersburg-hq/84411671-480.webp 480w, /media/saint-petersburg-hq/84411671-768.webp 768w, /media/9ff685086286c2d9732317f7.jpg 1184w">
+          <span>face to face <small>2025</small></span>
+        </a>
+        <a id="piece-84411673" style="grid-area: 36 / 14 / span 18 / span 12" href="/media/d879eceeee079c05bfa6f31e.jpg">
+          <img loading="lazy" width="1184" height="1776" alt=""
+            src="/media/saint-petersburg-hq/84411673-768.webp" sizes="16vw"
+            srcset="/media/saint-petersburg-hq/84411673-480.webp 480w, /media/saint-petersburg-hq/84411673-768.webp 768w, /media/d879eceeee079c05bfa6f31e.jpg 1184w">
+          <span>behind the bar <small>2025</small></span>
+        </a>
+        <a id="piece-84411670" class="label-top" style="grid-area: 39 / 24 / span 21 / span 31" href="/media/0dc3eeb9455132352d2a1f54.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/saint-petersburg-hq/84411670-1080.webp" sizes="42vw"
+            srcset="/media/saint-petersburg-hq/84411670-480.webp 480w, /media/saint-petersburg-hq/84411670-768.webp 768w, /media/saint-petersburg-hq/84411670-1080.webp 1080w, /media/0dc3eeb9455132352d2a1f54.jpg 1776w">
+          <span>paper sleeves <small>2025</small></span>
+        </a>
+        <a id="piece-84411669" style="grid-area: 49 / 51 / span 12 / span 18" href="/media/b4631d8bc0971f12149463a2.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/saint-petersburg-hq/84411669-1080.webp" sizes="24vw"
+            srcset="/media/saint-petersburg-hq/84411669-480.webp 480w, /media/saint-petersburg-hq/84411669-768.webp 768w, /media/saint-petersburg-hq/84411669-1080.webp 1080w, /media/b4631d8bc0971f12149463a2.jpg 1776w">
+          <span>silhouettes <small>2025</small></span>
+        </a>
+        <a id="piece-84411668" class="label-bottom" style="grid-area: 54 / 61 / span 23 / span 34" href="/media/bb443194ccda2a386a7db253.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/saint-petersburg-hq/84411668-1080.webp" sizes="46vw"
+            srcset="/media/saint-petersburg-hq/84411668-480.webp 480w, /media/saint-petersburg-hq/84411668-768.webp 768w, /media/saint-petersburg-hq/84411668-1080.webp 1080w, /media/bb443194ccda2a386a7db253.jpg 1776w">
+          <span>white balconies <small>2025</small></span>
+        </a>
+        <a id="piece-84411667" style="grid-area: 68 / 36 / span 20 / span 29" href="/media/44ab1bae4a0be976c21614e1.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/saint-petersburg-hq/84411667-1080.webp" sizes="39vw"
+            srcset="/media/saint-petersburg-hq/84411667-480.webp 480w, /media/saint-petersburg-hq/84411667-768.webp 768w, /media/saint-petersburg-hq/84411667-1080.webp 1080w, /media/44ab1bae4a0be976c21614e1.jpg 1776w">
+          <span>table for two <small>2025</small></span>
+        </a>
+        <a id="piece-84411666" class="label-bottom" style="grid-area: 78 / 20 / span 13 / span 19" href="/media/8efa51c576e8df2e6f61b2a5.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/saint-petersburg-hq/84411666-1080.webp" sizes="26vw"
+            srcset="/media/saint-petersburg-hq/84411666-480.webp 480w, /media/saint-petersburg-hq/84411666-768.webp 768w, /media/saint-petersburg-hq/84411666-1080.webp 1080w, /media/8efa51c576e8df2e6f61b2a5.jpg 1776w">
+          <span>side street <small>2025</small></span>
+        </a>
+        <a id="piece-84411664" style="grid-area: 82 / 5 / span 24 / span 16" href="/media/0ba281535cab88b1eec4daee.jpg">
+          <img loading="lazy" width="1184" height="1776" alt=""
+            src="/media/saint-petersburg-hq/84411664-768.webp" sizes="22vw"
+            srcset="/media/saint-petersburg-hq/84411664-480.webp 480w, /media/saint-petersburg-hq/84411664-768.webp 768w, /media/0ba281535cab88b1eec4daee.jpg 1184w">
+          <span>last sip <small>2025</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-84411663" style="--columns: 1 / span 6" href="/media/saint-petersburg-hq/84411663-zoom.webp" data-view="/media/saint-petersburg-hq/84411663-1920.webp">
+          <img loading="lazy" width="1920" height="1280" alt=""
+            src="/media/saint-petersburg-hq/84411663-1080.webp" sizes="(max-width: 700px) 61vw, 61vw"
+            srcset="/media/saint-petersburg-hq/84411663-480.webp 480w, /media/saint-petersburg-hq/84411663-768.webp 768w, /media/saint-petersburg-hq/84411663-1080.webp 1080w, /media/saint-petersburg-hq/84411663-1920.webp 1920w">
+          <span>curtain call <small>2025</small></span>
+        </a>
+        <a id="piece-84411662" style="--columns: 10 / span 3" href="/media/a85944b7946149170f05cc82.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/saint-petersburg-hq/84411662-1080.webp" sizes="(max-width: 700px) 61vw, 31vw"
+            srcset="/media/saint-petersburg-hq/84411662-480.webp 480w, /media/saint-petersburg-hq/84411662-768.webp 768w, /media/saint-petersburg-hq/84411662-1080.webp 1080w, /media/a85944b7946149170f05cc82.jpg 1776w">
+          <span>gilded circle <small>2025</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-84411661" style="--columns: 1 / span 3" href="/media/2e8e7b0d1d62aaa8741fc8f2.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/saint-petersburg-hq/84411661-1080.webp" sizes="(max-width: 700px) 61vw, 31vw"
+            srcset="/media/saint-petersburg-hq/84411661-480.webp 480w, /media/saint-petersburg-hq/84411661-768.webp 768w, /media/saint-petersburg-hq/84411661-1080.webp 1080w, /media/2e8e7b0d1d62aaa8741fc8f2.jpg 1776w">
+          <span>i can too <small>2025</small></span>
+        </a>
+        <a id="piece-84411660" style="--columns: 4 / span 3" href="/media/e56fbdeaaa7fd08d41b78a7f.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/saint-petersburg-hq/84411660-1080.webp" sizes="(max-width: 700px) 61vw, 31vw"
+            srcset="/media/saint-petersburg-hq/84411660-480.webp 480w, /media/saint-petersburg-hq/84411660-768.webp 768w, /media/saint-petersburg-hq/84411660-1080.webp 1080w, /media/e56fbdeaaa7fd08d41b78a7f.jpg 1776w">
+          <span>grand staircase <small>2025</small></span>
+        </a>
+        <a id="piece-84411659" style="--columns: 8 / span 5" href="/media/87bb4fe9566eb719881d8b2b.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/saint-petersburg-hq/84411659-1080.webp" sizes="(max-width: 700px) 100vw, 51vw"
+            srcset="/media/saint-petersburg-hq/84411659-480.webp 480w, /media/saint-petersburg-hq/84411659-768.webp 768w, /media/saint-petersburg-hq/84411659-1080.webp 1080w, /media/87bb4fe9566eb719881d8b2b.jpg 1776w">
+          <span>one more sip <small>2025</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-84411658" style="--columns: 1 / span 7" href="/media/71e4d66d6cb916ac0863adea.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/saint-petersburg-hq/84411658-1080.webp" sizes="(max-width: 700px) 100vw, 72vw"
+            srcset="/media/saint-petersburg-hq/84411658-480.webp 480w, /media/saint-petersburg-hq/84411658-768.webp 768w, /media/saint-petersburg-hq/84411658-1080.webp 1080w, /media/71e4d66d6cb916ac0863adea.jpg 1776w">
+          <span>late hours <small>2025</small></span>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a href="/#photos">← my photos</a>
+    <span>© kristina popova</span>
+  </footer>
+  <dialog aria-label="photo viewer">
+    <div class="viewer-tools">
+      <button class="zoom-out" aria-label="zoom out" title="zoom out (−)" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m15.5 15.5 6 6M6.5 10h7"/></svg>
+      </button>
+      <button class="zoom-in" aria-label="zoom in" title="zoom in (+)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m15.5 15.5 6 6M6.5 10h7M10 6.5v7"/></svg>
+      </button>
+      <button class="close" aria-label="close" autofocus>×</button>
+    </div>
+    <div class="photo-viewport">
+      <img alt="" draggable="false">
+    </div>
+    <div class="viewer-nav">
+      <button class="prev" aria-label="previous photo">←</button>
+      <span aria-live="polite"></span>
+      <button class="next" aria-label="next photo">→</button>
+    </div>
+  </dialog>
+</body>
+</html>

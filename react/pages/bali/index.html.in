@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>kristinstvo — bali</title>
+  <meta name="description" content="bali · 57 photos by kristina popova, december 2025 – january 2026.">
+  <link rel="canonical" href="https://kristinstvo.com/bali/">
+  <meta property="og:title" content="bali — kristina popova">
+  <meta property="og:image" content="https://kristinstvo.com/media/82faf366fa864241e08421c5.jpg">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="preload" href="/assets/overused-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/nav.css?v=11">
+  <link rel="stylesheet" href="/assets/album.css?v=17">
+  <script src="/assets/album.js?v=5" defer></script>
+</head>
+<body>
+  <header class="on-paper on-photos">
+    <a class="brand" href="/#top" aria-label="kristinstvo — home">
+      <svg aria-hidden="true" viewBox="0 0 100 96" fill="currentColor">
+        <path d="M50 0 62 36H100L69 59 81 95 50 73 19 95 31 59 0 36H38Z"/>
+      </svg>
+      <span class="brand-label" aria-hidden="true"><span>kristinstvo</span></span>
+    </a>
+    <nav aria-label="main">
+      <a href="/#about">
+        <svg aria-hidden="true"><use href="/assets/nav-icons.svg?v=2#about"/></svg>
+        <span>about</span>
+      </a>
+      <a href="/#photos" aria-current="true">
+        <svg aria-hidden="true"><use href="/assets/nav-icons.svg?v=2#photos"/></svg>
+        <span>my photos</span>
+      </a>
+      <a href="/#contact">
+        <svg aria-hidden="true"><use href="/assets/nav-icons.svg?v=2#contact"/></svg>
+        <span>contact</span>
+      </a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <a class="back" href="/#photos" aria-label="back to my photos">
+        <svg viewBox="0 0 32 24" aria-hidden="true"><path d="M30 12H2m10-10L2 12l10 10"/></svg>
+      </a>
+      <h1>bali</h1>
+      <p>57 photos on fujifilm x-t20<br>december&nbsp;2025 – january&nbsp;2026</p>
+    </div>
+    <section class="gallery" aria-label="bali photographs">
+      <div class="spread">
+        <a id="piece-83133493" href="/media/128c26faaa286c006c1fd470.jpg">
+          <img fetchpriority="high" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133493-1080.webp" sizes="66vw"
+            srcset="/media/bali-hq/83133493-480.webp 480w, /media/bali-hq/83133493-768.webp 768w, /media/bali-hq/83133493-1080.webp 1080w, /media/128c26faaa286c006c1fd470.jpg 1776w">
+          <span>five faces <small>2025</small></span>
+        </a>
+        <a id="piece-83133547" href="/media/6b7d9164eee59af6cd10d533.jpg">
+          <img fetchpriority="high" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133547-1080.webp" sizes="66vw"
+            srcset="/media/bali-hq/83133547-480.webp 480w, /media/bali-hq/83133547-768.webp 768w, /media/bali-hq/83133547-1080.webp 1080w, /media/6b7d9164eee59af6cd10d533.jpg 1776w">
+          <span>mountain mist <small>2025</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-83133499" style="--columns: 1 / span 4" href="/media/fa0c00e6c2074b6a929bbd4a.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133499-1080.webp" sizes="(max-width: 700px) 61vw, 40vw"
+            srcset="/media/bali-hq/83133499-480.webp 480w, /media/bali-hq/83133499-768.webp 768w, /media/bali-hq/83133499-1080.webp 1080w, /media/fa0c00e6c2074b6a929bbd4a.jpg 1776w">
+          <span>low tide <small>2025</small></span>
+        </a>
+        <a id="piece-83133490" style="--columns: 7 / span 3" href="/media/7d562ee44168ccdb5a4d30fd.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133490-1080.webp" sizes="(max-width: 700px) 61vw, 31vw"
+            srcset="/media/bali-hq/83133490-480.webp 480w, /media/bali-hq/83133490-768.webp 768w, /media/bali-hq/83133490-1080.webp 1080w, /media/7d562ee44168ccdb5a4d30fd.jpg 1776w">
+          <span>palm garden <small>2025</small></span>
+        </a>
+        <a id="piece-83133567" style="--columns: 10 / span 3" href="/media/0f3bfaddc99a3843e4694e32.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133567-1080.webp" sizes="(max-width: 700px) 100vw, 31vw"
+            srcset="/media/bali-hq/83133567-480.webp 480w, /media/bali-hq/83133567-768.webp 768w, /media/bali-hq/83133567-1080.webp 1080w, /media/0f3bfaddc99a3843e4694e32.jpg 1776w">
+          <span>to the beach <small>2026</small></span>
+        </a>
+      </div>
+      <div class="collage" style="--tracks: 92">
+        <a id="piece-83133550" class="label-left" style="grid-area: 1 / 46 / span 14 / span 20" href="/media/188c239c41bd80a0184c11d4.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133550-1080.webp" sizes="27vw"
+            srcset="/media/bali-hq/83133550-480.webp 480w, /media/bali-hq/83133550-768.webp 768w, /media/bali-hq/83133550-1080.webp 1080w, /media/188c239c41bd80a0184c11d4.jpg 1776w">
+          <span>on the ledge <small>2025</small></span>
+        </a>
+        <a id="piece-83133566" style="grid-area: 7 / 61 / span 20 / span 29" href="/media/37e274d74f4562960b7a81db.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133566-1080.webp" sizes="39vw"
+            srcset="/media/bali-hq/83133566-480.webp 480w, /media/bali-hq/83133566-768.webp 768w, /media/bali-hq/83133566-1080.webp 1080w, /media/37e274d74f4562960b7a81db.jpg 1776w">
+          <span>white water <small>2025</small></span>
+        </a>
+        <a id="piece-83133556" style="grid-area: 19 / 48 / span 12 / span 17" href="/media/f1eafc88de67d860cb36a293.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133556-1080.webp" sizes="23vw"
+            srcset="/media/bali-hq/83133556-480.webp 480w, /media/bali-hq/83133556-768.webp 768w, /media/bali-hq/83133556-1080.webp 1080w, /media/f1eafc88de67d860cb36a293.jpg 1776w">
+          <span>behind glass <small>2025</small></span>
+        </a>
+        <a id="piece-83133563" style="grid-area: 15 / 26 / span 17 / span 25" href="/media/88f4734ad509011de53f636e.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133563-1080.webp" sizes="34vw"
+            srcset="/media/bali-hq/83133563-480.webp 480w, /media/bali-hq/83133563-768.webp 768w, /media/bali-hq/83133563-1080.webp 1080w, /media/88f4734ad509011de53f636e.jpg 1776w">
+          <span>bamboo shade <small>2025</small></span>
+        </a>
+        <a id="piece-83133561" class="label-below" style="grid-area: 25 / 1 / span 22 / span 32" href="/media/b816ed97900a9e24e24c62e3.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133561-1080.webp" sizes="43vw"
+            srcset="/media/bali-hq/83133561-480.webp 480w, /media/bali-hq/83133561-768.webp 768w, /media/bali-hq/83133561-1080.webp 1080w, /media/b816ed97900a9e24e24c62e3.jpg 1776w">
+          <span>violet dusk <small>2026</small></span>
+        </a>
+        <a id="piece-83133558" style="grid-area: 37 / 23 / span 11 / span 16" href="/media/3c5774b2dbd13913fc5fa598.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133558-1080.webp" sizes="22vw"
+            srcset="/media/bali-hq/83133558-480.webp 480w, /media/bali-hq/83133558-768.webp 768w, /media/bali-hq/83133558-1080.webp 1080w, /media/3c5774b2dbd13913fc5fa598.jpg 1776w">
+          <span>on the hill <small>2025</small></span>
+        </a>
+        <a id="piece-83133559" class="label-right" style="grid-area: 41 / 34 / span 26 / span 39" href="/media/3f1a918821833bd0e965dd85.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133559-1080.webp" sizes="53vw"
+            srcset="/media/bali-hq/83133559-480.webp 480w, /media/bali-hq/83133559-768.webp 768w, /media/bali-hq/83133559-1080.webp 1080w, /media/3f1a918821833bd0e965dd85.jpg 1776w">
+          <span>blue valley <small>2026</small></span>
+        </a>
+        <a id="piece-83133557" style="grid-area: 63 / 58 / span 16 / span 23" href="/media/54660d511c3b3c4803ea6bd0.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133557-1080.webp" sizes="31vw"
+            srcset="/media/bali-hq/83133557-480.webp 480w, /media/bali-hq/83133557-768.webp 768w, /media/bali-hq/83133557-1080.webp 1080w, /media/54660d511c3b3c4803ea6bd0.jpg 1776w">
+          <span>rice terraces <small>2026</small></span>
+        </a>
+        <a id="piece-83133555" class="label-bottom" style="grid-area: 71 / 75 / span 12 / span 18" href="/media/1e073476a7cf2169fe6c3f60.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133555-1080.webp" sizes="24vw"
+            srcset="/media/bali-hq/83133555-480.webp 480w, /media/bali-hq/83133555-768.webp 768w, /media/bali-hq/83133555-1080.webp 1080w, /media/1e073476a7cf2169fe6c3f60.jpg 1776w">
+          <span>under the leaves <small>2025</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-83133553" style="--columns: 1 / span 3" href="/media/9aa400183a780446d78a5297.jpg">
+          <img loading="lazy" width="1184" height="1776" alt=""
+            src="/media/bali-hq/83133553-768.webp" sizes="(max-width: 700px) 61vw, 31vw"
+            srcset="/media/bali-hq/83133553-480.webp 480w, /media/bali-hq/83133553-768.webp 768w, /media/9aa400183a780446d78a5297.jpg 1184w">
+          <span>red room <small>2025</small></span>
+        </a>
+        <a id="piece-83133551" style="--columns: 6 / span 7" href="/media/f17c3f29d05c71485417aaee.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133551-1080.webp" sizes="(max-width: 700px) 61vw, 72vw"
+            srcset="/media/bali-hq/83133551-480.webp 480w, /media/bali-hq/83133551-768.webp 768w, /media/bali-hq/83133551-1080.webp 1080w, /media/f17c3f29d05c71485417aaee.jpg 1776w">
+          <span>down the hall <small>2026</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-83133548" style="--columns: 1 / span 5" href="/media/2670b4050f604fd9aef5ae62.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133548-1080.webp" sizes="(max-width: 700px) 61vw, 51vw"
+            srcset="/media/bali-hq/83133548-480.webp 480w, /media/bali-hq/83133548-768.webp 768w, /media/bali-hq/83133548-1080.webp 1080w, /media/2670b4050f604fd9aef5ae62.jpg 1776w">
+          <span>seaside tables <small>2025</small></span>
+        </a>
+        <a id="piece-83133546" style="--columns: 8 / span 5" href="/media/d0a0d4dc228cbbe0f19e3ead.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133546-1080.webp" sizes="(max-width: 700px) 61vw, 51vw"
+            srcset="/media/bali-hq/83133546-480.webp 480w, /media/bali-hq/83133546-768.webp 768w, /media/bali-hq/83133546-1080.webp 1080w, /media/d0a0d4dc228cbbe0f19e3ead.jpg 1776w">
+          <span>guardians <small>2026</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-83133545" style="--columns: 1 / span 8" href="/media/a965bf12861e0176cc94d2d8.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133545-1080.webp" sizes="(max-width: 700px) 100vw, 81vw"
+            srcset="/media/bali-hq/83133545-480.webp 480w, /media/bali-hq/83133545-768.webp 768w, /media/bali-hq/83133545-1080.webp 1080w, /media/a965bf12861e0176cc94d2d8.jpg 1776w">
+          <span>blue glow <small>2026</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-83133544" style="--columns: 1 / span 4" href="/media/da54caadd8b9adc1e3477ca0.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133544-1080.webp" sizes="(max-width: 700px) 61vw, 40vw"
+            srcset="/media/bali-hq/83133544-480.webp 480w, /media/bali-hq/83133544-768.webp 768w, /media/bali-hq/83133544-1080.webp 1080w, /media/da54caadd8b9adc1e3477ca0.jpg 1776w">
+          <span>street corner <small>2025</small></span>
+        </a>
+        <a id="piece-83133552" style="--columns: 6 / span 2" href="/media/bcd22c0bb081746ae435a9d7.jpg">
+          <img loading="lazy" width="1184" height="1776" alt=""
+            src="/media/bali-hq/83133552-768.webp" sizes="(max-width: 700px) 61vw, 20vw"
+            srcset="/media/bali-hq/83133552-480.webp 480w, /media/bali-hq/83133552-768.webp 768w, /media/bcd22c0bb081746ae435a9d7.jpg 1184w">
+          <span>between cliffs <small>2026</small></span>
+        </a>
+        <a id="piece-83133541" style="--columns: 9 / span 4" href="/media/8940ecdf4ecc7ebf88bc0d0c.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133541-1080.webp" sizes="(max-width: 700px) 100vw, 40vw"
+            srcset="/media/bali-hq/83133541-480.webp 480w, /media/bali-hq/83133541-768.webp 768w, /media/bali-hq/83133541-1080.webp 1080w, /media/8940ecdf4ecc7ebf88bc0d0c.jpg 1776w">
+          <span>frangipani <small>2025</small></span>
+        </a>
+      </div>
+      <div class="collage" style="--tracks: 90">
+        <a id="piece-83133537" class="label-right" style="grid-area: 1 / 1 / span 14 / span 20" href="/media/8370bf8e500647d9d0629479.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133537-1080.webp" sizes="27vw"
+            srcset="/media/bali-hq/83133537-480.webp 480w, /media/bali-hq/83133537-768.webp 768w, /media/bali-hq/83133537-1080.webp 1080w, /media/8370bf8e500647d9d0629479.jpg 1776w">
+          <span>offerings <small>2026</small></span>
+        </a>
+        <a id="piece-83133536" style="grid-area: 7 / 17 / span 10 / span 14" href="/media/540e00ae5f401c9415abfec2.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133536-1080.webp" sizes="19vw"
+            srcset="/media/bali-hq/83133536-480.webp 480w, /media/bali-hq/83133536-768.webp 768w, /media/bali-hq/83133536-1080.webp 1080w, /media/540e00ae5f401c9415abfec2.jpg 1776w">
+          <span>layers of green <small>2025</small></span>
+        </a>
+        <a id="piece-83133534" style="grid-area: 12 / 23 / span 18 / span 26" href="/media/70a33dc65e90b94c6465fbcc.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133534-1080.webp" sizes="35vw"
+            srcset="/media/bali-hq/83133534-480.webp 480w, /media/bali-hq/83133534-768.webp 768w, /media/bali-hq/83133534-1080.webp 1080w, /media/70a33dc65e90b94c6465fbcc.jpg 1776w">
+          <span>rooftops <small>2025</small></span>
+        </a>
+        <a id="piece-83133533" class="label-right" style="grid-area: 24 / 41 / span 22 / span 32" href="/media/ec14ed0c7b52c8e72a9b2672.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133533-1080.webp" sizes="43vw"
+            srcset="/media/bali-hq/83133533-480.webp 480w, /media/bali-hq/83133533-768.webp 768w, /media/bali-hq/83133533-1080.webp 1080w, /media/ec14ed0c7b52c8e72a9b2672.jpg 1776w">
+          <span>by the water <small>2025</small></span>
+        </a>
+        <a id="piece-83133532" style="grid-area: 38 / 67 / span 16 / span 24" href="/media/b99235d76d6cade07238c136.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133532-1080.webp" sizes="32vw"
+            srcset="/media/bali-hq/83133532-480.webp 480w, /media/bali-hq/83133532-768.webp 768w, /media/bali-hq/83133532-1080.webp 1080w, /media/b99235d76d6cade07238c136.jpg 1776w">
+          <span>silver lake <small>2026</small></span>
+        </a>
+        <a id="piece-83133531" class="label-bottom" style="grid-area: 49 / 52 / span 15 / span 22" href="/media/b3822551a8a535dce9da1d88.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133531-1080.webp" sizes="30vw"
+            srcset="/media/bali-hq/83133531-480.webp 480w, /media/bali-hq/83133531-768.webp 768w, /media/bali-hq/83133531-1080.webp 1080w, /media/b3822551a8a535dce9da1d88.jpg 1776w">
+          <span>palm fan <small>2025</small></span>
+        </a>
+        <a id="piece-83133529" class="label-left" style="grid-area: 44 / 20 / span 25 / span 37" href="/media/8a726ef1a5e60190a737d575.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133529-1080.webp" sizes="50vw"
+            srcset="/media/bali-hq/83133529-480.webp 480w, /media/bali-hq/83133529-768.webp 768w, /media/bali-hq/83133529-1080.webp 1080w, /media/8a726ef1a5e60190a737d575.jpg 1776w">
+          <span>cave mouth <small>2026</small></span>
+        </a>
+        <a id="piece-83133519" class="label-bottom" style="grid-area: 62 / 5 / span 12 / span 18" href="/media/f3dd8cc234912aed36f05dd3.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133519-1080.webp" sizes="24vw"
+            srcset="/media/bali-hq/83133519-480.webp 480w, /media/bali-hq/83133519-768.webp 768w, /media/bali-hq/83133519-1080.webp 1080w, /media/f3dd8cc234912aed36f05dd3.jpg 1776w">
+          <span>at the door <small>2025</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-83133518" style="--columns: 5 / span 8" href="/media/d485c6367f7f95c7d1229861.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133518-1080.webp" sizes="(max-width: 700px) 100vw, 81vw"
+            srcset="/media/bali-hq/83133518-480.webp 480w, /media/bali-hq/83133518-768.webp 768w, /media/bali-hq/83133518-1080.webp 1080w, /media/d485c6367f7f95c7d1229861.jpg 1776w">
+          <span>striped shawl <small>2026</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-83133517" style="--columns: 1 / span 4" href="/media/025cac19808abdb84437d5d8.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133517-1080.webp" sizes="(max-width: 700px) 61vw, 40vw"
+            srcset="/media/bali-hq/83133517-480.webp 480w, /media/bali-hq/83133517-768.webp 768w, /media/bali-hq/83133517-1080.webp 1080w, /media/025cac19808abdb84437d5d8.jpg 1776w">
+          <span>sticker wall <small>2025</small></span>
+        </a>
+        <a id="piece-83133513" style="--columns: 5 / span 4" href="/media/be2bbd501d4fe1bca94ab2e9.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133513-1080.webp" sizes="(max-width: 700px) 61vw, 40vw"
+            srcset="/media/bali-hq/83133513-480.webp 480w, /media/bali-hq/83133513-768.webp 768w, /media/bali-hq/83133513-1080.webp 1080w, /media/be2bbd501d4fe1bca94ab2e9.jpg 1776w">
+          <span>above the canopy <small>2025</small></span>
+        </a>
+        <a id="piece-83133512" style="--columns: 9 / span 4" href="/media/99908605827050d0958e37c5.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133512-1080.webp" sizes="(max-width: 700px) 100vw, 40vw"
+            srcset="/media/bali-hq/83133512-480.webp 480w, /media/bali-hq/83133512-768.webp 768w, /media/bali-hq/83133512-1080.webp 1080w, /media/99908605827050d0958e37c5.jpg 1776w">
+          <span>last light <small>2026</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-83133511" style="--columns: 1 / span 6" href="/media/7f67d0901c9b6a69ff3519ac.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133511-1080.webp" sizes="(max-width: 700px) 61vw, 61vw"
+            srcset="/media/bali-hq/83133511-480.webp 480w, /media/bali-hq/83133511-768.webp 768w, /media/bali-hq/83133511-1080.webp 1080w, /media/7f67d0901c9b6a69ff3519ac.jpg 1776w">
+          <span>water garden <small>2026</small></span>
+        </a>
+        <a id="piece-83133510" style="--columns: 10 / span 3" href="/media/aa1e03dbb35e378e048f5878.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133510-1080.webp" sizes="(max-width: 700px) 61vw, 31vw"
+            srcset="/media/bali-hq/83133510-480.webp 480w, /media/bali-hq/83133510-768.webp 768w, /media/bali-hq/83133510-1080.webp 1080w, /media/aa1e03dbb35e378e048f5878.jpg 1776w">
+          <span>surfboards <small>2025</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-83133509" style="--columns: 1 / span 7" href="/media/3fb80983d32e523cc3306a37.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133509-1080.webp" sizes="(max-width: 700px) 61vw, 72vw"
+            srcset="/media/bali-hq/83133509-480.webp 480w, /media/bali-hq/83133509-768.webp 768w, /media/bali-hq/83133509-1080.webp 1080w, /media/3fb80983d32e523cc3306a37.jpg 1776w">
+          <span>against the sky <small>2025</small></span>
+        </a>
+        <a id="piece-83133508" style="--columns: 8 / span 5" href="/media/a41218990a6690c6d5f8e86b.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133508-1080.webp" sizes="(max-width: 700px) 61vw, 51vw"
+            srcset="/media/bali-hq/83133508-480.webp 480w, /media/bali-hq/83133508-768.webp 768w, /media/bali-hq/83133508-1080.webp 1080w, /media/a41218990a6690c6d5f8e86b.jpg 1776w">
+          <span>rocky shore <small>2026</small></span>
+        </a>
+      </div>
+      <div class="collage" style="--tracks: 94">
+        <a id="piece-83133507" class="label-left" style="grid-area: 2 / 44 / span 12 / span 18" href="/media/82efdae6172c9a07a94005ae.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133507-1080.webp" sizes="24vw"
+            srcset="/media/bali-hq/83133507-480.webp 480w, /media/bali-hq/83133507-768.webp 768w, /media/bali-hq/83133507-1080.webp 1080w, /media/82efdae6172c9a07a94005ae.jpg 1776w">
+          <span>beach walk <small>2026</small></span>
+        </a>
+        <a id="piece-83133506" style="grid-area: 11 / 29 / span 14 / span 20" href="/media/dbf2968dc13a8a43158ca757.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133506-1080.webp" sizes="27vw"
+            srcset="/media/bali-hq/83133506-480.webp 480w, /media/bali-hq/83133506-768.webp 768w, /media/bali-hq/83133506-1080.webp 1080w, /media/dbf2968dc13a8a43158ca757.jpg 1776w">
+          <span>mountain blue <small>2026</small></span>
+        </a>
+        <a id="piece-83133505" style="grid-area: 16 / 12 / span 14 / span 21" href="/media/8dc76cfd1271aa85c1d1225e.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133505-1080.webp" sizes="28vw"
+            srcset="/media/bali-hq/83133505-480.webp 480w, /media/bali-hq/83133505-768.webp 768w, /media/bali-hq/83133505-1080.webp 1080w, /media/8dc76cfd1271aa85c1d1225e.jpg 1776w">
+          <span>carved in stone <small>2026</small></span>
+        </a>
+        <a id="piece-83133504" style="grid-area: 24 / 1 / span 10 / span 14" href="/media/42551af6ae7a1118ae26180b.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133504-1080.webp" sizes="19vw"
+            srcset="/media/bali-hq/83133504-480.webp 480w, /media/bali-hq/83133504-768.webp 768w, /media/bali-hq/83133504-1080.webp 1080w, /media/42551af6ae7a1118ae26180b.jpg 1776w">
+          <span>painted stories <small>2026</small></span>
+        </a>
+        <a id="piece-83133502" style="grid-area: 28 / 14 / span 25 / span 37" href="/media/b9651de062cbdd2732909bb1.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133502-1080.webp" sizes="50vw"
+            srcset="/media/bali-hq/83133502-480.webp 480w, /media/bali-hq/83133502-768.webp 768w, /media/bali-hq/83133502-1080.webp 1080w, /media/b9651de062cbdd2732909bb1.jpg 1776w">
+          <span>on the rocks <small>2025</small></span>
+        </a>
+        <a id="piece-83133501" class="label-top" style="grid-area: 38 / 45 / span 13 / span 19" href="/media/cc6b1957bad5e1349ce36f49.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133501-1080.webp" sizes="26vw"
+            srcset="/media/bali-hq/83133501-480.webp 480w, /media/bali-hq/83133501-768.webp 768w, /media/bali-hq/83133501-1080.webp 1080w, /media/cc6b1957bad5e1349ce36f49.jpg 1776w">
+          <span>road to the sea <small>2026</small></span>
+        </a>
+        <a id="piece-83133500" style="grid-area: 44 / 57 / span 12 / span 17" href="/media/73e6a98dc88b25756934a266.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133500-1080.webp" sizes="23vw"
+            srcset="/media/bali-hq/83133500-480.webp 480w, /media/bali-hq/83133500-768.webp 768w, /media/bali-hq/83133500-1080.webp 1080w, /media/73e6a98dc88b25756934a266.jpg 1776w">
+          <span>colours and faces <small>2026</small></span>
+        </a>
+        <a id="piece-83133498" style="grid-area: 52 / 69 / span 18 / span 26" href="/media/992d78ee739f423b45d2915c.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133498-1080.webp" sizes="35vw"
+            srcset="/media/bali-hq/83133498-480.webp 480w, /media/bali-hq/83133498-768.webp 768w, /media/bali-hq/83133498-1080.webp 1080w, /media/992d78ee739f423b45d2915c.jpg 1776w">
+          <span>looking up <small>2026</small></span>
+        </a>
+        <a id="piece-83133497" class="label-bottom" style="grid-area: 65 / 39 / span 23 / span 34" href="/media/301b222757dca140bb734740.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133497-1080.webp" sizes="46vw"
+            srcset="/media/bali-hq/83133497-480.webp 480w, /media/bali-hq/83133497-768.webp 768w, /media/bali-hq/83133497-1080.webp 1080w, /media/301b222757dca140bb734740.jpg 1776w">
+          <span>yellow parasols <small>2026</small></span>
+        </a>
+        <a id="piece-83133496" style="grid-area: 65 / 23 / span 14 / span 20" href="/media/03f6ec52af89a5214c57106c.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133496-1080.webp" sizes="27vw"
+            srcset="/media/bali-hq/83133496-480.webp 480w, /media/bali-hq/83133496-768.webp 768w, /media/bali-hq/83133496-1080.webp 1080w, /media/03f6ec52af89a5214c57106c.jpg 1776w">
+          <span>temple roofs <small>2025</small></span>
+        </a>
+        <a id="piece-83133495" class="label-bottom" style="grid-area: 75 / 4 / span 15 / span 22" href="/media/7bc7ab16e6c80ecef466bb77.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133495-1080.webp" sizes="30vw"
+            srcset="/media/bali-hq/83133495-480.webp 480w, /media/bali-hq/83133495-768.webp 768w, /media/bali-hq/83133495-1080.webp 1080w, /media/7bc7ab16e6c80ecef466bb77.jpg 1776w">
+          <span>poolside <small>2025</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-83133492" style="--columns: 1 / span 5" href="/media/7281468797e73130a47d8a69.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133492-1080.webp" sizes="(max-width: 700px) 61vw, 51vw"
+            srcset="/media/bali-hq/83133492-480.webp 480w, /media/bali-hq/83133492-768.webp 768w, /media/bali-hq/83133492-1080.webp 1080w, /media/7281468797e73130a47d8a69.jpg 1776w">
+          <span>night palms <small>2026</small></span>
+        </a>
+        <a id="piece-83133489" style="--columns: 8 / span 5" href="/media/99e9c7c56614832bc174e002.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133489-1080.webp" sizes="(max-width: 700px) 61vw, 51vw"
+            srcset="/media/bali-hq/83133489-480.webp 480w, /media/bali-hq/83133489-768.webp 768w, /media/bali-hq/83133489-1080.webp 1080w, /media/99e9c7c56614832bc174e002.jpg 1776w">
+          <span>stone bird <small>2026</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-83133488" style="--columns: 1 / span 3" href="/media/3109efd551b400f0b9c8dbd2.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133488-1080.webp" sizes="(max-width: 700px) 61vw, 31vw"
+            srcset="/media/bali-hq/83133488-480.webp 480w, /media/bali-hq/83133488-768.webp 768w, /media/bali-hq/83133488-1080.webp 1080w, /media/3109efd551b400f0b9c8dbd2.jpg 1776w">
+          <span>along the coast <small>2026</small></span>
+        </a>
+        <a id="piece-83133487" style="--columns: 6 / span 3" href="/media/0670fba865e599de87474ff6.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133487-1080.webp" sizes="(max-width: 700px) 61vw, 31vw"
+            srcset="/media/bali-hq/83133487-480.webp 480w, /media/bali-hq/83133487-768.webp 768w, /media/bali-hq/83133487-1080.webp 1080w, /media/0670fba865e599de87474ff6.jpg 1776w">
+          <span>garden steps <small>2026</small></span>
+        </a>
+        <a id="piece-83133486" style="--columns: 10 / span 3" href="/media/5c4bf4b004fbaf846aee6448.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133486-1080.webp" sizes="(max-width: 700px) 100vw, 31vw"
+            srcset="/media/bali-hq/83133486-480.webp 480w, /media/bali-hq/83133486-768.webp 768w, /media/bali-hq/83133486-1080.webp 1080w, /media/5c4bf4b004fbaf846aee6448.jpg 1776w">
+          <span>under the tree <small>2025</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-83133485" style="--columns: 1 / span 3" href="/media/e69afa608eac0c038fb29f18.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133485-1080.webp" sizes="(max-width: 700px) 61vw, 31vw"
+            srcset="/media/bali-hq/83133485-480.webp 480w, /media/bali-hq/83133485-768.webp 768w, /media/bali-hq/83133485-1080.webp 1080w, /media/e69afa608eac0c038fb29f18.jpg 1776w">
+          <span>twisted roots <small>2026</small></span>
+        </a>
+        <a id="piece-83133484" style="--columns: 4 / span 4" href="/media/5b21e4076cadc4c1a190c975.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133484-1080.webp" sizes="(max-width: 700px) 61vw, 40vw"
+            srcset="/media/bali-hq/83133484-480.webp 480w, /media/bali-hq/83133484-768.webp 768w, /media/bali-hq/83133484-1080.webp 1080w, /media/5b21e4076cadc4c1a190c975.jpg 1776w">
+          <span>bow of a boat <small>2026</small></span>
+        </a>
+        <a id="piece-83133483" style="--columns: 8 / span 5" href="/media/852ffe4f7002b54f98064428.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/bali-hq/83133483-1080.webp" sizes="(max-width: 700px) 100vw, 51vw"
+            srcset="/media/bali-hq/83133483-480.webp 480w, /media/bali-hq/83133483-768.webp 768w, /media/bali-hq/83133483-1080.webp 1080w, /media/852ffe4f7002b54f98064428.jpg 1776w">
+          <span>blue felt <small>2026</small></span>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a href="/#photos">← my photos</a>
+    <span>© kristina popova</span>
+  </footer>
+  <dialog aria-label="photo viewer">
+    <div class="viewer-tools">
+      <button class="zoom-out" aria-label="zoom out" title="zoom out (−)" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m15.5 15.5 6 6M6.5 10h7"/></svg>
+      </button>
+      <button class="zoom-in" aria-label="zoom in" title="zoom in (+)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m15.5 15.5 6 6M6.5 10h7M10 6.5v7"/></svg>
+      </button>
+      <button class="close" aria-label="close" autofocus>×</button>
+    </div>
+    <div class="photo-viewport">
+      <img alt="" draggable="false">
+    </div>
+    <div class="viewer-nav">
+      <button class="prev" aria-label="previous photo">←</button>
+      <span aria-live="polite"></span>
+      <button class="next" aria-label="next photo">→</button>
+    </div>
+  </dialog>
+</body>
+</html>

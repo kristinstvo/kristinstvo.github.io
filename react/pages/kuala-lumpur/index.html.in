@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>kristinstvo — kuala lumpur</title>
+  <meta name="description" content="kuala lumpur · 57 photos by kristina popova, december 2026.">
+  <link rel="canonical" href="https://kristinstvo.com/kuala-lumpur/">
+  <meta property="og:title" content="kuala lumpur — kristina popova">
+  <meta property="og:image" content="https://kristinstvo.com/media/kuala-lumpur-cover.jpg">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="preload" href="/assets/overused-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/nav.css?v=11">
+  <link rel="stylesheet" href="/assets/album.css?v=17">
+  <script src="/assets/album.js?v=5" defer></script>
+</head>
+<body>
+  <header class="on-paper on-photos">
+    <a class="brand" href="/#top" aria-label="kristinstvo — home">
+      <svg aria-hidden="true" viewBox="0 0 100 96" fill="currentColor">
+        <path d="M50 0 62 36H100L69 59 81 95 50 73 19 95 31 59 0 36H38Z"/>
+      </svg>
+      <span class="brand-label" aria-hidden="true"><span>kristinstvo</span></span>
+    </a>
+    <nav aria-label="main">
+      <a href="/#about">
+        <svg aria-hidden="true"><use href="/assets/nav-icons.svg?v=2#about"/></svg>
+        <span>about</span>
+      </a>
+      <a href="/#photos" aria-current="true">
+        <svg aria-hidden="true"><use href="/assets/nav-icons.svg?v=2#photos"/></svg>
+        <span>my photos</span>
+      </a>
+      <a href="/#contact">
+        <svg aria-hidden="true"><use href="/assets/nav-icons.svg?v=2#contact"/></svg>
+        <span>contact</span>
+      </a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <a class="back" href="/#photos" aria-label="back to my photos">
+        <svg viewBox="0 0 32 24" aria-hidden="true"><path d="M30 12H2m10-10L2 12l10 10"/></svg>
+      </a>
+      <h1>kuala lumpur</h1>
+      <p>57 photos on fujifilm x-t20<br>december&nbsp;2026</p>
+    </div>
+    <section class="gallery" aria-label="kuala lumpur photographs">
+      <div class="spread">
+        <a id="piece-7192" href="/media/kuala-lumpur-hq/7192-zoom.webp" data-view="/media/kuala-lumpur-hq/7192-1920.webp">
+          <img fetchpriority="high" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/7192-1080.webp" sizes="46vw"
+            srcset="/media/kuala-lumpur-hq/7192-480.webp 480w, /media/kuala-lumpur-hq/7192-768.webp 768w, /media/kuala-lumpur-hq/7192-1080.webp 1080w, /media/kuala-lumpur-hq/7192-1920.webp 1920w">
+          <span>petronas towers <small>2026</small></span>
+        </a>
+        <a id="piece-7010" href="/media/kuala-lumpur-hq/7010-zoom.webp" data-view="/media/kuala-lumpur-hq/7010-1920.webp">
+          <img fetchpriority="high" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/7010-1080.webp" sizes="46vw"
+            srcset="/media/kuala-lumpur-hq/7010-480.webp 480w, /media/kuala-lumpur-hq/7010-768.webp 768w, /media/kuala-lumpur-hq/7010-1080.webp 1080w, /media/kuala-lumpur-hq/7010-1920.webp 1920w">
+          <span>under one umbrella <small>2026</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-6967" style="--columns: 1 / span 4" href="/media/kuala-lumpur-hq/6967-zoom.webp" data-view="/media/kuala-lumpur-hq/6967-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/6967-1080.webp" sizes="(max-width: 700px) 44vw, 30vw"
+            srcset="/media/kuala-lumpur-hq/6967-480.webp 480w, /media/kuala-lumpur-hq/6967-768.webp 768w, /media/kuala-lumpur-hq/6967-1080.webp 1080w, /media/kuala-lumpur-hq/6967-1920.webp 1920w">
+          <span>parked scooters <small>2026</small></span>
+        </a>
+        <a id="piece-6928" style="--columns: 7 / span 4" href="/media/kuala-lumpur-hq/6928-zoom.webp" data-view="/media/kuala-lumpur-hq/6928-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/6928-1080.webp" sizes="(max-width: 700px) 44vw, 30vw"
+            srcset="/media/kuala-lumpur-hq/6928-480.webp 480w, /media/kuala-lumpur-hq/6928-768.webp 768w, /media/kuala-lumpur-hq/6928-1080.webp 1080w, /media/kuala-lumpur-hq/6928-1920.webp 1920w">
+          <span>merdeka 118 <small>2026</small></span>
+        </a>
+      </div>
+      <div class="collage" style="--tracks: 90">
+        <a id="piece-7002" class="label-right" style="grid-area: 1 / 1 / span 25 / span 16" href="/media/kuala-lumpur-hq/7002-zoom.webp" data-view="/media/kuala-lumpur-hq/7002-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/7002-1080.webp" sizes="16vw"
+            srcset="/media/kuala-lumpur-hq/7002-480.webp 480w, /media/kuala-lumpur-hq/7002-768.webp 768w, /media/kuala-lumpur-hq/7002-1080.webp 1080w, /media/kuala-lumpur-hq/7002-1920.webp 1920w">
+          <span>palm leaves <small>2026</small></span>
+        </a>
+        <a id="piece-6885" style="grid-area: 10 / 14 / span 20 / span 13" href="/media/kuala-lumpur-hq/6885-zoom.webp" data-view="/media/kuala-lumpur-hq/6885-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/6885-1080.webp" sizes="13vw"
+            srcset="/media/kuala-lumpur-hq/6885-480.webp 480w, /media/kuala-lumpur-hq/6885-768.webp 768w, /media/kuala-lumpur-hq/6885-1080.webp 1080w, /media/kuala-lumpur-hq/6885-1920.webp 1920w">
+          <span>morning traffic <small>2026</small></span>
+        </a>
+        <a id="piece-7021" style="grid-area: 16 / 24 / span 25 / span 16" href="/media/kuala-lumpur-hq/7021-zoom.webp" data-view="/media/kuala-lumpur-hq/7021-1920.webp">
+          <img loading="lazy" width="1920" height="2881" alt=""
+            src="/media/kuala-lumpur-hq/7021-1080.webp" sizes="16vw"
+            srcset="/media/kuala-lumpur-hq/7021-480.webp 480w, /media/kuala-lumpur-hq/7021-768.webp 768w, /media/kuala-lumpur-hq/7021-1080.webp 1080w, /media/kuala-lumpur-hq/7021-1920.webp 1920w">
+          <span>which way <small>2026</small></span>
+        </a>
+        <a id="piece-6956" class="label-right" style="grid-area: 29 / 37 / span 23 / span 33" href="/media/kuala-lumpur-hq/6956-zoom.webp" data-view="/media/kuala-lumpur-hq/6956-1920.webp">
+          <img loading="lazy" width="1920" height="1280" alt=""
+            src="/media/kuala-lumpur-hq/6956-1080.webp" sizes="33vw"
+            srcset="/media/kuala-lumpur-hq/6956-480.webp 480w, /media/kuala-lumpur-hq/6956-768.webp 768w, /media/kuala-lumpur-hq/6956-1080.webp 1080w, /media/kuala-lumpur-hq/6956-1920.webp 1920w">
+          <span>box junction <small>2026</small></span>
+        </a>
+        <a id="piece-7034" style="grid-area: 41 / 67 / span 36 / span 24" href="/media/kuala-lumpur-hq/7034-zoom.webp" data-view="/media/kuala-lumpur-hq/7034-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/7034-1080.webp" sizes="24vw"
+            srcset="/media/kuala-lumpur-hq/7034-480.webp 480w, /media/kuala-lumpur-hq/7034-768.webp 768w, /media/kuala-lumpur-hq/7034-1080.webp 1080w, /media/kuala-lumpur-hq/7034-1920.webp 1920w">
+          <span>blue shutters <small>2026</small></span>
+        </a>
+        <a id="piece-6945" class="label-bottom" style="grid-area: 56 / 54 / span 28 / span 18" href="/media/kuala-lumpur-hq/6945-zoom.webp" data-view="/media/kuala-lumpur-hq/6945-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/6945-1080.webp" sizes="18vw"
+            srcset="/media/kuala-lumpur-hq/6945-480.webp 480w, /media/kuala-lumpur-hq/6945-768.webp 768w, /media/kuala-lumpur-hq/6945-1080.webp 1080w, /media/kuala-lumpur-hq/6945-1920.webp 1920w">
+          <span>colonnade <small>2026</small></span>
+        </a>
+        <a id="piece-7076" style="grid-area: 64 / 40 / span 26 / span 17" href="/media/kuala-lumpur-hq/7076-zoom.webp" data-view="/media/kuala-lumpur-hq/7076-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/7076-1080.webp" sizes="17vw"
+            srcset="/media/kuala-lumpur-hq/7076-480.webp 480w, /media/kuala-lumpur-hq/7076-768.webp 768w, /media/kuala-lumpur-hq/7076-1080.webp 1080w, /media/kuala-lumpur-hq/7076-1920.webp 1920w">
+          <span>bus stop <small>2026</small></span>
+        </a>
+        <a id="piece-7016" class="label-left" style="grid-area: 74 / 23 / span 30 / span 20" href="/media/kuala-lumpur-hq/7016-zoom.webp" data-view="/media/kuala-lumpur-hq/7016-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/7016-1080.webp" sizes="20vw"
+            srcset="/media/kuala-lumpur-hq/7016-480.webp 480w, /media/kuala-lumpur-hq/7016-768.webp 768w, /media/kuala-lumpur-hq/7016-1080.webp 1080w, /media/kuala-lumpur-hq/7016-1920.webp 1920w">
+          <span>temple gate <small>2026</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-7017" style="--columns: 1 / span 7" href="/media/kuala-lumpur-hq/7017-zoom.webp" data-view="/media/kuala-lumpur-hq/7017-1920.webp">
+          <img loading="lazy" width="1920" height="1280" alt=""
+            src="/media/kuala-lumpur-hq/7017-1080.webp" sizes="(max-width: 700px) 44vw, 53vw"
+            srcset="/media/kuala-lumpur-hq/7017-480.webp 480w, /media/kuala-lumpur-hq/7017-768.webp 768w, /media/kuala-lumpur-hq/7017-1080.webp 1080w, /media/kuala-lumpur-hq/7017-1920.webp 1920w">
+          <span>red lanterns <small>2026</small></span>
+        </a>
+        <a id="piece-6977" style="--columns: 10 / span 3" href="/media/kuala-lumpur-hq/6977-zoom.webp" data-view="/media/kuala-lumpur-hq/6977-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/6977-1080.webp" sizes="(max-width: 700px) 44vw, 23vw"
+            srcset="/media/kuala-lumpur-hq/6977-480.webp 480w, /media/kuala-lumpur-hq/6977-768.webp 768w, /media/kuala-lumpur-hq/6977-1080.webp 1080w, /media/kuala-lumpur-hq/6977-1920.webp 1920w">
+          <span>above the roofs <small>2026</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-7046" style="--columns: 1 / span 3" href="/media/kuala-lumpur-hq/7046-zoom.webp" data-view="/media/kuala-lumpur-hq/7046-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/7046-1080.webp" sizes="(max-width: 700px) 44vw, 23vw"
+            srcset="/media/kuala-lumpur-hq/7046-480.webp 480w, /media/kuala-lumpur-hq/7046-768.webp 768w, /media/kuala-lumpur-hq/7046-1080.webp 1080w, /media/kuala-lumpur-hq/7046-1920.webp 1920w">
+          <span>at the window <small>2026</small></span>
+        </a>
+        <a id="piece-6937" style="--columns: 5 / span 4" href="/media/kuala-lumpur-hq/6937-zoom.webp" data-view="/media/kuala-lumpur-hq/6937-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/6937-1080.webp" sizes="(max-width: 700px) 44vw, 30vw"
+            srcset="/media/kuala-lumpur-hq/6937-480.webp 480w, /media/kuala-lumpur-hq/6937-768.webp 768w, /media/kuala-lumpur-hq/6937-1080.webp 1080w, /media/kuala-lumpur-hq/6937-1920.webp 1920w">
+          <span>yellow crossing <small>2026</small></span>
+        </a>
+        <a id="piece-7191" style="--columns: 10 / span 3" href="/media/kuala-lumpur-hq/7191-zoom.webp" data-view="/media/kuala-lumpur-hq/7191-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/7191-1080.webp" sizes="(max-width: 700px) 66vw, 23vw"
+            srcset="/media/kuala-lumpur-hq/7191-480.webp 480w, /media/kuala-lumpur-hq/7191-768.webp 768w, /media/kuala-lumpur-hq/7191-1080.webp 1080w, /media/kuala-lumpur-hq/7191-1920.webp 1920w">
+          <span>on the lawn <small>2026</small></span>
+        </a>
+      </div>
+      <div class="collage" style="--tracks: 90">
+        <a id="piece-7025" class="label-left" style="grid-area: 1 / 76 / span 23 / span 15" href="/media/kuala-lumpur-hq/7025-zoom.webp" data-view="/media/kuala-lumpur-hq/7025-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/7025-1080.webp" sizes="15vw"
+            srcset="/media/kuala-lumpur-hq/7025-480.webp 480w, /media/kuala-lumpur-hq/7025-768.webp 768w, /media/kuala-lumpur-hq/7025-1080.webp 1080w, /media/kuala-lumpur-hq/7025-1920.webp 1920w">
+          <span>wall of faces <small>2026</small></span>
+        </a>
+        <a id="piece-7048" style="grid-area: 9 / 62 / span 26 / span 17" href="/media/kuala-lumpur-hq/7048-zoom.webp" data-view="/media/kuala-lumpur-hq/7048-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/7048-1080.webp" sizes="17vw"
+            srcset="/media/kuala-lumpur-hq/7048-480.webp 480w, /media/kuala-lumpur-hq/7048-768.webp 768w, /media/kuala-lumpur-hq/7048-1080.webp 1080w, /media/kuala-lumpur-hq/7048-1920.webp 1920w">
+          <span>flags in a row <small>2026</small></span>
+        </a>
+        <a id="piece-7042" style="grid-area: 20 / 49 / span 24 / span 16" href="/media/kuala-lumpur-hq/7042-zoom.webp" data-view="/media/kuala-lumpur-hq/7042-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/7042-1080.webp" sizes="16vw"
+            srcset="/media/kuala-lumpur-hq/7042-480.webp 480w, /media/kuala-lumpur-hq/7042-768.webp 768w, /media/kuala-lumpur-hq/7042-1080.webp 1080w, /media/kuala-lumpur-hq/7042-1920.webp 1920w">
+          <span>a seat for two <small>2026</small></span>
+        </a>
+        <a id="piece-7279" class="label-left" style="grid-area: 29 / 33 / span 29 / span 19" href="/media/kuala-lumpur-hq/7279-zoom.webp" data-view="/media/kuala-lumpur-hq/7279-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/7279-1080.webp" sizes="19vw"
+            srcset="/media/kuala-lumpur-hq/7279-480.webp 480w, /media/kuala-lumpur-hq/7279-768.webp 768w, /media/kuala-lumpur-hq/7279-1080.webp 1080w, /media/kuala-lumpur-hq/7279-1920.webp 1920w">
+          <span>a glimpse <small>2026</small></span>
+        </a>
+        <a id="piece-6992" style="grid-area: 40 / 19 / span 26 / span 17" href="/media/kuala-lumpur-hq/6992-zoom.webp" data-view="/media/kuala-lumpur-hq/6992-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/6992-1080.webp" sizes="17vw"
+            srcset="/media/kuala-lumpur-hq/6992-480.webp 480w, /media/kuala-lumpur-hq/6992-768.webp 768w, /media/kuala-lumpur-hq/6992-1080.webp 1080w, /media/kuala-lumpur-hq/6992-1920.webp 1920w">
+          <span>market lane <small>2026</small></span>
+        </a>
+        <a id="piece-7030" class="label-below" style="grid-area: 58 / 1 / span 22 / span 32" href="/media/kuala-lumpur-hq/7030-zoom.webp" data-view="/media/kuala-lumpur-hq/7030-1920.webp">
+          <img loading="lazy" width="1920" height="1280" alt=""
+            src="/media/kuala-lumpur-hq/7030-1080.webp" sizes="32vw"
+            srcset="/media/kuala-lumpur-hq/7030-480.webp 480w, /media/kuala-lumpur-hq/7030-768.webp 768w, /media/kuala-lumpur-hq/7030-1080.webp 1080w, /media/kuala-lumpur-hq/7030-1920.webp 1920w">
+          <span>stickers <small>2026</small></span>
+        </a>
+        <a id="piece-7039" style="grid-area: 70 / 29 / span 24 / span 16" href="/media/kuala-lumpur-hq/7039-zoom.webp" data-view="/media/kuala-lumpur-hq/7039-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/7039-1080.webp" sizes="16vw"
+            srcset="/media/kuala-lumpur-hq/7039-480.webp 480w, /media/kuala-lumpur-hq/7039-768.webp 768w, /media/kuala-lumpur-hq/7039-1080.webp 1080w, /media/kuala-lumpur-hq/7039-1920.webp 1920w">
+          <span>the craftsman <small>2026</small></span>
+        </a>
+        <a id="piece-7303" class="label-right" style="grid-area: 79 / 42 / span 28 / span 18" href="/media/kuala-lumpur-hq/7303-zoom.webp" data-view="/media/kuala-lumpur-hq/7303-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/7303-1080.webp" sizes="18vw"
+            srcset="/media/kuala-lumpur-hq/7303-480.webp 480w, /media/kuala-lumpur-hq/7303-768.webp 768w, /media/kuala-lumpur-hq/7303-1080.webp 1080w, /media/kuala-lumpur-hq/7303-1920.webp 1920w">
+          <span>on two wheels <small>2026</small></span>
+        </a>
+      </div>
+      <div class="spread">
+        <a id="piece-7123" href="/media/kuala-lumpur-hq/7123-zoom.webp" data-view="/media/kuala-lumpur-hq/7123-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/7123-1080.webp" sizes="46vw"
+            srcset="/media/kuala-lumpur-hq/7123-480.webp 480w, /media/kuala-lumpur-hq/7123-768.webp 768w, /media/kuala-lumpur-hq/7123-1080.webp 1080w, /media/kuala-lumpur-hq/7123-1920.webp 1920w">
+          <span>skybridge <small>2026</small></span>
+        </a>
+        <a id="piece-7220" href="/media/kuala-lumpur-hq/7220-zoom.webp" data-view="/media/kuala-lumpur-hq/7220-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/7220-1080.webp" sizes="46vw"
+            srcset="/media/kuala-lumpur-hq/7220-480.webp 480w, /media/kuala-lumpur-hq/7220-768.webp 768w, /media/kuala-lumpur-hq/7220-1080.webp 1080w, /media/kuala-lumpur-hq/7220-1920.webp 1920w">
+          <span>two feet <small>2026</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-7116" style="--columns: 1 / span 7" href="/media/kuala-lumpur-hq/7116-zoom.webp" data-view="/media/kuala-lumpur-hq/7116-1920.webp">
+          <img loading="lazy" width="1920" height="1280" alt=""
+            src="/media/kuala-lumpur-hq/7116-1080.webp" sizes="(max-width: 700px) 44vw, 53vw"
+            srcset="/media/kuala-lumpur-hq/7116-480.webp 480w, /media/kuala-lumpur-hq/7116-768.webp 768w, /media/kuala-lumpur-hq/7116-1080.webp 1080w, /media/kuala-lumpur-hq/7116-1920.webp 1920w">
+          <span>a pool of blue <small>2026</small></span>
+        </a>
+        <a id="piece-7217" style="--columns: 10 / span 3" href="/media/kuala-lumpur-hq/7217-zoom.webp" data-view="/media/kuala-lumpur-hq/7217-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/7217-1080.webp" sizes="(max-width: 700px) 44vw, 23vw"
+            srcset="/media/kuala-lumpur-hq/7217-480.webp 480w, /media/kuala-lumpur-hq/7217-768.webp 768w, /media/kuala-lumpur-hq/7217-1080.webp 1080w, /media/kuala-lumpur-hq/7217-1920.webp 1920w">
+          <span>running track <small>2026</small></span>
+        </a>
+      </div>
+      <div class="collage" style="--tracks: 90">
+        <a id="piece-6884" class="label-right" style="grid-area: 1 / 37 / span 23 / span 15" href="/media/kuala-lumpur-hq/6884-zoom.webp" data-view="/media/kuala-lumpur-hq/6884-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/6884-1080.webp" sizes="15vw"
+            srcset="/media/kuala-lumpur-hq/6884-480.webp 480w, /media/kuala-lumpur-hq/6884-768.webp 768w, /media/kuala-lumpur-hq/6884-1080.webp 1080w, /media/kuala-lumpur-hq/6884-1920.webp 1920w">
+          <span>silver spire <small>2026</small></span>
+        </a>
+        <a id="piece-261210041637" style="grid-area: 10 / 23 / span 26 / span 17" href="/media/kuala-lumpur-hq/261210041637-zoom.webp" data-view="/media/kuala-lumpur-hq/261210041637-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/261210041637-1080.webp" sizes="17vw"
+            srcset="/media/kuala-lumpur-hq/261210041637-480.webp 480w, /media/kuala-lumpur-hq/261210041637-768.webp 768w, /media/kuala-lumpur-hq/261210041637-1080.webp 1080w, /media/kuala-lumpur-hq/261210041637-1920.webp 1920w">
+          <span>yellow flowers <small>2026</small></span>
+        </a>
+        <a id="piece-7293" style="grid-area: 23 / 1 / span 38 / span 25" href="/media/kuala-lumpur-hq/7293-zoom.webp" data-view="/media/kuala-lumpur-hq/7293-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/7293-1080.webp" sizes="25vw"
+            srcset="/media/kuala-lumpur-hq/7293-480.webp 480w, /media/kuala-lumpur-hq/7293-768.webp 768w, /media/kuala-lumpur-hq/7293-1080.webp 1080w, /media/kuala-lumpur-hq/7293-1920.webp 1920w">
+          <span>glass scales <small>2026</small></span>
+        </a>
+        <a id="piece-261210043451" class="label-top" style="grid-area: 44 / 22 / span 22 / span 32" href="/media/kuala-lumpur-hq/261210043451-zoom.webp" data-view="/media/kuala-lumpur-hq/261210043451-1920.webp">
+          <img loading="lazy" width="1920" height="1280" alt=""
+            src="/media/kuala-lumpur-hq/261210043451-1080.webp" sizes="32vw"
+            srcset="/media/kuala-lumpur-hq/261210043451-480.webp 480w, /media/kuala-lumpur-hq/261210043451-768.webp 768w, /media/kuala-lumpur-hq/261210043451-1080.webp 1080w, /media/kuala-lumpur-hq/261210043451-1920.webp 1920w">
+          <span>woven roof <small>2026</small></span>
+        </a>
+        <a id="piece-261210044429" style="grid-area: 53 / 51 / span 26 / span 17" href="/media/kuala-lumpur-hq/261210044429-zoom.webp" data-view="/media/kuala-lumpur-hq/261210044429-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/261210044429-1080.webp" sizes="17vw"
+            srcset="/media/kuala-lumpur-hq/261210044429-480.webp 480w, /media/kuala-lumpur-hq/261210044429-768.webp 768w, /media/kuala-lumpur-hq/261210044429-1080.webp 1080w, /media/kuala-lumpur-hq/261210044429-1920.webp 1920w">
+          <span>white duck <small>2026</small></span>
+        </a>
+        <a id="piece-261210035821" class="label-bottom" style="grid-area: 61 / 65 / span 39 / span 26" href="/media/kuala-lumpur-hq/261210035821-zoom.webp" data-view="/media/kuala-lumpur-hq/261210035821-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/261210035821-1080.webp" sizes="26vw"
+            srcset="/media/kuala-lumpur-hq/261210035821-480.webp 480w, /media/kuala-lumpur-hq/261210035821-768.webp 768w, /media/kuala-lumpur-hq/261210035821-1080.webp 1080w, /media/kuala-lumpur-hq/261210035821-1920.webp 1920w">
+          <span>down the road <small>2026</small></span>
+        </a>
+        <a id="piece-261210064816" style="grid-area: 74 / 49 / span 29 / span 19" href="/media/kuala-lumpur-hq/261210064816-zoom.webp" data-view="/media/kuala-lumpur-hq/261210064816-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/261210064816-1080.webp" sizes="19vw"
+            srcset="/media/kuala-lumpur-hq/261210064816-480.webp 480w, /media/kuala-lumpur-hq/261210064816-768.webp 768w, /media/kuala-lumpur-hq/261210064816-1080.webp 1080w, /media/kuala-lumpur-hq/261210064816-1920.webp 1920w">
+          <span>reflections <small>2026</small></span>
+        </a>
+        <a id="piece-261210042135" class="label-left" style="grid-area: 86 / 28 / span 36 / span 24" href="/media/kuala-lumpur-hq/261210042135-zoom.webp" data-view="/media/kuala-lumpur-hq/261210042135-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/261210042135-1080.webp" sizes="24vw"
+            srcset="/media/kuala-lumpur-hq/261210042135-480.webp 480w, /media/kuala-lumpur-hq/261210042135-768.webp 768w, /media/kuala-lumpur-hq/261210042135-1080.webp 1080w, /media/kuala-lumpur-hq/261210042135-1920.webp 1920w">
+          <span>by the fountain <small>2026</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-261210044704" style="--columns: 1 / span 4" href="/media/kuala-lumpur-hq/261210044704-zoom.webp" data-view="/media/kuala-lumpur-hq/261210044704-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/261210044704-1080.webp" sizes="(max-width: 700px) 44vw, 30vw"
+            srcset="/media/kuala-lumpur-hq/261210044704-480.webp 480w, /media/kuala-lumpur-hq/261210044704-768.webp 768w, /media/kuala-lumpur-hq/261210044704-1080.webp 1080w, /media/kuala-lumpur-hq/261210044704-1920.webp 1920w">
+          <span>a small flock <small>2026</small></span>
+        </a>
+        <a id="piece-261210051156" style="--columns: 7 / span 4" href="/media/kuala-lumpur-hq/261210051156-zoom.webp" data-view="/media/kuala-lumpur-hq/261210051156-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/261210051156-1080.webp" sizes="(max-width: 700px) 44vw, 30vw"
+            srcset="/media/kuala-lumpur-hq/261210051156-480.webp 480w, /media/kuala-lumpur-hq/261210051156-768.webp 768w, /media/kuala-lumpur-hq/261210051156-1080.webp 1080w, /media/kuala-lumpur-hq/261210051156-1920.webp 1920w">
+          <span>among palms <small>2026</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-6985" style="--columns: 2 / span 3" href="/media/kuala-lumpur-hq/6985-zoom.webp" data-view="/media/kuala-lumpur-hq/6985-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/6985-1080.webp" sizes="(max-width: 700px) 44vw, 23vw"
+            srcset="/media/kuala-lumpur-hq/6985-480.webp 480w, /media/kuala-lumpur-hq/6985-768.webp 768w, /media/kuala-lumpur-hq/6985-1080.webp 1080w, /media/kuala-lumpur-hq/6985-1920.webp 1920w">
+          <span>river mist <small>2026</small></span>
+        </a>
+        <a id="piece-261210051344" style="--columns: 6 / span 7" href="/media/kuala-lumpur-hq/261210051344-zoom.webp" data-view="/media/kuala-lumpur-hq/261210051344-1920.webp">
+          <img loading="lazy" width="1920" height="1280" alt=""
+            src="/media/kuala-lumpur-hq/261210051344-1080.webp" sizes="(max-width: 700px) 44vw, 53vw"
+            srcset="/media/kuala-lumpur-hq/261210051344-480.webp 480w, /media/kuala-lumpur-hq/261210051344-768.webp 768w, /media/kuala-lumpur-hq/261210051344-1080.webp 1080w, /media/kuala-lumpur-hq/261210051344-1920.webp 1920w">
+          <span>folded roof <small>2026</small></span>
+        </a>
+      </div>
+      <div class="spread">
+        <a id="piece-261211061726" href="/media/kuala-lumpur-hq/261211061726-zoom.webp" data-view="/media/kuala-lumpur-hq/261211061726-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/261211061726-1080.webp" sizes="46vw"
+            srcset="/media/kuala-lumpur-hq/261211061726-480.webp 480w, /media/kuala-lumpur-hq/261211061726-768.webp 768w, /media/kuala-lumpur-hq/261211061726-1080.webp 1080w, /media/kuala-lumpur-hq/261211061726-1920.webp 1920w">
+          <span>kl tower <small>2026</small></span>
+        </a>
+        <a id="piece-261211060058" href="/media/kuala-lumpur-hq/261211060058-zoom.webp" data-view="/media/kuala-lumpur-hq/261211060058-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/261211060058-1080.webp" sizes="46vw"
+            srcset="/media/kuala-lumpur-hq/261211060058-480.webp 480w, /media/kuala-lumpur-hq/261211060058-768.webp 768w, /media/kuala-lumpur-hq/261211060058-1080.webp 1080w, /media/kuala-lumpur-hq/261211060058-1920.webp 1920w">
+          <span>under the tracks <small>2026</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-261210044344" style="--columns: 1 / span 3" href="/media/kuala-lumpur-hq/261210044344-zoom.webp" data-view="/media/kuala-lumpur-hq/261210044344-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/261210044344-1080.webp" sizes="(max-width: 700px) 44vw, 23vw"
+            srcset="/media/kuala-lumpur-hq/261210044344-480.webp 480w, /media/kuala-lumpur-hq/261210044344-768.webp 768w, /media/kuala-lumpur-hq/261210044344-1080.webp 1080w, /media/kuala-lumpur-hq/261210044344-1920.webp 1920w">
+          <span>across the lake <small>2026</small></span>
+        </a>
+        <a id="piece-261210064425" style="--columns: 5 / span 4" href="/media/kuala-lumpur-hq/261210064425-zoom.webp" data-view="/media/kuala-lumpur-hq/261210064425-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/261210064425-1080.webp" sizes="(max-width: 700px) 44vw, 30vw"
+            srcset="/media/kuala-lumpur-hq/261210064425-480.webp 480w, /media/kuala-lumpur-hq/261210064425-768.webp 768w, /media/kuala-lumpur-hq/261210064425-1080.webp 1080w, /media/kuala-lumpur-hq/261210064425-1920.webp 1920w">
+          <span>golden spheres <small>2026</small></span>
+        </a>
+        <a id="piece-7283" style="--columns: 10 / span 3" href="/media/kuala-lumpur-hq/7283-zoom.webp" data-view="/media/kuala-lumpur-hq/7283-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/7283-1080.webp" sizes="(max-width: 700px) 66vw, 23vw"
+            srcset="/media/kuala-lumpur-hq/7283-480.webp 480w, /media/kuala-lumpur-hq/7283-768.webp 768w, /media/kuala-lumpur-hq/7283-1080.webp 1080w, /media/kuala-lumpur-hq/7283-1920.webp 1920w">
+          <span>through the arches <small>2026</small></span>
+        </a>
+      </div>
+      <div class="collage" style="--tracks: 90">
+        <a id="piece-261211070515" class="label-right" style="grid-area: 1 / 1 / span 33 / span 22" href="/media/kuala-lumpur-hq/261211070515-zoom.webp" data-view="/media/kuala-lumpur-hq/261211070515-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/261211070515-1080.webp" sizes="22vw"
+            srcset="/media/kuala-lumpur-hq/261211070515-480.webp 480w, /media/kuala-lumpur-hq/261211070515-768.webp 768w, /media/kuala-lumpur-hq/261211070515-1080.webp 1080w, /media/kuala-lumpur-hq/261211070515-1920.webp 1920w">
+          <span>in the shade <small>2026</small></span>
+        </a>
+        <a id="piece-261211061030" style="grid-area: 14 / 19 / span 36 / span 24" href="/media/kuala-lumpur-hq/261211061030-zoom.webp" data-view="/media/kuala-lumpur-hq/261211061030-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/261211061030-1080.webp" sizes="24vw"
+            srcset="/media/kuala-lumpur-hq/261211061030-480.webp 480w, /media/kuala-lumpur-hq/261211061030-768.webp 768w, /media/kuala-lumpur-hq/261211061030-1080.webp 1080w, /media/kuala-lumpur-hq/261211061030-1920.webp 1920w">
+          <span>empty lane <small>2026</small></span>
+        </a>
+        <a id="piece-261212112204" class="label-right" style="grid-area: 29 / 39 / span 33 / span 22" href="/media/kuala-lumpur-hq/261212112204-zoom.webp" data-view="/media/kuala-lumpur-hq/261212112204-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/261212112204-1080.webp" sizes="22vw"
+            srcset="/media/kuala-lumpur-hq/261212112204-480.webp 480w, /media/kuala-lumpur-hq/261212112204-768.webp 768w, /media/kuala-lumpur-hq/261212112204-1080.webp 1080w, /media/kuala-lumpur-hq/261212112204-1920.webp 1920w">
+          <span>temple colours <small>2026</small></span>
+        </a>
+        <a id="piece-261211061049" style="grid-area: 45 / 58 / span 21 / span 14" href="/media/kuala-lumpur-hq/261211061049-zoom.webp" data-view="/media/kuala-lumpur-hq/261211061049-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/261211061049-1080.webp" sizes="14vw"
+            srcset="/media/kuala-lumpur-hq/261211061049-480.webp 480w, /media/kuala-lumpur-hq/261211061049-768.webp 768w, /media/kuala-lumpur-hq/261211061049-1080.webp 1080w, /media/kuala-lumpur-hq/261211061049-1920.webp 1920w">
+          <span>monorail <small>2026</small></span>
+        </a>
+        <a id="piece-261212115617" class="label-bottom" style="grid-area: 56 / 68 / span 16 / span 23" href="/media/kuala-lumpur-hq/261212115617-zoom.webp" data-view="/media/kuala-lumpur-hq/261212115617-1920.webp">
+          <img loading="lazy" width="1920" height="1280" alt=""
+            src="/media/kuala-lumpur-hq/261212115617-1080.webp" sizes="23vw"
+            srcset="/media/kuala-lumpur-hq/261212115617-480.webp 480w, /media/kuala-lumpur-hq/261212115617-768.webp 768w, /media/kuala-lumpur-hq/261212115617-1080.webp 1080w, /media/kuala-lumpur-hq/261212115617-1920.webp 1920w">
+          <span>souvenirs <small>2026</small></span>
+        </a>
+        <a id="piece-261212112722" style="grid-area: 64 / 49 / span 33 / span 22" href="/media/kuala-lumpur-hq/261212112722-zoom.webp" data-view="/media/kuala-lumpur-hq/261212112722-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/261212112722-1080.webp" sizes="22vw"
+            srcset="/media/kuala-lumpur-hq/261212112722-480.webp 480w, /media/kuala-lumpur-hq/261212112722-768.webp 768w, /media/kuala-lumpur-hq/261212112722-1080.webp 1080w, /media/kuala-lumpur-hq/261212112722-1920.webp 1920w">
+          <span>rainbow steps <small>2026</small></span>
+        </a>
+        <a id="piece-261212112610" class="label-left" style="grid-area: 76 / 29 / span 35 / span 23" href="/media/kuala-lumpur-hq/261212112610-zoom.webp" data-view="/media/kuala-lumpur-hq/261212112610-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/261212112610-1080.webp" sizes="23vw"
+            srcset="/media/kuala-lumpur-hq/261212112610-480.webp 480w, /media/kuala-lumpur-hq/261212112610-768.webp 768w, /media/kuala-lumpur-hq/261212112610-1080.webp 1080w, /media/kuala-lumpur-hq/261212112610-1920.webp 1920w">
+          <span>murugan <small>2026</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-261212114242" style="--columns: 2 / span 4" href="/media/kuala-lumpur-hq/261212114242-zoom.webp" data-view="/media/kuala-lumpur-hq/261212114242-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/261212114242-1080.webp" sizes="(max-width: 700px) 44vw, 30vw"
+            srcset="/media/kuala-lumpur-hq/261212114242-480.webp 480w, /media/kuala-lumpur-hq/261212114242-768.webp 768w, /media/kuala-lumpur-hq/261212114242-1080.webp 1080w, /media/kuala-lumpur-hq/261212114242-1920.webp 1920w">
+          <span>a shaft of light <small>2026</small></span>
+        </a>
+        <a id="piece-261212112323" style="--columns: 9 / span 4" href="/media/kuala-lumpur-hq/261212112323-zoom.webp" data-view="/media/kuala-lumpur-hq/261212112323-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/261212112323-1080.webp" sizes="(max-width: 700px) 44vw, 30vw"
+            srcset="/media/kuala-lumpur-hq/261212112323-480.webp 480w, /media/kuala-lumpur-hq/261212112323-768.webp 768w, /media/kuala-lumpur-hq/261212112323-1080.webp 1080w, /media/kuala-lumpur-hq/261212112323-1920.webp 1920w">
+          <span>batu caves <small>2026</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-261212114201" style="--columns: 1 / span 4" href="/media/kuala-lumpur-hq/261212114201-zoom.webp" data-view="/media/kuala-lumpur-hq/261212114201-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/261212114201-1080.webp" sizes="(max-width: 700px) 44vw, 30vw"
+            srcset="/media/kuala-lumpur-hq/261212114201-480.webp 480w, /media/kuala-lumpur-hq/261212114201-768.webp 768w, /media/kuala-lumpur-hq/261212114201-1080.webp 1080w, /media/kuala-lumpur-hq/261212114201-1920.webp 1920w">
+          <span>cave stall <small>2026</small></span>
+        </a>
+        <a id="piece-261212120216" style="--columns: 7 / span 5" href="/media/kuala-lumpur-hq/261212120216-zoom.webp" data-view="/media/kuala-lumpur-hq/261212120216-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/kuala-lumpur-hq/261212120216-1080.webp" sizes="(max-width: 700px) 44vw, 38vw"
+            srcset="/media/kuala-lumpur-hq/261212120216-480.webp 480w, /media/kuala-lumpur-hq/261212120216-768.webp 768w, /media/kuala-lumpur-hq/261212120216-1080.webp 1080w, /media/kuala-lumpur-hq/261212120216-1920.webp 1920w">
+          <span>posing for a photo <small>2026</small></span>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a href="/#photos">← my photos</a>
+    <span>© kristina popova</span>
+  </footer>
+  <dialog aria-label="photo viewer">
+    <div class="viewer-tools">
+      <button class="zoom-out" aria-label="zoom out" title="zoom out (−)" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m15.5 15.5 6 6M6.5 10h7"/></svg>
+      </button>
+      <button class="zoom-in" aria-label="zoom in" title="zoom in (+)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m15.5 15.5 6 6M6.5 10h7M10 6.5v7"/></svg>
+      </button>
+      <button class="close" aria-label="close" autofocus>×</button>
+    </div>
+    <div class="photo-viewport">
+      <img alt="" draggable="false">
+    </div>
+    <div class="viewer-nav">
+      <button class="prev" aria-label="previous photo">←</button>
+      <span aria-live="polite"></span>
+      <button class="next" aria-label="next photo">→</button>
+    </div>
+  </dialog>
+</body>
+</html>

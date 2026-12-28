@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>kristinstvo — me</title>
+  <meta name="description" content="me · 25 photos by kristina popova, august 2025 – january 2026.">
+  <link rel="canonical" href="https://kristinstvo.com/album/">
+  <meta property="og:title" content="me — kristina popova">
+  <meta property="og:image" content="https://kristinstvo.com/media/e1568705621cf314a88e3e8e.jpg">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="preload" href="/assets/overused-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/nav.css?v=11">
+  <link rel="stylesheet" href="/assets/album.css?v=17">
+  <script src="/assets/album.js?v=5" defer></script>
+</head>
+<body>
+  <header class="on-paper on-photos">
+    <a class="brand" href="/#top" aria-label="kristinstvo — home">
+      <svg aria-hidden="true" viewBox="0 0 100 96" fill="currentColor">
+        <path d="M50 0 62 36H100L69 59 81 95 50 73 19 95 31 59 0 36H38Z"/>
+      </svg>
+      <span class="brand-label" aria-hidden="true"><span>kristinstvo</span></span>
+    </a>
+    <nav aria-label="main">
+      <a href="/#about">
+        <svg aria-hidden="true"><use href="/assets/nav-icons.svg?v=2#about"/></svg>
+        <span>about</span>
+      </a>
+      <a href="/?category=people#photos" aria-current="true">
+        <svg aria-hidden="true"><use href="/assets/nav-icons.svg?v=2#photos"/></svg>
+        <span>my photos</span>
+      </a>
+      <a href="/#contact">
+        <svg aria-hidden="true"><use href="/assets/nav-icons.svg?v=2#contact"/></svg>
+        <span>contact</span>
+      </a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <a class="back" href="/?category=people#photos" aria-label="back to my photos">
+        <svg viewBox="0 0 32 24" aria-hidden="true"><path d="M30 12H2m10-10L2 12l10 10"/></svg>
+      </a>
+      <h1>me</h1>
+      <p>25 photos on fujifilm x-t20<br>august&nbsp;2025 – january&nbsp;2026</p>
+    </div>
+    <section class="gallery" aria-label="me photographs">
+      <div class="spread">
+        <a id="piece-84413707" href="/media/f67e1c1bb4e16e5abeb53816.jpg">
+          <img fetchpriority="high" width="1184" height="1776" alt=""
+            src="/media/album-hq/84413707-768.webp" sizes="66vw"
+            srcset="/media/album-hq/84413707-480.webp 480w, /media/album-hq/84413707-768.webp 768w, /media/f67e1c1bb4e16e5abeb53816.jpg 1184w">
+          <span>in my hands <small>2025</small></span>
+        </a>
+        <a id="piece-84413706" href="/media/c7811206daf1f27db440d4b0.jpg">
+          <img fetchpriority="high" width="1184" height="1776" alt=""
+            src="/media/album-hq/84413706-768.webp" sizes="66vw"
+            srcset="/media/album-hq/84413706-480.webp 480w, /media/album-hq/84413706-768.webp 768w, /media/c7811206daf1f27db440d4b0.jpg 1184w">
+          <span>evening stripes <small>2025</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-84413705" style="--columns: 1 / span 5" href="/media/7ac855d59d34d993c6452d2e.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/album-hq/84413705-1080.webp" sizes="(max-width: 700px) 61vw, 51vw"
+            srcset="/media/album-hq/84413705-480.webp 480w, /media/album-hq/84413705-768.webp 768w, /media/album-hq/84413705-1080.webp 1080w, /media/7ac855d59d34d993c6452d2e.jpg 1776w">
+          <span>purple sky <small>2026</small></span>
+        </a>
+        <a id="piece-84413704" style="--columns: 7 / span 3" href="/media/68b2a555be9305c8ea3f2c24.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/album-hq/84413704-1080.webp" sizes="(max-width: 700px) 61vw, 31vw"
+            srcset="/media/album-hq/84413704-480.webp 480w, /media/album-hq/84413704-768.webp 768w, /media/album-hq/84413704-1080.webp 1080w, /media/68b2a555be9305c8ea3f2c24.jpg 1776w">
+          <span>by the lake <small>2026</small></span>
+        </a>
+        <a id="piece-84413703" style="--columns: 10 / span 3" href="/media/6d0355ddac701e56879fbd98.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/album-hq/84413703-1080.webp" sizes="(max-width: 700px) 100vw, 31vw"
+            srcset="/media/album-hq/84413703-480.webp 480w, /media/album-hq/84413703-768.webp 768w, /media/album-hq/84413703-1080.webp 1080w, /media/6d0355ddac701e56879fbd98.jpg 1776w">
+          <span>sea breeze <small>2026</small></span>
+        </a>
+      </div>
+      <div class="collage" style="--tracks: 94">
+        <a id="piece-84413702" class="label-right" style="grid-area: 1 / 40 / span 26 / span 17" href="/media/31729434366e40f72b1650c9.jpg">
+          <img loading="lazy" width="1184" height="1776" alt=""
+            src="/media/album-hq/84413702-768.webp" sizes="23vw"
+            srcset="/media/album-hq/84413702-480.webp 480w, /media/album-hq/84413702-768.webp 768w, /media/31729434366e40f72b1650c9.jpg 1184w">
+          <span>mountain air <small>2025</small></span>
+        </a>
+        <a id="piece-84413701" style="grid-area: 8 / 24 / span 13 / span 19" href="/media/d81f28fb6e44d52f042601b7.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/album-hq/84413701-1080.webp" sizes="26vw"
+            srcset="/media/album-hq/84413701-480.webp 480w, /media/album-hq/84413701-768.webp 768w, /media/album-hq/84413701-1080.webp 1080w, /media/d81f28fb6e44d52f042601b7.jpg 1776w">
+          <span>on the terrace <small>2025</small></span>
+        </a>
+        <a id="piece-84413700" class="label-left" style="grid-area: 17 / 10 / span 12 / span 17" href="/media/cf4e44973af624c615011187.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/album-hq/84413700-1080.webp" sizes="23vw"
+            srcset="/media/album-hq/84413700-480.webp 480w, /media/album-hq/84413700-768.webp 768w, /media/album-hq/84413700-1080.webp 1080w, /media/cf4e44973af624c615011187.jpg 1776w">
+          <span>in black <small>2026</small></span>
+        </a>
+        <a id="piece-84413699" style="grid-area: 24 / 1 / span 12 / span 17" href="/media/d63f7e354097e0cf0153217c.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/album-hq/84413699-1080.webp" sizes="23vw"
+            srcset="/media/album-hq/84413699-480.webp 480w, /media/album-hq/84413699-768.webp 768w, /media/album-hq/84413699-1080.webp 1080w, /media/d63f7e354097e0cf0153217c.jpg 1776w">
+          <span>at the waterline <small>2025</small></span>
+        </a>
+        <a id="piece-84413698" style="grid-area: 32 / 14 / span 20 / span 13" href="/media/38385480e7e00189b18d6bf8.jpg">
+          <img loading="lazy" width="944" height="1416" alt=""
+            src="/media/album-hq/84413698-768.webp" sizes="18vw"
+            srcset="/media/album-hq/84413698-480.webp 480w, /media/album-hq/84413698-768.webp 768w, /media/38385480e7e00189b18d6bf8.jpg 944w">
+          <span>mirror in the room <small>2025</small></span>
+        </a>
+        <a id="piece-84413697" class="label-top" style="grid-area: 37 / 24 / span 19 / span 28" href="/media/51ae450a3ac833bd29771f33.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/album-hq/84413697-1080.webp" sizes="38vw"
+            srcset="/media/album-hq/84413697-480.webp 480w, /media/album-hq/84413697-768.webp 768w, /media/album-hq/84413697-1080.webp 1080w, /media/51ae450a3ac833bd29771f33.jpg 1776w">
+          <span>camera in hand <small>2025</small></span>
+        </a>
+        <a id="piece-84413696" style="grid-area: 44 / 48 / span 18 / span 12" href="/media/95d37b0b75f86d8a11cb5adc.jpg">
+          <img loading="lazy" width="1184" height="1776" alt=""
+            src="/media/album-hq/84413696-768.webp" sizes="16vw"
+            srcset="/media/album-hq/84413696-480.webp 480w, /media/album-hq/84413696-768.webp 768w, /media/95d37b0b75f86d8a11cb5adc.jpg 1184w">
+          <span>garden light <small>2025</small></span>
+        </a>
+        <a id="piece-84413695" class="label-bottom" style="grid-area: 54 / 55 / span 27 / span 40" href="/media/d9eca4fc7672543fa0843a7e.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/album-hq/84413695-1080.webp" sizes="54vw"
+            srcset="/media/album-hq/84413695-480.webp 480w, /media/album-hq/84413695-768.webp 768w, /media/album-hq/84413695-1080.webp 1080w, /media/d9eca4fc7672543fa0843a7e.jpg 1776w">
+          <span>pink jacket <small>2026</small></span>
+        </a>
+        <a id="piece-84413694" style="grid-area: 75 / 30 / span 19 / span 28" href="/media/7b7b4a502254b3539ed6ec54.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/album-hq/84413694-1080.webp" sizes="38vw"
+            srcset="/media/album-hq/84413694-480.webp 480w, /media/album-hq/84413694-768.webp 768w, /media/album-hq/84413694-1080.webp 1080w, /media/7b7b4a502254b3539ed6ec54.jpg 1776w">
+          <span>in profile <small>2025</small></span>
+        </a>
+        <a id="piece-84413693" style="grid-area: 84 / 14 / span 13 / span 19" href="/media/4c61129c0070e29739c209b6.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/album-hq/84413693-1080.webp" sizes="26vw"
+            srcset="/media/album-hq/84413693-480.webp 480w, /media/album-hq/84413693-768.webp 768w, /media/album-hq/84413693-1080.webp 1080w, /media/4c61129c0070e29739c209b6.jpg 1776w">
+          <span>against the sun <small>2025</small></span>
+        </a>
+        <a id="piece-84413692" class="label-below" style="grid-area: 81 / 3 / span 21 / span 14" href="/media/f5c576efff8a11431deee67e.jpg">
+          <img loading="lazy" width="1184" height="1776" alt=""
+            src="/media/album-hq/84413692-768.webp" sizes="19vw"
+            srcset="/media/album-hq/84413692-480.webp 480w, /media/album-hq/84413692-768.webp 768w, /media/f5c576efff8a11431deee67e.jpg 1184w">
+          <span>on the steps <small>2025</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-84413691" style="--columns: 1 / span 3" href="/media/4e3fdcf8bc017d037e5bb087.jpg">
+          <img loading="lazy" width="1184" height="1776" alt=""
+            src="/media/album-hq/84413691-768.webp" sizes="(max-width: 700px) 61vw, 31vw"
+            srcset="/media/album-hq/84413691-480.webp 480w, /media/album-hq/84413691-768.webp 768w, /media/4e3fdcf8bc017d037e5bb087.jpg 1184w">
+          <span>carousel lights <small>2025</small></span>
+        </a>
+        <a id="piece-84413690" style="--columns: 6 / span 7" href="/media/528d1b34b9442abb886b1590.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/album-hq/84413690-1080.webp" sizes="(max-width: 700px) 61vw, 72vw"
+            srcset="/media/album-hq/84413690-480.webp 480w, /media/album-hq/84413690-768.webp 768w, /media/album-hq/84413690-1080.webp 1080w, /media/528d1b34b9442abb886b1590.jpg 1776w">
+          <span>yellow sleeves <small>2026</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-84413687" style="--columns: 1 / span 4" href="/media/dbfd6a54ab2568298bbe9ca3.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/album-hq/84413687-1080.webp" sizes="(max-width: 700px) 61vw, 40vw"
+            srcset="/media/album-hq/84413687-480.webp 480w, /media/album-hq/84413687-768.webp 768w, /media/album-hq/84413687-1080.webp 1080w, /media/dbfd6a54ab2568298bbe9ca3.jpg 1776w">
+          <span>in transit <small>2025</small></span>
+        </a>
+        <a id="piece-84413686" style="--columns: 5 / span 4" href="/media/6d35d4c10ae0f176eca5427c.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/album-hq/84413686-1080.webp" sizes="(max-width: 700px) 61vw, 40vw"
+            srcset="/media/album-hq/84413686-480.webp 480w, /media/album-hq/84413686-768.webp 768w, /media/album-hq/84413686-1080.webp 1080w, /media/6d35d4c10ae0f176eca5427c.jpg 1776w">
+          <span>city lights <small>2025</small></span>
+        </a>
+        <a id="piece-84413685" style="--columns: 9 / span 4" href="/media/7383cb6b43aac188a6b36bc1.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/album-hq/84413685-1080.webp" sizes="(max-width: 700px) 100vw, 40vw"
+            srcset="/media/album-hq/84413685-480.webp 480w, /media/album-hq/84413685-768.webp 768w, /media/album-hq/84413685-1080.webp 1080w, /media/7383cb6b43aac188a6b36bc1.jpg 1776w">
+          <span>close up <small>2025</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-84413684" style="--columns: 5 / span 8" href="/media/c1b5bf45ac78f02eae49bd33.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/album-hq/84413684-1080.webp" sizes="(max-width: 700px) 100vw, 81vw"
+            srcset="/media/album-hq/84413684-480.webp 480w, /media/album-hq/84413684-768.webp 768w, /media/album-hq/84413684-1080.webp 1080w, /media/c1b5bf45ac78f02eae49bd33.jpg 1776w">
+          <span>stone steps <small>2026</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-84413683" style="--columns: 1 / span 3" href="/media/cfb2d2d77a402028ac4874aa.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/album-hq/84413683-1080.webp" sizes="(max-width: 700px) 61vw, 31vw"
+            srcset="/media/album-hq/84413683-480.webp 480w, /media/album-hq/84413683-768.webp 768w, /media/album-hq/84413683-1080.webp 1080w, /media/cfb2d2d77a402028ac4874aa.jpg 1776w">
+          <span>in the garden <small>2026</small></span>
+        </a>
+        <a id="piece-84413682" style="--columns: 4 / span 5" href="/media/10242971de35c19c9abb66ef.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/album-hq/84413682-1080.webp" sizes="(max-width: 700px) 61vw, 51vw"
+            srcset="/media/album-hq/84413682-480.webp 480w, /media/album-hq/84413682-768.webp 768w, /media/album-hq/84413682-1080.webp 1080w, /media/10242971de35c19c9abb66ef.jpg 1776w">
+          <span>eyes closed <small>2025</small></span>
+        </a>
+        <a id="piece-84413681" style="--columns: 10 / span 3" href="/media/dfa463f535212c3bf9837ac5.jpg">
+          <img loading="lazy" width="1184" height="1776" alt=""
+            src="/media/album-hq/84413681-768.webp" sizes="(max-width: 700px) 100vw, 31vw"
+            srcset="/media/album-hq/84413681-480.webp 480w, /media/album-hq/84413681-768.webp 768w, /media/dfa463f535212c3bf9837ac5.jpg 1184w">
+          <span>in the mirror <small>2025</small></span>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a href="/?category=people#photos">← my photos</a>
+    <span>© kristina popova</span>
+  </footer>
+  <dialog aria-label="photo viewer">
+    <div class="viewer-tools">
+      <button class="zoom-out" aria-label="zoom out" title="zoom out (−)" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m15.5 15.5 6 6M6.5 10h7"/></svg>
+      </button>
+      <button class="zoom-in" aria-label="zoom in" title="zoom in (+)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m15.5 15.5 6 6M6.5 10h7M10 6.5v7"/></svg>
+      </button>
+      <button class="close" aria-label="close" autofocus>×</button>
+    </div>
+    <div class="photo-viewport">
+      <img alt="" draggable="false">
+    </div>
+    <div class="viewer-nav">
+      <button class="prev" aria-label="previous photo">←</button>
+      <span aria-live="polite"></span>
+      <button class="next" aria-label="next photo">→</button>
+    </div>
+  </dialog>
+</body>
+</html>

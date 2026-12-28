@@ -8,7 +8,9 @@ import sharp from 'sharp';
 
 process.chdir(dirname(fileURLToPath(import.meta.url)));
 const root = resolve('..');
-const mode = process.env.MEDIA || 'local';
+const mode = process.env.MEDIA || 'hybrid';
+const release = process.argv.includes('--release');
+if (release && mode !== 'hybrid') throw Error('Production uses hybrid media');
 if (!['local', 'hybrid', 'cloud'].includes(mode)) throw Error('Unknown MEDIA setting');
 const bucket = 'https://storage.yandexcloud.net/kristinstvo-photos/';
 const local = new Set(),
@@ -34,7 +36,7 @@ function output(path, text) {
   else writeFileSync(file, text);
 }
 
-// The published HTML remains the single source for photo order, crops and captions.
+// Keep editable templates separate from the prerendered GitHub Pages output.
 const children = (node) => node.childNodes.filter((child) => child.tagName);
 const attrs = (node) => Object.fromEntries(node.attrs.map(({ name, value }) => [name, value]));
 const find = (node, name) =>
@@ -45,7 +47,7 @@ const content = (node) =>
     .join('')
     .trim();
 function page(path) {
-  const html = find(parse(read(path.slice(1) + 'index.html')), 'html');
+  const html = find(parse(read('react/pages/' + path.slice(1) + 'index.html.in')), 'html');
   const head = find(html, 'head');
   const metadata = children(head).filter(
     (n) =>
@@ -257,12 +259,25 @@ ${styles.map(([key, css]) => `<style data-sheet="${key}" media="${key === 'share
 const files = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8' })
   .split('\0')
   .filter(Boolean);
+pages.add('sitemap.xml');
+output('sitemap.xml', read('react/pages/sitemap.xml.in'));
 for (const file of files) {
-  if (pages.has(file) || /^(react\/|media\/|README|\.github\/)/.test(file)) continue;
+  if (
+    pages.has(file) ||
+    /^(react\/|media\/|README|\.github\/|assets\/portfolio-[A-Z0-9]+\.js$)/.test(file)
+  )
+    continue;
   if (/\.(html|xml|css|js)$/.test(file)) output(file, read(file));
   else output(file);
 }
 for (const file of local) output(file);
+if (release) {
+  // Pages publishes the repository root. Only update the generated routes and bundle.
+  for (const file of [...pages, script.slice(1)]) {
+    mkdirSync(dirname(resolve(root, file)), { recursive: true });
+    copyFileSync(resolve('dist', file), resolve(root, file));
+  }
+}
 console.log(
-  `${pages.size} routes, ${total} photos, ${local.size} local files, ${remote.size} in Yandex (${mode})`,
+  `${Object.keys(meta).length} routes, ${total} photos, ${local.size} local files, ${remote.size} in Yandex (${mode})`,
 );

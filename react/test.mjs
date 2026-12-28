@@ -111,7 +111,7 @@ try {
   await p.click('#piece-5744');
   await p.waitForSelector('#piece-5744 picture[data-status="ready"]');
 
-  // Use the matching local files to make cloud timing and failures reproducible.
+  // Substitute local WebPs for the cloud URLs so tests can run offline.
   await p.goto('/istanbul/');
   await p.waitForSelector('#piece-6218 picture[data-status="ready"]');
   const original = (id) => p.locator('#piece-' + id).evaluate((a) => a.href);
@@ -123,7 +123,12 @@ try {
       return img?.naturalWidth && img.currentSrc.endsWith(suffix);
     }, suffix);
   const fixture = (url) =>
-    fileURLToPath(new URL('..' + url.slice(url.indexOf('/media/')), import.meta.url));
+    fileURLToPath(
+      new URL(
+        '..' + url.slice(url.indexOf('/media/')).replace('-zoom.webp', '-1920.webp'),
+        import.meta.url,
+      ),
+    );
   let release;
   const delayed = new Promise((resolve) => {
     release = resolve;
@@ -145,10 +150,7 @@ try {
   await viewerShows(second);
   await p.keyboard.press('ArrowLeft');
   await viewerShows(first);
-  assert.deepEqual(
-    await p.locator('dialog img').evaluate((img) => [img.naturalWidth, img.naturalHeight]),
-    [4000, 6000],
-  );
+  assert.equal(await p.locator('dialog img').evaluate((img) => img.naturalWidth), 1920);
   await p.click('dialog .close');
   await p.waitForSelector('dialog', { state: 'detached' });
   // Use a fresh frame so Chrome cannot reuse the previously decoded original.

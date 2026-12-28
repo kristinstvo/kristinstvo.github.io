@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>kristinstvo — vologda</title>
+  <meta name="description" content="vologda · 15 photos by kristina popova, march 2026.">
+  <link rel="canonical" href="https://kristinstvo.com/vologda/">
+  <meta property="og:title" content="vologda — kristina popova">
+  <meta property="og:image" content="https://kristinstvo.com/media/05653b0e0bfee05bb4b15add.jpg">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="preload" href="/assets/overused-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/nav.css?v=11">
+  <link rel="stylesheet" href="/assets/album.css?v=17">
+  <script src="/assets/album.js?v=5" defer></script>
+</head>
+<body>
+  <header class="on-paper on-photos">
+    <a class="brand" href="/#top" aria-label="kristinstvo — home">
+      <svg aria-hidden="true" viewBox="0 0 100 96" fill="currentColor">
+        <path d="M50 0 62 36H100L69 59 81 95 50 73 19 95 31 59 0 36H38Z"/>
+      </svg>
+      <span class="brand-label" aria-hidden="true"><span>kristinstvo</span></span>
+    </a>
+    <nav aria-label="main">
+      <a href="/#about">
+        <svg aria-hidden="true"><use href="/assets/nav-icons.svg?v=2#about"/></svg>
+        <span>about</span>
+      </a>
+      <a href="/#photos" aria-current="true">
+        <svg aria-hidden="true"><use href="/assets/nav-icons.svg?v=2#photos"/></svg>
+        <span>my photos</span>
+      </a>
+      <a href="/#contact">
+        <svg aria-hidden="true"><use href="/assets/nav-icons.svg?v=2#contact"/></svg>
+        <span>contact</span>
+      </a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <a class="back" href="/#photos" aria-label="back to my photos">
+        <svg viewBox="0 0 32 24" aria-hidden="true"><path d="M30 12H2m10-10L2 12l10 10"/></svg>
+      </a>
+      <h1>vologda</h1>
+      <p>15 photos on fujifilm x-t20<br>march 2026</p>
+    </div>
+    <section class="gallery" aria-label="vologda photographs">
+      <div class="spread">
+        <a id="piece-86693068" href="/media/d3e01455e49eeef1bb9cb7af.jpg">
+          <img fetchpriority="high" width="1184" height="1776" alt=""
+            src="/media/vologda-hq/86693068-768.webp" sizes="66vw"
+            srcset="/media/vologda-hq/86693068-480.webp 480w, /media/vologda-hq/86693068-768.webp 768w, /media/d3e01455e49eeef1bb9cb7af.jpg 1184w">
+          <span>the frozen bend <small>2026</small></span>
+        </a>
+        <a id="piece-86693071" href="/media/f28a8f509a42720596c70345.jpg">
+          <img fetchpriority="high" width="1184" height="1776" alt=""
+            src="/media/vologda-hq/86693071-768.webp" sizes="66vw"
+            srcset="/media/vologda-hq/86693071-480.webp 480w, /media/vologda-hq/86693071-768.webp 768w, /media/f28a8f509a42720596c70345.jpg 1184w">
+          <span>silver domes <small>2026</small></span>
+        </a>
+      </div>
+      <div class="collage" style="--tracks: 86">
+        <a id="piece-86693074" class="label-left" style="grid-area: 2 / 51 / span 18 / span 12" href="/media/d1838b2741ee1fa52c6c0435.jpg">
+          <img loading="lazy" width="1184" height="1776" alt=""
+            src="/media/vologda-hq/86693074-768.webp" sizes="16vw"
+            srcset="/media/vologda-hq/86693074-480.webp 480w, /media/vologda-hq/86693074-768.webp 768w, /media/d1838b2741ee1fa52c6c0435.jpg 1184w">
+          <span>winter facade <small>2026</small></span>
+        </a>
+        <a id="piece-86693077" style="grid-area: 8 / 61 / span 21 / span 14" href="/media/2b1dcefecf7b8de53d2bef60.jpg">
+          <img loading="lazy" width="1184" height="1776" alt=""
+            src="/media/vologda-hq/86693077-768.webp" sizes="19vw"
+            srcset="/media/vologda-hq/86693077-480.webp 480w, /media/vologda-hq/86693077-768.webp 768w, /media/2b1dcefecf7b8de53d2bef60.jpg 1184w">
+          <span>a touch of gold <small>2026</small></span>
+        </a>
+        <a id="piece-86693216" style="grid-area: 18 / 74 / span 20 / span 13" href="/media/63562b9acbcfcbd2f8660ddd.jpg">
+          <img loading="lazy" width="1184" height="1776" alt=""
+            src="/media/vologda-hq/86693216-768.webp" sizes="18vw"
+            srcset="/media/vologda-hq/86693216-480.webp 480w, /media/vologda-hq/86693216-768.webp 768w, /media/63562b9acbcfcbd2f8660ddd.jpg 1184w">
+          <span>stickers <small>2026</small></span>
+        </a>
+        <a id="piece-86693075" style="grid-area: 25 / 46 / span 30 / span 20" href="/media/005bdbc0ea9cc07f2b069dee.jpg">
+          <img loading="lazy" width="1184" height="1776" alt=""
+            src="/media/vologda-hq/86693075-768.webp" sizes="27vw"
+            srcset="/media/vologda-hq/86693075-480.webp 480w, /media/vologda-hq/86693075-768.webp 768w, /media/005bdbc0ea9cc07f2b069dee.jpg 1184w">
+          <span>through the window <small>2026</small></span>
+        </a>
+        <a id="piece-86693078" style="grid-area: 33 / 63 / span 15 / span 10" href="/media/edb269e1f0dcf32f06c9fe10.jpg">
+          <img loading="lazy" width="1184" height="1776" alt=""
+            src="/media/vologda-hq/86693078-768.webp" sizes="14vw"
+            srcset="/media/vologda-hq/86693078-480.webp 480w, /media/vologda-hq/86693078-768.webp 768w, /media/edb269e1f0dcf32f06c9fe10.jpg 1184w">
+          <span>city map <small>2026</small></span>
+        </a>
+        <a id="piece-86693076" class="label-left" style="grid-area: 47 / 35 / span 21 / span 14" href="/media/6138287f203479b0ccd126e7.jpg">
+          <img loading="lazy" width="1184" height="1776" alt=""
+            src="/media/vologda-hq/86693076-768.webp" sizes="19vw"
+            srcset="/media/vologda-hq/86693076-480.webp 480w, /media/vologda-hq/86693076-768.webp 768w, /media/6138287f203479b0ccd126e7.jpg 1184w">
+          <span>across the ice <small>2026</small></span>
+        </a>
+        <a id="piece-86693072" style="grid-area: 53 / 9 / span 20 / span 29" href="/media/00fbfbd866227c0e195e34cf.jpg">
+          <img loading="lazy" width="1776" height="1184" alt=""
+            src="/media/vologda-hq/86693072-1080.webp" sizes="39vw"
+            srcset="/media/vologda-hq/86693072-480.webp 480w, /media/vologda-hq/86693072-768.webp 768w, /media/vologda-hq/86693072-1080.webp 1080w, /media/00fbfbd866227c0e195e34cf.jpg 1776w">
+          <span>snow at the gate <small>2026</small></span>
+        </a>
+        <a id="piece-86693156" class="label-bottom" style="grid-area: 66 / 1 / span 21 / span 14" href="/media/f840ab81fc14f2990ee28801.jpg">
+          <img loading="lazy" width="1184" height="1776" alt=""
+            src="/media/vologda-hq/86693156-768.webp" sizes="19vw"
+            srcset="/media/vologda-hq/86693156-480.webp 480w, /media/vologda-hq/86693156-768.webp 768w, /media/f840ab81fc14f2990ee28801.jpg 1184w">
+          <span>window light <small>2026</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-86693065" style="--columns: 1 / span 3" href="/media/6e41744944ace1e12dcc91cf.jpg">
+          <img loading="lazy" width="1184" height="1776" alt=""
+            src="/media/vologda-hq/86693065-768.webp" sizes="(max-width: 700px) 61vw, 31vw"
+            srcset="/media/vologda-hq/86693065-480.webp 480w, /media/vologda-hq/86693065-768.webp 768w, /media/6e41744944ace1e12dcc91cf.jpg 1184w">
+          <span>deep red <small>2026</small></span>
+        </a>
+        <a id="piece-86693081" style="--columns: 7 / span 3" href="/media/3f7ca925ff9818c533f6cb12.jpg">
+          <img loading="lazy" width="1184" height="1776" alt=""
+            src="/media/vologda-hq/86693081-768.webp" sizes="(max-width: 700px) 61vw, 31vw"
+            srcset="/media/vologda-hq/86693081-480.webp 480w, /media/vologda-hq/86693081-768.webp 768w, /media/3f7ca925ff9818c533f6cb12.jpg 1184w">
+          <span>oval mirror <small>2026</small></span>
+        </a>
+        <a id="piece-86693080" style="--columns: 10 / span 3" href="/media/913ec6455af5c8b9c26a36fc.jpg">
+          <img loading="lazy" width="1184" height="1776" alt=""
+            src="/media/vologda-hq/86693080-768.webp" sizes="(max-width: 700px) 100vw, 31vw"
+            srcset="/media/vologda-hq/86693080-480.webp 480w, /media/vologda-hq/86693080-768.webp 768w, /media/913ec6455af5c8b9c26a36fc.jpg 1184w">
+          <span>above the roof <small>2026</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-86693079" style="--columns: 1 / span 4" href="/media/be9003c25e74c286020e60a3.jpg">
+          <img loading="lazy" width="1184" height="1776" alt=""
+            src="/media/vologda-hq/86693079-768.webp" sizes="(max-width: 700px) 61vw, 40vw"
+            srcset="/media/vologda-hq/86693079-480.webp 480w, /media/vologda-hq/86693079-768.webp 768w, /media/be9003c25e74c286020e60a3.jpg 1184w">
+          <span>white on white <small>2026</small></span>
+        </a>
+        <a id="piece-86693069" style="--columns: 9 / span 4" href="/media/dac857d4d06d0856b4ffda7b.jpg">
+          <img loading="lazy" width="1184" height="1776" alt=""
+            src="/media/vologda-hq/86693069-768.webp" sizes="(max-width: 700px) 61vw, 40vw"
+            srcset="/media/vologda-hq/86693069-480.webp 480w, /media/vologda-hq/86693069-768.webp 768w, /media/dac857d4d06d0856b4ffda7b.jpg 1184w">
+          <span>bare branches <small>2026</small></span>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a href="/#photos">← my photos</a>
+    <span>© kristina popova</span>
+  </footer>
+  <dialog aria-label="photo viewer">
+    <div class="viewer-tools">
+      <button class="zoom-out" aria-label="zoom out" title="zoom out (−)" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m15.5 15.5 6 6M6.5 10h7"/></svg>
+      </button>
+      <button class="zoom-in" aria-label="zoom in" title="zoom in (+)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m15.5 15.5 6 6M6.5 10h7M10 6.5v7"/></svg>
+      </button>
+      <button class="close" aria-label="close" autofocus>×</button>
+    </div>
+    <div class="photo-viewport">
+      <img alt="" draggable="false">
+    </div>
+    <div class="viewer-nav">
+      <button class="prev" aria-label="previous photo">←</button>
+      <span aria-live="polite"></span>
+      <button class="next" aria-label="next photo">→</button>
+    </div>
+  </dialog>
+</body>
+</html>

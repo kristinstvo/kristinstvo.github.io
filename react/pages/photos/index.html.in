@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" class="photos-only">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>kristinstvo</title>
+  <meta name="description" content="Photo albums by Kristina Popova. People and places photographed with a Fujifilm X-T20.">
+  <link rel="canonical" href="https://kristinstvo.com/photos/">
+  <meta property="og:title" content="my photos — kristina popova">
+  <meta property="og:image" content="https://kristinstvo.com/media/24fefc7b25a203afca0f2fa8.jpg">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="preload" href="/assets/overused-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/home.css?v=37">
+  <link rel="stylesheet" href="/assets/nav.css?v=11">
+  <link rel="stylesheet" href="/assets/photos.css?v=36">
+  <script type="module" src="/assets/photos.js?v=35"></script>
+</head>
+<body>
+  <header class="on-paper on-photos">
+    <a class="brand" href="/#top" aria-label="kristinstvo — home">
+      <svg aria-hidden="true" viewBox="0 0 100 96" fill="currentColor">
+        <path d="M50 0 62 36H100L69 59 81 95 50 73 19 95 31 59 0 36H38Z"/>
+      </svg>
+      <span class="brand-label" aria-hidden="true"><span>kristinstvo</span></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/#about">
+        <svg aria-hidden="true"><use href="/assets/nav-icons.svg?v=2#about"/></svg>
+        <span>about</span>
+      </a>
+      <a href="/photos/" aria-current="page">
+        <svg aria-hidden="true"><use href="/assets/nav-icons.svg?v=2#photos"/></svg>
+        <span>my photos</span>
+      </a>
+      <a href="#contact">
+        <svg aria-hidden="true"><use href="/assets/nav-icons.svg?v=2#contact"/></svg>
+        <span>contact</span>
+      </a>
+    </nav>
+  </header>
+
+  <main id="photos" aria-label="my photos">
+    <div class="photo-frame">
+      <div class="album-tabs" role="tablist" aria-label="album categories" hidden>
+        <button id="places-tab" role="tab" aria-controls="places" aria-selected="true">places</button>
+        <button id="people-tab" role="tab" aria-controls="people" aria-selected="false" tabindex="-1">people</button>
+      </div>
+      <a class="preview" tabindex="-1" aria-hidden="true" hidden>
+        <span id="album-soon">soon</span>
+      </a>
+    </div>
+    <div class="albums" id="places" role="tabpanel" aria-labelledby="places-tab">
+      <a href="/bali/" data-color="#bad57a" data-cover="/media/aa8fbda761b079dcda08e928.jpg">
+        <span>bali</span><small>(57 photos)</small>
+      </a>
+      <a href="/china/" data-color="#9cb9fa" data-cover="/media/cdf1ea3e7320c4298c3bf194.jpg">
+        <span>china</span><small>(20 photos)</small>
+      </a>
+      <a href="/bangkok/" data-color="#f3ab7d" data-cover="/media/bangkok-hq/5744-1080.webp">
+        <span>bangkok</span><small>(23 photos)</small>
+      </a>
+      <a href="/istanbul/" data-color="#82c9c3" data-cover="/media/istanbul-cover.jpg">
+        <span>istanbul</span><small>(64 photos)</small>
+      </a>
+      <a href="/kuala-lumpur/" data-color="#c4d990" data-cover="/media/kuala-lumpur-hq/7217-768.webp" data-cover-position="50% 68%">
+        <span>kuala lumpur</span><small>(57 photos)</small>
+      </a>
+      <a href="/moscow/" data-color="#e97b7c" data-cover="/media/moscow-hq/84411227-1080.webp"
+        data-cover-position="left bottom" data-cover-scale="1.16">
+        <span>moscow</span><small>(28 photos)</small>
+      </a>
+      <a href="/saint-petersburg/" data-color="#f4b56e" data-cover="/media/5058af62b1ba5fe0e5568071.jpg">
+        <span>saint-p</span><small>(19 photos)</small>
+      </a>
+      <a href="/tula/" data-color="#a9c5e3" data-cover="/media/tula-cover.jpg">
+        <span>tula</span><small>(13 photos)</small>
+      </a>
+      <a href="/vologda/" data-color="#d6d8cf" data-cover="/media/vologda-hq/86693079-768.webp">
+        <span>vologda</span><small>(15 photos)</small>
+      </a>
+      <button aria-describedby="album-soon" data-color="#c3b5ef"><span>seoul</span></button>
+      <button aria-describedby="album-soon" data-color="#ec929b"><span>hong kong</span></button>
+      <button aria-describedby="album-soon" data-color="#f2cf85"><span>sri lanka</span></button>
+      <button aria-describedby="album-soon" data-color="#e4bfa4"><span>dubai</span></button>
+      <button aria-describedby="album-soon" data-color="#e99880"><span>erevan</span></button>
+      <button aria-describedby="album-soon" data-color="#f0b3cd"><span>tokyo</span></button>
+      <button aria-describedby="album-soon" data-color="#c4cda0"><span>tbilisi</span></button>
+    </div>
+    <div class="albums" id="people" role="tabpanel" aria-labelledby="people-tab">
+      <a href="/album/" data-color="#80cadb" data-cover="/media/0dca3d2e01bfa3fcdb9edf9a.jpg">
+        <span>me</span><small>(25 photos)</small>
+      </a>
+      <button aria-describedby="album-soon" data-color="#c3b5ef"><span>kostya</span></button>
+    </div>
+  </main>
+
+  <footer class="contact" id="contact">
+    <img class="contact-photo" loading="lazy" alt="" src="/media/footer-houses.jpg"
+      srcset="/media/footer-houses-1440.jpg 1440w, /media/footer-houses.jpg 2700w"
+      sizes="100vw">
+    <p><span>© 2026 kristina popova</span> <span>protected by copyright</span></p>
+    <div class="contact-links">
+      <a href="https://t.me/kristinstvoo" target="_blank" rel="noopener noreferrer">telegram</a>
+      <a href="https://wa.me/79500268646" target="_blank" rel="noopener noreferrer">whatsapp</a>
+      <a href="https://www.linkedin.com/in/kristinstvo/" target="_blank" rel="noopener noreferrer">linkedin</a>
+    </div>
+    <svg class="wordmark" viewBox="14 -156 967 161" preserveAspectRatio="none" role="img" aria-label="kristinstvo">
+      <text>kristinstvo</text>
+    </svg>
+  </footer>
+</body>
+</html>

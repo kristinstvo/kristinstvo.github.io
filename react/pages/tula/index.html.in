@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>kristinstvo — tula</title>
+  <meta name="description" content="tula · 13 photos by kristina popova, september – october 2026.">
+  <link rel="canonical" href="https://kristinstvo.com/tula/">
+  <meta property="og:title" content="tula — kristina popova">
+  <meta property="og:image" content="https://kristinstvo.com/media/tula-cover.jpg">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="preload" href="/assets/overused-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/nav.css?v=11">
+  <link rel="stylesheet" href="/assets/album.css?v=17">
+  <script src="/assets/album.js?v=5" defer></script>
+</head>
+<body>
+  <header class="on-paper on-photos">
+    <a class="brand" href="/#top" aria-label="kristinstvo — home">
+      <svg aria-hidden="true" viewBox="0 0 100 96" fill="currentColor">
+        <path d="M50 0 62 36H100L69 59 81 95 50 73 19 95 31 59 0 36H38Z"/>
+      </svg>
+      <span class="brand-label" aria-hidden="true"><span>kristinstvo</span></span>
+    </a>
+    <nav aria-label="main">
+      <a href="/#about">
+        <svg aria-hidden="true"><use href="/assets/nav-icons.svg?v=2#about"/></svg>
+        <span>about</span>
+      </a>
+      <a href="/#photos" aria-current="true">
+        <svg aria-hidden="true"><use href="/assets/nav-icons.svg?v=2#photos"/></svg>
+        <span>my photos</span>
+      </a>
+      <a href="/#contact">
+        <svg aria-hidden="true"><use href="/assets/nav-icons.svg?v=2#contact"/></svg>
+        <span>contact</span>
+      </a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <a class="back" href="/#photos" aria-label="back to my photos">
+        <svg viewBox="0 0 32 24" aria-hidden="true"><path d="M30 12H2m10-10L2 12l10 10"/></svg>
+      </a>
+      <h1>tula</h1>
+      <p>13 photos on fujifilm x-t20<br>september – october&nbsp;2026</p>
+    </div>
+    <section class="gallery" aria-label="tula photographs">
+      <div class="spread">
+        <a id="piece-6092" href="/media/tula-hq/6092-zoom.webp" data-view="/media/tula-hq/6092-1920.webp">
+          <img fetchpriority="high" width="1920" height="2880" alt=""
+            src="/media/tula-hq/6092-1080.webp" sizes="46vw"
+            srcset="/media/tula-hq/6092-480.webp 480w, /media/tula-hq/6092-768.webp 768w, /media/tula-hq/6092-1080.webp 1080w, /media/tula-hq/6092-1920.webp 1920w">
+          <span>fallen maples <small>2026</small></span>
+        </a>
+        <a id="piece-6123" href="/media/tula-hq/6123-zoom.webp" data-view="/media/tula-hq/6123-1920.webp">
+          <img fetchpriority="high" width="1920" height="2880" alt=""
+            src="/media/tula-hq/6123-1080.webp" sizes="46vw"
+            srcset="/media/tula-hq/6123-480.webp 480w, /media/tula-hq/6123-768.webp 768w, /media/tula-hq/6123-1080.webp 1080w, /media/tula-hq/6123-1920.webp 1920w">
+          <span>a shadow on the wall <small>2026</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-6126" style="--columns: 2 / span 8" href="/media/tula-hq/6126-zoom.webp" data-view="/media/tula-hq/6126-1920.webp">
+          <img loading="lazy" width="1920" height="1280" alt=""
+            src="/media/tula-hq/6126-1080.webp" sizes="(max-width: 700px) 91vw, 61vw"
+            srcset="/media/tula-hq/6126-480.webp 480w, /media/tula-hq/6126-768.webp 768w, /media/tula-hq/6126-1080.webp 1080w, /media/tula-hq/6126-1920.webp 1920w">
+          <span>the kremlin grounds <small>2026</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-6132" style="--columns: 1 / span 3" href="/media/tula-hq/6132-zoom.webp" data-view="/media/tula-hq/6132-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/tula-hq/6132-1080.webp" sizes="(max-width: 700px) 44vw, 23vw"
+            srcset="/media/tula-hq/6132-480.webp 480w, /media/tula-hq/6132-768.webp 768w, /media/tula-hq/6132-1080.webp 1080w, /media/tula-hq/6132-1920.webp 1920w">
+          <span>timber and sky <small>2026</small></span>
+        </a>
+        <a id="piece-6134" style="--columns: 5 / span 3" href="/media/tula-hq/6134-zoom.webp" data-view="/media/tula-hq/6134-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/tula-hq/6134-1080.webp" sizes="(max-width: 700px) 44vw, 23vw"
+            srcset="/media/tula-hq/6134-480.webp 480w, /media/tula-hq/6134-768.webp 768w, /media/tula-hq/6134-1080.webp 1080w, /media/tula-hq/6134-1920.webp 1920w">
+          <span>golden domes <small>2026</small></span>
+        </a>
+        <a id="piece-6137" style="--columns: 10 / span 3" href="/media/tula-hq/6137-zoom.webp" data-view="/media/tula-hq/6137-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/tula-hq/6137-1080.webp" sizes="(max-width: 700px) 66vw, 23vw"
+            srcset="/media/tula-hq/6137-480.webp 480w, /media/tula-hq/6137-768.webp 768w, /media/tula-hq/6137-1080.webp 1080w, /media/tula-hq/6137-1920.webp 1920w">
+          <span>through the leaves <small>2026</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-6149" style="--columns: 4 / span 8" href="/media/tula-hq/6149-zoom.webp" data-view="/media/tula-hq/6149-1920.webp">
+          <img loading="lazy" width="1920" height="1280" alt=""
+            src="/media/tula-hq/6149-1080.webp" sizes="(max-width: 700px) 91vw, 61vw"
+            srcset="/media/tula-hq/6149-480.webp 480w, /media/tula-hq/6149-768.webp 768w, /media/tula-hq/6149-1080.webp 1080w, /media/tula-hq/6149-1920.webp 1920w">
+          <span>sunlit facades <small>2026</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-6152" style="--columns: 1 / span 4" href="/media/tula-hq/6152-zoom.webp" data-view="/media/tula-hq/6152-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/tula-hq/6152-1080.webp" sizes="(max-width: 700px) 44vw, 30vw"
+            srcset="/media/tula-hq/6152-480.webp 480w, /media/tula-hq/6152-768.webp 768w, /media/tula-hq/6152-1080.webp 1080w, /media/tula-hq/6152-1920.webp 1920w">
+          <span>strings of lights <small>2026</small></span>
+        </a>
+        <a id="piece-6153" style="--columns: 7 / span 4" href="/media/tula-hq/6153-zoom.webp" data-view="/media/tula-hq/6153-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/tula-hq/6153-1080.webp" sizes="(max-width: 700px) 44vw, 30vw"
+            srcset="/media/tula-hq/6153-480.webp 480w, /media/tula-hq/6153-768.webp 768w, /media/tula-hq/6153-1080.webp 1080w, /media/tula-hq/6153-1920.webp 1920w">
+          <span>toward the tower <small>2026</small></span>
+        </a>
+      </div>
+      <div class="row">
+        <a id="piece-6155" style="--columns: 3 / span 4" href="/media/tula-hq/6155-zoom.webp" data-view="/media/tula-hq/6155-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/tula-hq/6155-1080.webp" sizes="(max-width: 700px) 44vw, 30vw"
+            srcset="/media/tula-hq/6155-480.webp 480w, /media/tula-hq/6155-768.webp 768w, /media/tula-hq/6155-1080.webp 1080w, /media/tula-hq/6155-1920.webp 1920w">
+          <span>down the alley <small>2026</small></span>
+        </a>
+        <a id="piece-6157" style="--columns: 9 / span 4" href="/media/tula-hq/6157-zoom.webp" data-view="/media/tula-hq/6157-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/tula-hq/6157-1080.webp" sizes="(max-width: 700px) 44vw, 30vw"
+            srcset="/media/tula-hq/6157-480.webp 480w, /media/tula-hq/6157-768.webp 768w, /media/tula-hq/6157-1080.webp 1080w, /media/tula-hq/6157-1920.webp 1920w">
+          <span>red leaves <small>2026</small></span>
+        </a>
+      </div>
+      <div class="spread">
+        <a id="piece-6177" href="/media/tula-hq/6177-zoom.webp" data-view="/media/tula-hq/6177-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/tula-hq/6177-1080.webp" sizes="46vw"
+            srcset="/media/tula-hq/6177-480.webp 480w, /media/tula-hq/6177-768.webp 768w, /media/tula-hq/6177-1080.webp 1080w, /media/tula-hq/6177-1920.webp 1920w">
+          <span>evening clouds <small>2026</small></span>
+        </a>
+        <a id="piece-6179" href="/media/tula-hq/6179-zoom.webp" data-view="/media/tula-hq/6179-1920.webp">
+          <img loading="lazy" width="1920" height="2880" alt=""
+            src="/media/tula-hq/6179-1080.webp" sizes="46vw"
+            srcset="/media/tula-hq/6179-480.webp 480w, /media/tula-hq/6179-768.webp 768w, /media/tula-hq/6179-1080.webp 1080w, /media/tula-hq/6179-1920.webp 1920w">
+          <span>sunset through the curtains <small>2026</small></span>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a href="/#photos">← my photos</a>
+    <span>© kristina popova</span>
+  </footer>
+  <dialog aria-label="photo viewer">
+    <div class="viewer-tools">
+      <button class="zoom-out" aria-label="zoom out" title="zoom out (−)" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m15.5 15.5 6 6M6.5 10h7"/></svg>
+      </button>
+      <button class="zoom-in" aria-label="zoom in" title="zoom in (+)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m15.5 15.5 6 6M6.5 10h7M10 6.5v7"/></svg>
+      </button>
+      <button class="close" aria-label="close" autofocus>×</button>
+    </div>
+    <div class="photo-viewport">
+      <img alt="" draggable="false">
+    </div>
+    <div class="viewer-nav">
+      <button class="prev" aria-label="previous photo">←</button>
+      <span aria-live="polite"></span>
+      <button class="next" aria-label="next photo">→</button>
+    </div>
+  </dialog>
+</body>
+</html>
