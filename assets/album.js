@@ -1,11 +1,12 @@
 const frames = Array.from(document.querySelectorAll('.gallery a'));
 const viewer = document.querySelector('dialog');
 const viewport = viewer.querySelector('.photo-viewport');
-const image = viewer.querySelector('img');
 const counter = viewer.querySelector('span');
 const zoomIn = viewer.querySelector('.zoom-in');
 const zoomOut = viewer.querySelector('.zoom-out');
 const scales = [1, 1.5, 2, 3, 4];
+let image;
+let loadingPreview = false;
 let current;
 let level = 0;
 let x = 0;
@@ -17,6 +18,7 @@ function clamp(value, limit) {
 }
 
 function updatePhotoSource() {
+  if (loadingPreview) return;
   const frame = frames[current];
   const zoomed = level > 0 || window.visualViewport?.scale > 1.05;
   // Use the full file for zoom and for screens that exceed the smaller view.
@@ -24,8 +26,8 @@ function updatePhotoSource() {
   const fit = Math.min(viewport.clientWidth / Number(thumb.getAttribute('width')),
                        viewport.clientHeight / Number(thumb.getAttribute('height')));
   const full = zoomed || fit * devicePixelRatio > 1;
-  const src = !full && frame.dataset.view ? frame.dataset.view : frame.getAttribute('href');
-  if (src === image.getAttribute('src')) return;
+  const src = !full && frame.dataset.view ? new URL(frame.dataset.view, document.baseURI).href : frame.href;
+  if (src === image.src) return;
   image.setAttribute('aria-busy', 'true');
   image.src = src;
 }
@@ -63,21 +65,30 @@ function setZoom(next, animate = true) {
 
 zoomIn.onclick = () => setZoom(level + 1);
 zoomOut.onclick = () => setZoom(level - 1);
-image.addEventListener('load', () => {
-  image.removeAttribute('aria-busy');
+
+// Capture only events from the photo still in the viewer.
+function finishLoad(event) {
   positionImage();
-});
-image.addEventListener('error', () => {
+  if (loadingPreview) {
+    loadingPreview = false;
+    updatePhotoSource();
+    return;
+  }
   const frame = frames[current];
-  const thumbnail = frame?.querySelector('img');
-  if (frame?.dataset.view && image.src === frame.href) {
+  const thumbnail = frame.querySelector('img');
+  if (event.type === 'load') {
+    image.removeAttribute('aria-busy');
+  } else if (frame.dataset.view && image.src === frame.href) {
     image.src = frame.dataset.view;
-  } else if (thumbnail?.currentSrc && image.src !== thumbnail.currentSrc) {
+  } else if (thumbnail.currentSrc && image.src !== thumbnail.currentSrc) {
     image.src = thumbnail.currentSrc;
   } else {
     image.removeAttribute('aria-busy');
   }
-});
+}
+viewport.addEventListener('load', finishLoad, true);
+viewport.addEventListener('error', finishLoad, true);
+
 function resizeViewer() {
   if (!viewer.open) return;
   if (frames[current]?.dataset.view) updatePhotoSource();
@@ -89,7 +100,15 @@ window.visualViewport?.addEventListener('resize', resizeViewer);
 function show(index) {
   current = (index + frames.length) % frames.length;
   const frame = frames[current];
+  // Reusing an img can leave the last photo visible until the new file loads.
+  // Start with the selected gallery image while its larger version downloads.
+  const thumb = frame.querySelector('img');
+  image = new Image();
+  image.draggable = false;
   image.alt = frame.textContent.trim();
+  loadingPreview = Boolean(thumb.naturalWidth && thumb.currentSrc);
+  if (loadingPreview) image.src = thumb.currentSrc;
+  viewport.replaceChildren(image);
   counter.textContent = (current + 1) + ' / ' + frames.length;
   if (!viewer.open) viewer.showModal();
   setZoom(0, false);

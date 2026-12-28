@@ -61,6 +61,11 @@ function setupAlbums() {
       const cover = new Image();
       cover.alt = '';
       cover.loading = 'lazy';
+      if (album.dataset.coverPosition) cover.style.objectPosition = album.dataset.coverPosition;
+      if (album.dataset.coverScale) {
+        cover.style.transformOrigin = album.dataset.coverPosition;
+        cover.style.scale = album.dataset.coverScale;
+      }
       cover.src = album.dataset.cover;
       preview.append(cover);
       covers.set(album, cover);
@@ -129,11 +134,9 @@ function setupAlbums() {
   tablist.hidden = false;
 
   // Both tabs use the space beside the widest Places title and photo count.
-  let wideRows = [];
   function layoutPreview() {
     page.style.removeProperty('--cover-limit');
     preview.style.removeProperty('--footer-overlap');
-    wideRows = [];
     if (preview.offsetWidth) {
       if (places.hidden) places.classList.add('measuring');
       const {left, right} = preview.getBoundingClientRect();
@@ -141,32 +144,20 @@ function setupAlbums() {
       let edge = left;
       for (const row of places.children) {
         const end = row.lastElementChild.getBoundingClientRect().right + gap;
-        if (end > left) wideRows.push(row);
         edge = Math.max(edge, end);
       }
       places.classList.remove('measuring');
-      if (wideRows.length) page.style.setProperty('--cover-limit', Math.floor(right - edge) + 'px');
+      if (edge > left) page.style.setProperty('--cover-limit', Math.floor(right - edge) + 'px');
     }
     onScroll();
   }
 
-  function placePreview(section) {
+  function placePreview(section, atPhotos) {
     // The frame follows the section until it reaches the top of the viewport.
     const overlap = Math.max(0, innerHeight + Math.max(0, section.top) - section.bottom);
     preview.style.setProperty('--footer-overlap', overlap + 'px');
-    // Keep the cover at the top of the compact People list.
-    let upper = list !== places || section.top > -list.firstElementChild.offsetHeight / 2;
-    if (!upper && wideRows.length && !overlap) {
-      // Delay the usual slide until the long row approaches the upper corner.
-      // On the way back, wait for it to approach the lower corner instead.
-      const atTop = preview.classList.contains('upper');
-      const limit = atTop ? list.offsetTop + preview.offsetHeight : preview.offsetTop;
-      upper = wideRows.some(row => {
-        const bounds = row.getBoundingClientRect();
-        return (atTop ? bounds.top : bounds.bottom) > limit;
-      });
-    }
-    preview.classList.toggle('upper', upper);
+    // Slide down as soon as the tabs stick, even if scrolling stops there.
+    preview.classList.toggle('upper', list !== places || !atPhotos);
   }
 
   function onScroll() {
@@ -186,12 +177,13 @@ function setupAlbums() {
     header.classList.toggle('on-contact', atContact);
     markLocation(contactLink, atContact);
 
-    if (covers.size) placePreview(section);
+    // Restoring #photos can leave a few pixels above the section after layout.
+    const atPhotos = section.top <= 8;
+    if (covers.size) placePreview(section, atPhotos);
 
     if (fallback) {
       const sectionTop = section.top;
       document.body.style.setProperty('--photos-mix', (100 * photosMix).toFixed(2) + '%');
-      const atPhotos = sectionTop <= 1;
       header.classList.toggle('on-photos', atPhotos);
       markLocation(navLink, atPhotos && !atContact);
       if (sectionTop >= innerHeight - 1) {

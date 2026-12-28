@@ -38,16 +38,23 @@ body {
 }
 /* Keep the lime fill fixed while the star darkens independently of the page. */
 .photos-only .brand svg { filter: brightness(0); }
-header.on-photos::before {
+/* Keep the footer shade separate from the light fade over About. */
+header.on-photos::before { opacity: 0; }
+header.on-photos::after {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: -1;
+  pointer-events: none;
   height: var(--nav-clearance);
   background: linear-gradient(rgb(12 12 6 / .75), rgb(12 12 6 / .56) 60%, transparent);
   opacity: 0;
 }
-header.on-contact::before { opacity: 1; }
+header.on-contact::after { opacity: 1; }
 header.on-contact :is(nav, .brand) { color: white; }
 @media (prefers-reduced-motion: no-preference) {
   header .brand svg { transition: filter .35s ease-out; }
-  header.on-photos::before { transition: opacity .2s ease-out; }
+  header.on-photos::after { transition: opacity .2s ease-out; }
   header.on-photos :is(nav, .brand) { transition: color .2s ease-out; }
 }
 /* Keep the tabs and desktop preview inside the album section. */
@@ -154,13 +161,14 @@ header.on-contact :is(nav, .brand) { color: white; }
   user-select: none;
   -webkit-user-drag: none;
 }
-/* Scroll with the first row, then glide into the lower corner. */
 .preview.upper {
   bottom: 3svh;
   transform: translateY(calc(var(--top) + 100% + 3svh - 100dvh));
 }
 @media (prefers-reduced-motion: no-preference) {
-  #photos:has(#places:not([hidden])) .preview { transition: transform .38s cubic-bezier(.2,.7,.25,1); }
+  #photos:has(#places:not([hidden])) .preview {
+    transition: transform .28s cubic-bezier(.22,.72,.28,1);
+  }
 }
 .preview > * {
   position: absolute;
